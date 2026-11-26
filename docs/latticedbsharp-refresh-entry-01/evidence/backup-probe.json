@@ -1,0 +1,63 @@
+[
+  {
+    "fixture": "baseline.ltdb",
+    "bytes": 65536,
+    "standalone": true,
+    "sha256": "eef94216f5b889a938240e61e6b8d8934af68d058b427bf0c15d0e436e9f8093",
+    "target_readback": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          42
+        ],
+        [
+          2,
+          42
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "target.ltdb",
+    "bytes": 65536,
+    "standalone": true,
+    "sha256": "4c207f0f2729d68f65c0c8462cfcc9200845ee71a5bca25c5c7572119836925e",
+    "target_readback": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          42
+        ],
+        [
+          2,
+          42
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "migrated-copy.ltdb",
+    "bytes": 65536,
+    "standalone": true,
+    "sha256": "edd2b216e8462182614c38ab11937d025b4e6fce7745e158992f3f7678896a1e",
+    "target_readback": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          42
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          3,
+          43
+        ]
+      ]
+    }
+  }
+]

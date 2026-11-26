@@ -1,0 +1,373 @@
+{
+  "versions": [
+    "0.15.0",
+    "0.18.1"
+  ],
+  "baseline": {
+    "duplicate_logical_rows": [
+      [
+        1,
+        42
+      ],
+      [
+        2,
+        42
+      ]
+    ],
+    "same_version_reopen": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          42
+        ],
+        [
+          2,
+          42
+        ]
+      ]
+    },
+    "snapshot_bytes": 65536,
+    "file_serialize": -2,
+    "null_read_status": 0,
+    "null_read_tag": 0,
+    "vector_without_index": -2,
+    "plain_delete_with_edge": 0,
+    "detach_delete": null
+  },
+  "target": {
+    "duplicate_logical_rows": [
+      [
+        1,
+        42
+      ],
+      [
+        2,
+        42
+      ]
+    ],
+    "same_version_reopen": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          42
+        ],
+        [
+          2,
+          42
+        ]
+      ]
+    },
+    "snapshot_bytes": 65536,
+    "file_serialize": 0,
+    "null_read_status": -4,
+    "null_read_tag": null,
+    "vector_without_index": -14,
+    "plain_delete_with_edge": -17,
+    "detach_delete": 0
+  },
+  "target_reads_clean_base": {
+    "open": 0,
+    "rows": [
+      [
+        1,
+        42
+      ],
+      [
+        2,
+        42
+      ]
+    ]
+  },
+  "read_only_preserved_clean_bytes": true,
+  "target_reopens_written_copy": {
+    "open": 0,
+    "rows": [
+      [
+        1,
+        42
+      ],
+      [
+        2,
+        42
+      ],
+      [
+        3,
+        43
+      ]
+    ]
+  },
+  "base_reads_target_written_copy": {
+    "open": -2
+  },
+  "base_reads_new_target_file": {
+    "open": -2
+  },
+  "target_reads_baseline_snapshot": {
+    "open": 0,
+    "rows": [
+      [
+        1,
+        42
+      ],
+      [
+        2,
+        42
+      ]
+    ]
+  },
+  "baseline_reads_target_snapshot": {
+    "open": -2
+  },
+  "legacy_crash": {
+    "holder": {
+      "committed": [
+        1,
+        2,
+        3
+      ],
+      "pending": 4
+    },
+    "pre_recovery": {
+      "database": "56846b60128a5864f0640a0dd35c9edf35c5a38674dcfaec357fcfd181381edb",
+      "-wal": "ff5196c569dd4481adde9f0bee9eda0869511f880e24a78cdfb9e65555fb173e"
+    },
+    "target_read_only_overlay": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          3,
+          103
+        ]
+      ]
+    },
+    "preserved_overlay_input": true,
+    "wal_frame_size": 4096,
+    "wal_declared_frames": 3,
+    "wal_version": 2,
+    "baseline_clean_tail": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          3,
+          103
+        ]
+      ]
+    },
+    "baseline_short_final": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ]
+      ]
+    },
+    "baseline_short_final_append_reopen": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          3,
+          104
+        ]
+      ]
+    },
+    "baseline_bad_middle": {
+      "open": -3
+    },
+    "baseline_bad_final": {
+      "open": -3
+    },
+    "target_clean_tail": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          3,
+          103
+        ]
+      ]
+    },
+    "target_short_final": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ]
+      ]
+    },
+    "target_short_final_append_reopen": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          3,
+          104
+        ]
+      ]
+    },
+    "target_bad_middle": {
+      "open": -3
+    },
+    "target_bad_final": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ]
+      ]
+    }
+  },
+  "target_crash": {
+    "holder": {
+      "committed": [
+        1,
+        2,
+        3
+      ],
+      "pending": 4
+    },
+    "pre_recovery": {
+      "database": "0c71f11cf4d28fbf6d1753b045674c4292ecabff6e5ab6944a7bf853477f7f61",
+      "-wal": "2ca18a47e2bdeee0e7d756c1097604b4a2fcc59b5e7947b9a76fe30dbbf8caad",
+      "-journal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target_read_only_overlay": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          3,
+          103
+        ]
+      ]
+    },
+    "preserved_overlay_input": true,
+    "wal_frame_size": 4096,
+    "wal_declared_frames": 3,
+    "wal_version": 3,
+    "target_clean_tail": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          3,
+          103
+        ]
+      ]
+    },
+    "target_short_final": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ]
+      ]
+    },
+    "target_short_final_append_reopen": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          3,
+          104
+        ]
+      ]
+    },
+    "target_bad_middle": {
+      "open": -3
+    },
+    "target_bad_final": {
+      "open": 0,
+      "rows": [
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ]
+      ]
+    }
+  }
+}

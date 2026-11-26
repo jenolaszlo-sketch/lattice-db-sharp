@@ -1,0 +1,19 @@
+{
+  "mode": "single snapshot generation",
+  "replicate_exit": 0,
+  "restore_exit": 0,
+  "restored_sha256": "542a04341146e2fe59de1aa1c593741dcb8c35ed55d0e95737b2ed525b0d9ef7",
+  "readback": {
+    "open": 0,
+    "rows": [
+      [
+        1,
+        42
+      ],
+      [
+        2,
+        42
+      ]
+    ]
+  }
+}

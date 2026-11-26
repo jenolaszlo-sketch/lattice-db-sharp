@@ -1,0 +1,4 @@
+{"FrameworkDescription":".NET 8.0.31","Version":"0.15.0","PhysicalIds":[1,2],"StoredNull":true,"FileSerializeError":-2}
+{"FrameworkDescription":".NET 8.0.31","Refusal":"LatticeDbSharp requires native version 0.15.0, but the loaded library reports 0.18.1."}
+{"FrameworkDescription":".NET 10.0.12","Version":"0.15.0","PhysicalIds":[1,2],"StoredNull":true,"FileSerializeError":-2}
+{"FrameworkDescription":".NET 10.0.12","Refusal":"LatticeDbSharp requires native version 0.15.0, but the loaded library reports 0.18.1."}

@@ -1,0 +1,113 @@
+[
+  {
+    "workflow": "ci",
+    "revision": "6a07c06a3f4177d6b6b4f132ab400bb0dffae042",
+    "url": "https://github.com/jenolaszlo-sketch/lattice-db-sharp/actions/runs/34744642249",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "aot-smoke",
+        "databaseId": 103690436609,
+        "conclusion": "success"
+      },
+      {
+        "name": "managed (macos-15)",
+        "databaseId": 103690178140,
+        "conclusion": "success"
+      },
+      {
+        "name": "managed (ubuntu-24.04)",
+        "databaseId": 103690178163,
+        "conclusion": "success"
+      },
+      {
+        "name": "managed (windows-2025)",
+        "databaseId": 103690178122,
+        "conclusion": "success"
+      },
+      {
+        "name": "native-linux-x64",
+        "databaseId": 103690178177,
+        "conclusion": "success"
+      },
+      {
+        "name": "native-osx-arm64",
+        "databaseId": 103690178137,
+        "conclusion": "success"
+      },
+      {
+        "name": "native-windows-x64",
+        "databaseId": 103690178109,
+        "conclusion": "success"
+      },
+      {
+        "name": "pack",
+        "databaseId": 103690864539,
+        "conclusion": "success"
+      },
+      {
+        "name": "package-smoke (macos-15)",
+        "databaseId": 103690950455,
+        "conclusion": "success"
+      },
+      {
+        "name": "package-smoke (ubuntu-24.04)",
+        "databaseId": 103690950509,
+        "conclusion": "success"
+      },
+      {
+        "name": "package-smoke (windows-2025)",
+        "databaseId": 103690950458,
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "workflow": "publish",
+    "revision": "6a07c06a3f4177d6b6b4f132ab400bb0dffae042",
+    "url": "https://github.com/jenolaszlo-sketch/lattice-db-sharp/actions/runs/34746192518",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "native-linux-x64",
+        "databaseId": 103694464471,
+        "conclusion": "success"
+      },
+      {
+        "name": "native-osx-arm64",
+        "databaseId": 103694464369,
+        "conclusion": "success"
+      },
+      {
+        "name": "native-windows-x64",
+        "databaseId": 103694464437,
+        "conclusion": "success"
+      },
+      {
+        "name": "pack",
+        "databaseId": 103695266219,
+        "conclusion": "success"
+      },
+      {
+        "name": "package-smoke-linux",
+        "databaseId": 103695352676,
+        "conclusion": "success"
+      },
+      {
+        "name": "package-smoke-osx",
+        "databaseId": 103695352697,
+        "conclusion": "success"
+      },
+      {
+        "name": "package-smoke-windows",
+        "databaseId": 103695352698,
+        "conclusion": "success"
+      },
+      {
+        "name": "publish",
+        "databaseId": 103695447157,
+        "conclusion": "success"
+      }
+    ]
+  }
+]

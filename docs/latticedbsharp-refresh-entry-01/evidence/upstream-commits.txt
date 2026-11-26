@@ -1,0 +1,461 @@
+ce4d672ed3996931f2bd00c36238203502a7360c Release v0.18.1
+d9ad5d9c6c9bf4e587f83990fa40e1800d0985b7 Refuse ON CREATE/ON MATCH SET in the planner for a MERGE node without a variable
+f93bc7df6b45688d413bac92aa37f1b1263cbb4a Say a Cypher vector search needs a vector index when there is none
+323026f48e7f12bf7a17693ba1388b1035fe195d Remove a property when the API sets it to null
+2709e5a8ba572e3954b6abce5464273f1b9dae50 Report a missing vector index as unsupported, not as an I/O error
+e77a2c0e9a4930af847bffb63521702275feceeb Remove a property when a Cypher property map sets it to null
+e2f69b41e26085af67dda7375a6e0bb8c15300cf Stop tracking the TypeScript coverage report
+26701396f301e65655c930da8a2daef4b3076cf1 Release v0.18.0
+28b021c777c82cd58597d6a5aad5ed40537dde4e Mention reading, removing and Cypher-setting a vector in the overview pages
+dde8461b9ff5508e070c57ac1252ded20e1fcb0c Set a node's vector from Cypher on a database with a vector index
+dfa1b17598749c25e76dfcb18920d512c3df7df3 Document reading and removing a node's vector
+fc357f302dc3cbddf8f3c2ce06eb59394b7611a3 Correct the 0.17.0 release note that says to clear a node's vector
+fcb6d2ee16142d1e4476a1331dce536d4e311ed5 Make REMOVE n.embedding and SET n.embedding = null remove the vector
+a99a543060c3403ee2f3b28a587ff7d98715634b Add getVector and removeVector to the Java binding
+ad4bddae1d7138a4afca96ba04e4956085928e65 Add GetVector and RemoveVector to the Go binding
+4d3b02a74d2e6c486865b18f00f557c5d81c12d9 Add getVector and removeVector to the TypeScript binding
+0db2c0f4c90c57f22fd01810049e86202710e9da Add get_vector and remove_vector to the Python binding
+a0487608082b41c9cf3423a71a4a98055f739746 Add lattice_node_get_vector and lattice_node_remove_vector to the C API
+854a70ff53604e8e80ff27656ed185fc15813cf6 Remove a node's vector, in a transaction or outside one
+c31259d8257119d1c341208ccf7be4bc6bffebf2 Check out the changefeed golden file with LF line endings everywhere
+ce741b65086a230e765fde370c53b5bd364b8d33 Skip tests on Windows that copy a database file while it is open
+67d04171ae75d0a3d8809a68f232918dfe0ca2a4 Skip two reader-gate tests on Windows, where the open file cannot be read
+9c6806e60f5fde3e51dc0d0f532b5399dd4acb6e ci: run the macOS jobs on macos-15
+9995f484b24374ee8c96e7fbf1ef6a9fe0ec0196 Release v0.17.0
+01d9ab8d5b119fe4d0d55a41162a6727ee5ca2d1 Correct what the changefeed guide says about large values and bad settings
+1db04a2d1d1f71afb4b64a75de6d248a0097ccb1 Stop a changefeed trim past the last event from swallowing later events
+d79eb3154d78461141d8b76adf95c7eb16050de3 Point the bulk-loading table at the published measurement
+11e3cbcf95128c44707c1d4c546d779c94d55920 Bring the query-execution page's operators and planner up to date
+e38bff2c8668a97ce67ab87708e2e65afb3bf607 Spell the dot-product metric as the CLI accepts it
+4f5c294cf2cc6d7132c0dd4ec8ab613d86cc6343 List changefeed records among what recovery replays
+359e81115d8a99752094ecf9efaf5f56380041c6 Quote the published commit figures where the docs give checkpoint pauses
+4056045dcd69e214956767d686d58d5ca68982c7 Say what checkpoints and early flushes do with and without a log
+db66587d5783dfff204e1d4fe2db86f99ababc9e Say which page-header bytes the checksum leaves out
+3ab75b93e784b0807975c54d1d17654d393ca104 Show full-text appends going to the posting list's last page
+7c5a8652721dc0f9532836607a57a3e35ff80abf Describe the B+Tree's in-order splits and backward scans
+a3a271572ae84455ab3dde51b257cddf87f72702 Set environment variables in tests in a way Windows can link
+285ec0e25c611fbbc59cfe64e7dc2ac6f8526fa9 Put the measured 0.17.0 figures on the website
+fbb632eaff2b7be84bcd7a0afa06ee1c52b25fd4 Stop the header promising the adjacency cache will be read
+7c5c6d08e06ccdd2513be13a39940b75b0ab4ee0 Correct the RAG guide's recall claim to the measured figures
+84019ea23558095843df23df782b841a5c1b6a0f Publish 0.17.0's performance as measured through the C API
+a01ead794b933ee9b3678db80c3fcc0ac478252e Add a suite for what the cache does to large vector builds
+666b7e86510744f397eee576d8ba889e7a75fa31 Show how fast vectors are going in while a large build runs
+8592f4839111d5b7fac99e803a0ed3556cc40e43 Time 20,000 commits a run, and say which benchmark steps are not the published ones
+c69bfc80e3ca610323fe29470b31a33297502318 Add a benchmark that measures LatticeDB through its public C API
+75de895365222373ee33a7c3bc0740136f5eec5a Show the changefeed counts the CLI tour really produces
+36931cd23431876175cec567a82e640d8ae9cf3f Tell the tuning guide about label-filtered vector search and newer levers
+1d5a46fc6a5e7dda89a4542949ddbdaab8fc6498 Bring the top-level pages up to what 0.17.0 has
+40fec46fe1df86194e3a962d4ff0139d2a394b80 Document the CLI's spelling of NaN and the infinities
+dec25d09ca1d0ca2cc7851bdf29b34919ff6804e Correct the guides where a later stream changed what they describe
+e1bb07e6d4f9421bb85cc80591c5357f9409eff7 Say that only Zig can flush a database without a log before closing it
+9429eebf90f6c906d594e95a8b1fee21d1fa1935 Bring the API pages and binding READMEs up to every stream
+7257e9b48c59dc28f79624e68044f0f3e753a427 Bring the Cypher pages up to Cypher phase 2 and the search stream
+cdfaa47b8c3b41885cf596918b5585e60efb2c81 Bring the configuration pages up to the no-log and format streams
+29a99cb07d365913d10f27a3050b936d04e12b66 Show everything lattice info reports, and what reads a newer writer's file
+d8f83f7532ffedb33a9506bac57514be3eef8255 Make the release notes one account of what changed
+a60da77590283c49811f58555ab11bae08e28dff Write NaN and the infinities as words a JSON parser accepts
+7c5e87aaf71787986217cf8ce74668b396c3d1bc Test the reader-version raise when a commit fails after staging its events
+c0c7ec8718486c8ee803048a6e390c6466b9252b Record full-text positions as a reason 0.16.0 cannot open the file
+fb04ecefba953e122f800554f746f7e9a94df717 Document that 0.16.0 no longer opens a file once it stores changefeed events
+23286a06d9d854d08fdaed12547a9a4c90d3b407 Show the file's minimum reader version, and why, in lattice info and check
+b0f346a8342fff588323d68b53d20a1a391baffe Refuse 0.16.0 a file once it stores a compact changefeed event
+08b91908842de5c953f3a531c4e91a1d86eba6b7 Pass the changefeed retention option through every binding's deserialize
+0abaf183856625fbad9eb62734dcd7ed8c1ee6fc Say in the upgrade notes what 0.16.0 does with this release's changefeed and sealed files
+0f7f3a7b5461f396a0db8fe2dea67c013be4e784 Describe checkpoints, v5 deserialize and dimensions 0 in the API reference pages
+6d2636cd6803055f92b0603390f5762f2f94c95f Document checkpoint control, and the limits this branch removed, in the book and notes
+e93f49d289f1d9eefcf64a263bb7fbe7d5db2a8f Stop documenting that lattice check reports an interrupted flush as damage
+d71d6ed68123b49024cbc4369b7eb1d5de745936 Document that JSON exports carry the vector index's settings, and dot_product's zero
+f6821082b29de4e15ee4a3528861f754319be6ae Checkpoint on demand and set the checkpoint interval from every binding
+5d4ddfd41d02d4a7743b22ff2ae0d284d8a586b5 Let C callers and the CLI checkpoint on demand and set the checkpoint interval
+c759d25c4dd2781b6df0792ea25077b8ad6a5d0f Carry a vector index's metric and HNSW settings through JSON export and import
+58e9764f36c13d11b3db24afabb2cc64d73f3e6c Report a dot product distance of zero as 0, not -0
+c03c57dab89b411f559f28dbb4249ae2d30bdd6e Call the dot product metric dot_product everywhere, and show it in info
+1b3586b5f8b6752f426ae8bac6c75a3ec68be2f0 Refuse vector options without --enable-vector, and --interval without --follow
+8abf891f46dbbb8652f379353ad78fd93fe3909d Have lattice check finish an interrupted flush in memory before checking
+fbb5adb6422c002e0bb084396f0135b44fd6386d Seal every page a new file is extended with, and treat zeros in use as damage
+1829311e332c1bdc8f71202a3562bab9a0f1c18e Let Go and Java take the file's vector dimensions with dimensions 0
+715a75bd7c9bb55238b799101819c87d7137ad20 Pass the v5 open options through every binding's deserialize
+5c7077e38b6d74e68a3bc0d859240f09c472972e Open the CLI's exec for a read, and backup, read-only
+246d8f050a67acf7947a9886f0e7b532e495051b Refuse options a new database cannot have before creating its file
+dee893ab36a9fb5741f93cca380124ad68a16e20 Say when a node id can come back after a crash, and why that is safe
+000db40e2ab983cdb663ba10ca08469d7819205f Say why the symbol id counter is still found by a scan at open
+99965fc2e5b61fac3dccc6a4db1b78e8c5e462d4 Add v5 variants of lattice_deserialize and lattice_deserialize_borrowed
+67bc3351cce5dea2940027cf80f6de9836e57150 Export LatticeErrorCode from the TypeScript package as a value
+3279a18a906428da584327d6dac43bb5ea50e89c Let an explicit buffer pool size win over LATTICE_BUFFER_POOL_MB
+efc1c64b2b662522b9980a9ed0ef84dfbafc9561 Return the specific error code from every C entry point that has one
+ca041bde1325e50b0e5f89b60fafa83169a3183b Report a file too new to read as a version mismatch, not an I/O error
+fa9782e3208810bb739bdc8b4e2d244704e03f5b Read a node's labels from its record, so exports are not quadratic
+0c630fcf147bf452702ea8ed3d744664f394a34f Read each changed record once when a transaction commits
+5d6a2bafdf79907ec0d46d45250ba8135501885b Expand without the overlay checks when a transaction holds no edge changes
+92fe38d2b7399cd0ef8d9c11a319af0b56a5e7de Give the property index numbers measured on the base without the log
+696652fafbd51db17af16296c61b7d97b6f94eae Read ORDER BY from an index only when no OR of searches reorders the rows
+6c86b8c2eb667e8bdecf7b03ea2dd1a52e4be93e Read the nodes WHERE id(n) = k names instead of scanning for them
+94afd3744b0d9871f02209c34933b1deb8a77541 Rebuild property indexes in an older encoding in place
+bd3a6e765ca0ee6918acbafe114d2dde1381f64a Keep tied rows in id order when a range on another property feeds a sort
+5cdcc7f0d14a2f85a406c9b476e1f6a029de05e4 Check descending and relationship index reads under the new Cypher constructs
+9663972d4677422729f70d06e656f83c2e3cbf2b Read ORDER BY from an index only when NULLS FIRST or LAST agrees
+81ed88134cee3fabf457883a6faaf6897886ba45 Answer relationship ranges and equality from a relationship type's index
+0afa77e8659ef8c2d092ba97ca89fbc8d5945592 Read descending ORDER BY ... LIMIT from a property index
+bde1bac5c35f0a44684429cdd69552bb57c08fb2 Make every ordering comparison with NaN false
+07231b2e5e2e32d02f366355e3c7059ad0399b0e Describe ordered property indexes and the other graph storage changes
+bddfda268a831a09e87e86eaeb4814aa81e26866 Say which errors have no location, and two limits of the new patterns
+cc1be96f212e490d71c2c7a05f881ad8dc71a00b Stop suggesting --on-error=skip for a CSV file that cannot be read
+5ba70e84f034b33859d110997d9385dd5ba522a4 Point a refused DELETE at the node it names
+0c24fb5f0dd4fba2b2e0301e81703247d4ca792b Name a DISTINCT aggregate's column with DISTINCT
+56e1c7279b5a0766432aeb7fa4235180ce7d6e73 Name every spelling of a quantified path pattern in its error
+c1a0c78abd706340e691e246ba5d3239c5820d7f Read 0o17 as octal and refuse a leading zero in an integer
+84cc871d863e54f9571bf9a493487398dace4551 Quote lists, maps and column names in CSV and JSON results
+fc5ed4a2a18dc3dd9f82fc69337ee99600370b06 Return no columns from a query without RETURN
+8daadf4e571717c7af1aef8be86629155df6c50e Say what is wrong with misplaced aggregates and patterns
+c04485c33fb3158759ee211bdc2bdce2c4d16adb Support whole queries in EXISTS, COUNT and COLLECT
+f9e147bfa82760bb3705617a50fb3eef4116f695 Test search predicates inside CALL { } and after WITH *
+43942e537fb37eff7349bbb70b92ecc21524580a Support label expressions and relationship type tests
+fe3a8b668dd5dd3460cacf57d22c4d0289d0d1bd Say which Cypher runs and which does not
+98575cb0b08b8a68a048e65fd565673a3e63eb61 Support CALL { } subqueries
+3ff3b564bdc61ab18af2610af1855bc6e9d8a6b5 Support shortestPath and allShortestPaths
+c5a7dd8a5a59263f3f02217601798cd4c0ed5369 Support map projection
+09036b1d7e2524abaa7462855a758905478ef922 Return a map from properties() of a map
+ddb93ff42aea3d565a12cb50547fd759f1d69513 Support RETURN * and WITH *
+c5ae8b1f35e790b253a005203270e3ec935b354e Bind a variable-length relationship's variable to its relationships
+1b684456a1ffc7607a7f28644d735b867bca8649 Stage a retried commit's changefeed afresh
+9180104734913e041f1cd2716c046c6229ca4a83 Document the order of a transaction's changefeed events
+b9ba43e67289a7c6aba56a1bba8b6d54c5364eb9 Order a transaction's changefeed events so a consumer can replay them
+77e8f58b0f06d49a1574eed726e225a08f56e9c4 Note the join score, path bound and bare <=> refusal in the release notes
+05152bab7a87f45561ffa9192a4ee434d4c015b4 Document searches under OPTIONAL MATCH, UNION, subqueries and paths
+0714872460194e108207db3ae2d92ec20fd22512 Refuse a bare <=> where a WHERE is only a row filter
+f131ec3b6872ec8a7784a0fcfc7599ece2bc2b12 Keep @@ scores through joins, and bound a seek under a named path
+245cf3a8222de828484cfbd26320a6f73cd92144 Report a refused @@ checked row by row as the query's fault
+71ccd8badbd73c600a7d987b395c23ac039a66f9 Bring the release notes up to date with the search changes
+45beb12d8650f8cceed9c2b30c6ec67153e3932f Document the full-text query escapes, fuzzy scores, best-k bound and label search
+e823f87f62fe2cd49dc7e9b82ac1da5d1e6326c1 Say why an index refused a full-text query
+9cb33ace98d9024d9aa9ed153842ad9476916e50 Score a fuzzy match at the full edit distance above zero
+709047a1114fd5c4e163a9bb13dbdbff1142eec2 Tell a bare row by its search marks, not by a zero distance and score
+48629c1147947932764cb6318e979950bd7b79c0 Test <=> beside a range on an indexed property, with and without the index
+825fe3b35a2422f7c874bff2a4fc1d9e7d4d53a3 Score an OR of @@ searches written beside other conditions
+21a69afa2760a20240990fa9ed3a5d3ced25ceab Search a large label through the graph, filtered by the label index
+d4560d0c03c15ac5dec7ffd72bf51146180b3018 Keep 0.16.0 out of a file whose full-text index stores positions
+0d401cd65ce97f536582164d955775a9607fdc39 Fail a text @@ query that only excludes, as an index search does
+840d5ff6de8ed5824e790363c47a17cafcd9c810 Let a LIMIT bound a full-text search ranked by score
+d2a5bf2789263524c7f73a1ba2d882b3f8f2349f Test the search among a set under each vector metric
+dc74b05e321829f9ec44091ada776ba6570beef9 Check the large-set vector filter test against the exact scan
+90e1c6971f303ea1f26a4dc15c31db7fe83afca7 Search vectors among a set, and stop allocating on every search
+916d6be3d2e716e41b3609ab161cb4d5193ceb4b Take back a full-text index declaration the file did not get
+9877fdfad3068552895e81c3b9ffc01f38494a02 Give full-text search one query language on every path
+bb4acb87a0a97da6d35dd0062510c910b38943c6 Remove a posting entry by closing its gap, not by rebuilding the page
+e27562c2cc359baffe3f0067b7b63006c986c069 Give back the pages and terms full-text search no longer needs
+0d237ee792edf230d1793f6a613e7931a1edc84a Append to a posting list at its tail, and keep dictionary counts true
+20b55f7860b00f0360d0f9697b0e20d863c2b0cf Stop writing FTS skip pointers and remove skipTo
+a6f1bd5bd284601c6418c25993f0549778a546a3 Give the bulk-load recipe for a database without a log, with measurements
+3afa263c27a30219729c9e8b6f3e20089e957a55 Apply changefeed retention without a log, where its pages are flushed
+979bd67140696bca04c8c211f7b898804d2f1837 Grow the pool without sweeping it while the caller holds a clean page
+4eb1346f294186e6421f7ed9d5e7b35c09c11bc7 Say what a database without a log keeps, and test its transactions from every binding
+218c0ff32464c06c715cd401c7039c29175bb9e3 Give a database without a log transactions, so a failed query changes nothing
+b4502d439e6777c292cd49e213847b8bc20e5734 Check the new Cypher constructs against ordered index scans
+795fc939a20a5d7463a9ffffff38b4f297601374 Refuse aggregates inside pattern comprehensions and EXISTS/COUNT
+f82c55aeee0149adb4bf3cf2f46acb2c41a828be Name the unsupported Cypher constructs in parse errors
+90f39c04a17d62f28bfa57ca49812c2f1dcd0d0b Support label predicates, NULLS FIRST/LAST and hex and .5 literals
+fbd399cf8a9a9c4ded1163e83f8d6c0533733300 Support backtick-quoted names
+7cafeac890a013af8573510bd177b549bb1c6fc9 Support FOREACH
+11415f48166c4285cb93bc2b4fb43ca0a8739882 Support CALL of built-in catalog procedures
+8fdd4d8b846e3a8331de39e3f3cba1f3ab923d93 Support pattern predicates, EXISTS, COUNT and pattern comprehensions
+092cc2c2ace7277e91fb189b4c0aa0f72f8a7e3b Support list comprehensions, all/any/none/single and reduce
+c71e048e8e74b26c566a9d3770f9b503b688087c Support exists() on a property
+b5f1b1d8a6f092a18d364fbae43c41ed432db49d Support named paths
+7e3d353e7fde43c6dcde4782b9487049799c41f2 Support OPTIONAL MATCH
+ae66a5f9131283ae0be8a5f1c77fce6b9ce97f19 Support UNION and UNION ALL
+c6e8f28276d078d800d37eb616efaae4d9fb2b41 Plan aggregates inside larger expressions
+ea1c670e7d070e865328abe07670a6e01e9ef23f Support CASE expressions
+b467fc7767e10aeea1145ad5e645633ff4c2b66e Support list indexing, slicing and access by key
+eac73f4a9f1463d766537447f62392160ae0cd87 Keep the power-loss workload off what its rolled-back transaction deleted
+c05e4c4c4100b00c6dd381f2b40a4f5dab61a353 Document the changefeed: what it is for, its policies and its format
+445937e7b7706fe7a11fc8241f5477361359d597 Say the changefeed is off in info, rather than keep off
+6fbc51b04922d62a7ff6cb115d491392f1dc0042 Set and inspect changefeed retention from Java
+6d9af9ae7c3f621830599972b53e8569d2fa06fc Set and inspect changefeed retention from Go
+bcc4507fbb7a1e0ea7981c46fbd2512aed98f94b Set and inspect changefeed retention from TypeScript
+9b054c59421bb4b4965be83e2a1aee643083f282 Set and inspect changefeed retention from Python
+dbb9497e9dcb2cb489ed363274dc9eb8218e130a Show, set and trim the changefeed from the CLI
+eab80233b1aa88bda1cb7958fee70ba667586896 Set the changefeed's retention through the C API
+a67ce14113db2942d9821d3c2f496278236b843c Store changefeed events compactly, and keep only what a policy says
+c850292ba67de8f88ab6d23231c4b0f8e41f0eff Open a database whose log was cut short while it was being created
+df91847c58e6bd1b505582a737cca680b8fb939a Record what the changefeed returns for every kind of event
+87d01cbee1b2523bfc1f9b22542992f99177368e Apply a transaction's nodes and edges in id order
+592d01054b245054e357e5509c4f918f345e8117 Split a full leaf next to an in-order insert, so ordered trees fill their pages
+f31fd6a521ad1ab56df5cdbf511c3af85c8e6d0a Say in the bindings that the adjacency cache option changes nothing
+4dde8f8e57e5ba2ca5645d5082418faadc5f927c Keep the adjacency cache to committed edges, and say who reads it
+f0b730da3677e444ca7b809b693b7a6152850bed Plan a pattern that starts from a relationship type as one walk of the edges
+0af6f534a4b0bfd7a54f69c75ab4fd3b21b8768f Find a transaction's staged nodes by indexed value without walking them all
+699bef758ec33b549abb4383684a85a3cf672a3d Keep property index declarations in memory, and leave unchanged entries
+735615a4938876601ab9f175f25406415cc929d8 Answer ranges, prefixes and ORDER BY ... LIMIT from property indexes
+0d0aa09be2533d342cc8dbec12fe8a400b07f6df Return MATCH (n) in id order and drop its per-node hash set
+84a55ca3d68f616639872599221c8bd2ebb5c683 Refuse an edge record with an unknown value tag instead of reading null
+611ef514d1bdcf38b65be441e731708cd25a3c2a Stop copying a whole node or edge twice to change one property
+ffab1ec304addba7b9ee8712045ce3a6c6caac23 Rewrite only the edge record when an edge's properties change
+18d6ea35fde77c5dc7a23ab9e194573df2e597c2 Document RDF import and export
+d4c97a97b2fbd86d8a57c4533e04bd1d6eb0564a Test RDF import and export with a file for each rule
+f14799489f5607d006b67c1baa9fe997fca4439d Import and export RDF in Turtle and N-Triples
+ce1b21a1b122baa2e033904e96f39b0536710c5d Add a streaming Turtle and N-Triples parser for the CLI
+2d39fc678b5e3dbfd229a7714eee7530d72ebdf6 Say in the release notes that a node keeps its vector without labels
+6baec0308bb70dc9bb12239645e27912e059db90 Add the file-format, durability and query-semantics changes to the release notes
+7d94dd0851c65774bc0acf21a067044cb95a43d4 Add vector metrics, the delete rule, sync options and recovery to the README feature lists
+29677392c8ced3534573f0cf35af77c4c0f704f3 State that the automatic checkpoint runs inside the commit, with its measured cost
+c4b29626e0aef0b26ee71a3ea016c72e9957919e Say in the transactions guide that sync settings are open options and that read-only opens recover
+12cbd2acb79fdb0d73554838754707fd6bcf0b20 Describe the stored node id counter and the delete and endpoint rules in the graph storage page
+9a98863855c5903a34cb98a3de471513b668b947 Describe the power-loss simulation and the overlay filesystem in the testing and VFS pages
+a0330cdf1cb550612166ef909cca7a5a34bccc39 Describe vector metrics, stored index settings and score() in the search guides
+cae70a382a88b17cafc9db2c97cbe84e53a92603 Describe format 4's header, the zero-checksum rule and the buffer pool's fetch and page-table fixes
+64483baba22fd4b1763bebf8630af55da31a5001 Describe log format 3, exact replay and read-only recovery in the log and recovery pages
+65de9da26d9e6d4e49b86072320dc734f5d79c96 Describe the recorded vector configuration and the score in the search architecture pages
+b15964da4d0529eefa8659f11ad31106bd38f3b7 Add the node delete and vector reopen changes to the client migration notes
+6238cc58b43f487036a850ec2d4012ed98473e0a Bring the query execution page in line with diagnostics, search marks and exact comparison
+0131cee3faebae9727a741af3914d7fda209bc6a Document the v5 open options, detach delete and query errors in the Java pages
+d8137c0eeb48143d713d1402084e18e8925ef5c4 Document the v5 open options, detach delete and query errors in the Go pages
+12c52ef1ca80fc8dcffb27fde41485f9e107b256 Show the CLI opening vector databases without flags, query errors and read-only recovery
+4b89371bdd20544ac4d0464301b137d8f765cfa1 Document the v5 open options, detach delete and query errors in the TypeScript pages
+9c7f0cbfdc5ddcb9ca6eb161e75a1d7fcb314488 Document vector metrics, returned search distances and score() in the Cypher search pages
+c0db6d3165c9a52caffd3f8038e3590f292d26be Say that a MATCH never reuses a variable-length path's relationships
+ccf490d095c8e91669085e32d12afb2bbc82b5e7 Document query errors, character strings and exact number comparison in the Cypher pages
+0b16529a8d150b95e3345861b8b32fbb8763dc88 Document the v5 open options, detach delete and query errors in the Python pages
+ff06b92c145b6fdad07daecbafa84903625805c9 Document lattice_open_v5, the new error codes and detach delete in the C reference
+db402678dea5e6eca6d741ed48bc96177b645bf0 Describe per-open sync settings, recorded vector settings and read-only recovery in the configuration pages
+e3a2175bb0e0eaa19f8984efd0620d1a406a93c5 Keep a node's vector when its last label is removed
+5c74735218484afc011e232d254f77ec7ac79d44 Check that a refused query leaves the graph alone on a database with a log
+44f05122cd04eb3c3630915ef45eddf33679f701 Look only at a node's own pending edges when deciding whether it can be deleted
+0847a5cc46f498e339ccc52679bd0f0f53770135 Report the database's delete and endpoint refusals as query errors, with the direct calls' codes
+9ca74c22b3f52b4b2064348735bcf7a89793a145 Say where and why CSV import cannot read a file
+b6665d14be003bcd488a6793b44fa3033aa06f6e Show huge and tiny floats in scientific form in CLI tables
+5d30e8bccb280a2cd9df51482271119fe8eef9dd Correct comments that describe the query cache, Materialize and DeleteEdge wrongly
+aff66b6a942f2945ad91a875e59d3dc55f52e560 Look only at a node's own pending edges when expanding inside a transaction
+e3b862807bdd020039ed37f26b2655e2181f43b7 Read one relationship property, a type or labels without decoding the whole record
+2b76a3aa40b8f8d83c706363e1ee8e26eaf8702d Run a full-text search once when the MATCH's index seek already ran it
+a43f9c672c63fd14f0ff25447a6934121bfcccb7 Return the distance and score a search measured, and keep LIMIT bounding a search sorted by it
+77a8d1a51438ad42b41b2a17edc5df083a7f5246 Keep a variable-length path's edges from being matched again in the same MATCH
+4109d03988a3aee90592413bb8a1a312f58ee1eb Count, cut and change the case of strings by character, not by byte
+97e9b0a935a9aac9bb9ebf09aa5f05d66ec3e759 Compare integers with floats by their exact values everywhere
+050a84c9d18580fb6851ee84eba82375388ed95d Say what failed and where when a query fails, and stop reading failures as null
+05fdc816c9554915b340fce56976ca71b30ba3f5 Grow the pool without sweeping it when every frame is dirty
+bf1c730fb5f41bfad3d3daecdcade799a89cb9d3 Keep the page table small and free of tombstones
+aca77f8fa5e6de5ea2836b1340e3707339ab6bd8 Skip a large log record a crash cut short when other records follow it
+efd9361ec60d6dbfb58d955f42dc6281241ebe11 Make a fetch of a page still being read wait for it
+023bc6e831d27781a94d3054b57c4afe04f738df Accept a zero page checksum only for a page nothing has written
+d24a3578d77b0c31ff69a8835e6a9e2ad0489b45 Recover a crashed database in memory when it is opened read-only
+818d9b49c762782466744c5499e70bf9a73c2eaa Keep a log of vector changes opened without vectors an IoError
+0a666a47ca78ec8d68d69aab7d484713128f8fda Run the power-loss harness in the crash suite
+6e81aa3206f805ec7a191c2bad3e0c72d0d074c4 Sync the directory when the log file is created
+a29f0babdf099d0ba7a840fdf4b9f54983b2a43c Record in each log frame how much of the log was synced before it
+4f9302aabdcca1c3098fc29d8c3040f01f11ceb9 Replay each logged change as an assignment, and refuse a log that cannot be replayed
+e6a31966a208f24829f26a229f9908b3c52961e6 Add a power-cut disk model and a crash harness that drives it
+9ee25a890c41fedcf9f63e2754ecb104b347c1bd Let a database run on a filesystem the caller supplies
+14827dc6ca9b32026750d3dc9337785b5bfb35ef End a Java transaction whose commit reports it aborted
+c7e6c5c5215a6a15432b5cd1c320c6974aed6a3c Name the needs-newer-writer error in Java
+c75f7e8af61942b0bebdb72ea0e2e9d5a9062b57 Name the needs-newer-writer error in Go
+4e41007019917745f6ff849c6814e2cc0d24e991 End a TypeScript transaction whose commit reports it aborted
+d013ad39a63e1c3a5318c87b16b2c32bfe745e64 Name the needs-newer-writer error in TypeScript
+5f2fe6c283feb77a6672c19b2b7d2d23441ac5f2 End a Python transaction whose commit reports it aborted
+7f3a8b8c96213351b1da5c8e8209b9fa3a7cb3d8 Name the needs-newer-writer error in Python
+7f4626bd8948c97804a4567370c33c65948139e4 Let a file say which releases may write it, not only which may read it
+1839c03e1958586ddce2ba6a880d38de5e4a8d5f Open with v5 options and detach-delete nodes from Java
+a71addf1fc9321d4cd9d2a3b9d5e3b38cb330dde Open with v5 options and detach-delete nodes from Go
+66c8253674e130e41fac2e39697cf8e7c743c99c End a Go transaction whose commit reports it aborted
+7dcacffbe34578e4be9e1c47d3fd11a9bf4e7e6f Open with v5 options and detach-delete nodes from TypeScript
+45475b44ad05154b8c0ce9e586832e0831a32dcd Open with v5 options and detach-delete nodes from Python
+00a3b87d78796df7a1809ae8ff000bb84e17690d Say what the embedding client's timeout_ms does not bound
+9583a75e040caeb16b1222667b930ed57ee664b3 Add lattice_open_v5 with durability settings and vector index options
+d9eebf793a2066974ca5aca0d4a13765b934a3f6 Let an explicit sync setting win over the environment
+4f8900b3754daad8f2cac2dc4785a90c03160a87 Refuse node deletes that strand edges, and edges to missing nodes
+94f311a8485e78e45a3c0d01810d26e53e685279 Let the CLI open a database's vector index without being told its size
+cc4a5f13c8a646ff4ee6b942171510aec0eeceed Keep the node id counter and the vector index configuration in the file
+2284e4c4bad08478744fa65923436c0b1d8c85e3 Say what the open and close checkpoint leaves alone
+29fd00dbfb3930b8ae2f7b58a64b1bd156b56e10 Describe DISTINCT with LIMIT, min and max, and functions of null as they now work
+c70e3ba0b1b83c348a7bf43757617c2528572c41 Bring the storage pages up to the latest open, index and HNSW fixes
+d024a8596d5b91ff8053941967d7809d91535de5 Drop the 32-term cap and the required excluded phrase from the full-text pages
+4e44656eb78c74727ee8676eef7fd5744b369633 Name 0.17.0 as the release these changes ship in
+e9212c8a1584a5cd33d5b0ca91cea642c3612480 Replace the release notes' performance tables with one head-to-head measurement
+028374142d8d7c33d9e886a466dca00ed5bb4c73 Use an arrow the book's fonts have in the log append diagram
+c268ed699eeb44967c7a0d2f92b151ba713178ff Drop a release note for a fault that never shipped
+a257b0be90e29dc88c1f3b0b3626326faca8887f Add the later fixes to the release notes and correct the adjacency cache option's description
+e088471e0ab4b59c2a44adc56bd8fd1272865ae5 Refuse to open for writing when the edge id counter cannot be read
+e5f73bf5274fdd229441c69633158ff1549b453b Seed the levels in the HNSW rebuild page test
+5dd3df5a1630938acb5c908090e5b5be6160b9a1 Say that nothing behind the C API reads the adjacency cache
+cf0de3e4376bbcee40ceb1a717c0fce7b0ba2791 Say what edge and posting storage actually write
+22ed6e7699fdd376005b4802427c83ec06415588 Write property index declarations and index drops to the file before returning
+dcab223831999deb7598d76eab761f2c21b1bfd4 Say why vector and posting pages lay out 4096 bytes on larger pages
+01a890cea90145a50bc1851840fe6bcc19a803c9 Refuse to open when the symbol table cannot be scanned
+6f58d553766808b147ed016ae8569d6d16b9f991 Report a neighbour candidate whose vector cannot be read
+a3c5247185cbf2bdf6687a09954e74bace80d531 Free the old graph's connection pages when the HNSW index is rebuilt
+2bf094b19dcfb12f11098ccbdd2bfbc7d9d7ea9a Keep a replaced HNSW node from entering its own search
+504c97f0ea60cd67b3e3faaaacd225364efd7bce Free only the highlight snippets that were built when one fails
+0b65ad3091e2c6576995ecb6e1fef8e619426e3a Keep highlight snippets on whole UTF-8 characters
+49fcd96723ca1bbb1230b56ec3f5eee911c1d840 Start an FTS declaration from an empty scope, and clean up if it fails
+861e249f40f39f84d7b6d179ab3c21891e114932 Drop a half-made term entry when indexing runs out of memory
+f39a5fa9f47957a58e2fc51385f3d6ae6b4ea324 Free only what node and edge decoding finished when it fails
+afb73c69e8d73d4c491a404b38bd63fe4a033bc4 Merge pending edges into fuzzy search and widen its base search
+6e42077c32a8a3434a79c326e0155f8969d6e249 Record documents with no terms in the FTS reverse index
+c8471199a46777ff626dc316f43fd75f1c60c844 Parse every phrase of a query, and exclude a phrase marked with '-'
+a77768110dab0f234279f6abfd8b12aca16b129c Require every term of a query longer than 32 words
+6b759c3f54c7beecb6412a8979b18352b501ff5a Keep reading a posting list whose first page deletes emptied
+d41ef43fe92f6855d9004b5971f790b8e6945c3c Measure float and id cells before padding a result table
+334973e2a3b772bea6100d6aea7c84826174f05f Order min and max the way ORDER BY orders values
+022413879d34f1b8590d42d559fd461cca2d4f75 Apply SKIP and LIMIT after RETURN DISTINCT removes duplicates
+74227dff56b77d85b94d0c6379cb8d26139285a8 Show prepared queries and batched label reads in the query diagrams
+780a03ebfbdf45731026b4f4265abb7591d3c9d8 Return null from size, abs, id and range of null; read map entries by key
+e14ffcd51f6cac711689892595ae396b426733e0 Stop the result table overflowing on the smallest integer
+52bfc5a3030f3eade67733187f4d58e07f5cf089 Open the database for each pass of replicate --follow
+839ff34d3baef47e9bd6cb36a1651d4416612d6a Add the query-engine changes and the latest fixes to the release notes
+2b48192e1545f292f629a70c3c9789fc5ad134a2 Update the unsupported-Cypher list and the README feature lines
+e00bddaf55739a08f654030c150122b9b159cd2e Bring the query execution page's prose in line with the operators
+20e8693f59134ec95d18137b6958e8b8f310ac37 Document the query-engine changes in the Cypher reference
+45da02b6577645d7d48556d3bf3f9cf6e1b5a014 Describe how a <=> predicate widens its search over the pattern's candidates
+5bf53669ada4f600136a88a480f462400befa6d9 Name the embedding timeout field in every binding
+ac0764df18c24bd24be12006b44dd4ed0761886c Match the full-text and vector diagram alt text to the diagrams, and spell out empty values
+53bc3795e9b8015d397702db7ff7fac10b82a3c5 Describe when replicate ships a snapshot and what --follow locks
+6e3a8064e041f00fa5cde85438640b1dd22c6410 Describe the journal's directory sync, the full log scan and when close leaves the log
+55d32f03ebbe7136ca40734a74fa44237eea9a40 Parse a prepared query once and keep it for writes() and execute
+0a4530781a7283b20438983c3b4bc4af521e40a7 Stream label scans in read-only queries so LIMIT can stop early
+eb225a33329ce3af7543865bb19f8cd0cfb332c0 Evaluate ORDER BY keys once per row and keep only the top k
+e622fec7c83aadedb1fd17dabe53555a12905e02 Read one node property per access instead of copying the node
+67b7daf25798554a43d3d764c1457b929bc3f47c Free only what a failed node decode allocated
+0806e0bb9119083a705d3d31ed38d49d06e545d4 Fix the smaller Cypher correctness findings
+fefb46d81b53494f5d5c297ddca0f94312c283e8 Support =~ with a linear-time regex engine
+79907e180419fc3308b0e2e6d749b7d3e7c3baae Sum integers exactly and skip nulls in every aggregate
+9c4d89b319683abaa94314dd69a01fd89b8f2560 Let MATCH reuse a bound node, and keep each variable's slot across WITH
+d5573c52726924bebf05d1b3b57f96d5a18f21cc Answer a vector predicate over its candidates, not the global top 100
+13dd59c971e18d153e11c01fd9f9756c43582a91 Refuse DELETE of a node that still has relationships
+b77c3f124c8adfb354e9adc1db91a571a1dbe5b9 Match MERGE on every label and property, and return all matches
+2a6f9b554f3a2eaf43d696708d0250cac85cdf0e Never bind one relationship twice within a MATCH
+034cac912cf7ceccc3db56938aa85941d0e1918e Return every variable-length path, with each edge used once per path
+12fce6c7695125b0cd49f476fe0d121e92bc8a7d Match relationship type alternation in MATCH
+0bdfc4eac0400544dcea8cbc1f7f6423cdf8b62a Refuse out-of-range float conversions and bound range()
+409c31762dadc644deb8d7e7f38b7a12dfc4417b Close an operator's input when its open fails
+ad4e373b26cec222bc116e9aa8584e0bcd380397 Name an unaliased expression column by its text
+e2eca45ac6b804c1cca0c642be657da0ca707d96 Read a variable bound to null as null
+de772d71fdcc69e0341edb6c8cfdb4719127da29 Bring the replicate help and two comments in line with the code
+a8125cde96ee42117dde138fa4897fea963ff54e Apply the embedding client's timeout to the wait for a response
+6ca6b7d6fb085375a8a8c6da2523ef75566b8672 Leave a log that ends at its own checkpoint alone at open and close
+83b31c5f990a8153ef28d12ac3c52c4a9d370134 Make the flush journal's directory entry durable before relying on it
+f4faf69fe7a6d75e6517fea342b8d05bcfc38596 Draft release notes for the durability, behaviour and performance changes
+6c11bcb8fc11ab9798d3e2e9c77f6ac2ed6cde7c Describe three-valued null logic in the function and query execution pages
+7b3e51f746426092508e364857bc919cf3eff74f Bring the API references and binding READMEs up to date with the handle and binding fixes
+88fc9b38a247ebd60f35eb98259ff0fe17b9e66a Document vector input checks, k above ef, normalized reads and set_vector keys
+3caa893e44902cc348cad519549641d6a6861baf Document Unicode FTS tokenization, ranked AND search and the node/edge index conflict
+20ae0595d545c441a810ce985d30b19edfb01e39 Describe what CLI import reads back in the conformance notes
+66a12b6fcaad3193216974b34c660f26db4979dd Document export format v2, vectors and --query in the CLI pages
+8805266ae0143e21f4241619906c18234ffba7f1 Document sync_mode, full_fsync and the flush journal in the configuration pages
+99949fb489ea51e250ce1465cfe1cd4bcd41869f Describe the journaled flush and current commit path in the storage pages
+9bc5b333df6d9dfed3ed9cefe46d8bb1aea566f5 Show when the vector index's node map is saved, and drop the client arrow
+799fd686fae539ff957b7d7a93abda78995e4189 Bring the full-text search diagrams in line with the code
+829e0ffbd25469d342178cd9f2e56f40b4fe5f9a Spell out empty values in the graph storage diagram
+640ce6c8c5343b0117e9c8152e89917350c3b2fe Add diagrams for the commit sequence, journaled flush and recovery at open
+18a6aeeaf5478be019dbfd67ae7ff2f54681bb56 Show the clock passing over dirty and pinned frames
+c781112333346ce0b8ee3990bc05beb3bbbfa017 Say the page-layout diagram shows the default page size
+7e626f04902a27a49dc629bb82583e0aa0e95212 Show the flush journal in the engine stack, and stop saying deletes rebuild pages
+3ed33f2149189766888ac8e3c42020f1a99cfef6 Correct three comments that no longer describe the code
+b257ca6c9cf6e96ca1a8dd7e9a90ffaed74d6e25 Check every later frame before calling log damage a torn tail
+512291ebbe0e39d03a5c1157fd992bd35b790501 Report FTS stats write failures and look for documents, not just stats
+3352bd7a5bb200a044391de5f489dbd2461b6caf Split FTS words by Unicode and record how each index analyses text
+4cfddb22d9cd0785d5b12b2cebf449b8a7032e67 Score FTS posting lists in batches and keep only the best results
+0a83d9adfa7447a3788ed8a3cfa3c244eb76368c Match uncommitted FTS text by whole terms, as the index does
+bc5d2ab0ed7b60c39226dfa4ed09a1be2482228c Score fuzzy matches by each word's best expansion; own expanded terms
+ee4d29ff8f1095f11a1a5a1d98e978de85de2b07 Count each prefix-query word once and split words like the tokenizer
+fd4843af7c927e581d1b78080674465de1de477d Match phrases from one start position and drop their stop words
+296c8b1ecaa783c99aca1e2478bb4b2ee60819a3 Refuse a node and an edge FTS index on the same name and property
+526f5eaeeb905e67be4365b2725f58885d6fae84 Stop long posting entries overrunning their encode buffers
+d902f0975aa0b67049ed15e2b6d2aae8cccf9cbb Rank searchWithMode results after narrowing, not before
+2e859cbd34d34257f150c74a1950aa4e3e9f8a7e Report unreadable neighbour vectors; bound list sizes to read buffers
+6ee53c899237009ff5d99fcd93f5c4fe2d9a0938 Borrow overflow vectors into reused buffers with a single copy
+664a0f625cf1427d946f1d8773e502e65fb3c30a Split dot product and squared L2 sums over four accumulators
+b650a5c3c51b7942432c0b5dfe43ab3dae53187d Repair HNSW neighbours locally on remove instead of scanning every node
+02377c72ed9789c3f0d2ea88af32c13c50677f14 Keep a list of free vector records instead of scanning for one
+b0a3ca1b960f9f682e6080b903554eadb4752e31 Save only the HNSW node entries that changed since the last save
+5379acb1b84f2debe55eb78e839e86f2e9aa9063 Score pending vectors as the index does; document normalised reads
+bef1193f93c97f36e32d24bfe047d51fa083dec8 Make HNSW insert and remove all or nothing; reject non-finite vectors
+f45f184ad41e64ff1d5c1a9dd93edccb5b35fb55 Refuse to sync a handle whose commit failed to apply
+063dfa649735e7dfeca4dfad9bf7dcabf50c2a37 Fix redirected output, partial records, and missing JSONL import
+036b4d85750eb263a7d916d00fac23408adb485a Stop and say which record failed when an import fails
+9a3a88b0beaab2ed99bb80ae94fa4707cc9df340 Keep CSV ids, edge properties and value types through import
+e60afe9b1b27bd5bc30048e973b957d0c45d23b9 Read CSV import files as RFC 4180 describes
+b13c928460b6e5fd263a712a41707a8f67f408a8 Make export --query export what the query returns
+efc2722ae39c892b251312d7ce7614bae0aab1c3 Include node vectors in export and import
+b9a9703fb52c3038857c47ea31256bb6a8ded406 Keep hex-looking strings as strings in JSON import
+cba492ccbf061879af0ed2bcaeae47cb4a4fec5b Let every command that opens a database enable vectors
+f71431101dc4f5ec216ed957e081eebc58ebe8ba Keep the vector index whole across early flushes and replay
+70cfb0c3552711d8cb89ee73cc423a0941ea5172 Write dirty pages only in atomic flushes, never on eviction
+0ee7008d4b29d1e7ad90e707c227d3224220a5cf Add a double-write journal for flushing pages atomically
+59fed5c662b321226978a675162a58809cbee548 Make compat.Mutex block instead of spin
+c8765817922564b731b5588ec92a0f6acc3709af Add BTree.replace and put, and update nodes in one atomic step
+970f2fce2479f714fac9b0b46d8b98a45a5880f1 Add BTree.getBorrowed and use it for node, edge and symbol lookups
+a14b05afddbcec02524e997e849858060fdb6e75 Delete from B+Tree leaves in place, and rebalance only underfull leaves
+c9b4c7d600324dffc27419aedcd89b39ef327be3 Build B+Tree pages in one pass instead of a heap scan per entry
+7de20860371732fefd74e9d59f2f811322b9e4bb Binary-search internal B+Tree nodes when descending
+d5d180ace6bed9170f64797d7b6f724e77ed9bf5 Compute CRC32C with the CPU's CRC instruction
+23b72f4c410bdba02f3c9d6293a43232bdfa42a1 Check the freelist head before handing it out, and refuse double frees
+d79f2f8d10f84a9ebd5fe02577c6a5b501e79210 Free a deleted overflow value's chain only after the leaf drops it
+6975939b86ffc81f8efd8a8a71dde3562dfd6209 Make B+Tree inserts all-or-nothing when a split fails
+69a890a0c0df34e62eb22863fd1fa2e44fe8d8e4 Split internal B+Tree nodes by bytes and cap key size
+ca1dcae30fc8851579a218d08de0e8bd67fc81ee Add storage-core micro-benchmark
+9ce37a21976699be29a52df3697ee8c1575634bc Evaluate a leading RETURN or WITH against one empty row
+0748950e8dfc2a7d14669081d4cf9ff83c42bf97 Check integer arithmetic for overflow
+1c5f38ba24667f3a0e52e1849aa3623df9008639 Refuse RETURN and WITH with more than 16 items
+36123f182cc30c7a8675f3f84b21c4c086d58251 Accept count(*)
+533d91688319262c8125d0304687e0d40962b3df Make % take the sign of the dividend
+116835e94de5e86e0bca5ed58e0c34e0599abd9a Apply three-valued logic to null in Cypher expressions
+bda16bb3fdc22caf222b2b83fa2f1a709f707e5c Correct the API references, guides and install notes against 0.16.0
+e05efc963ead85a0be344be8c0d3d5ac118d111d Archive finished design notes and bring contributor and site metadata up to date
+fefefc7dce2d8154109d798f3d9d986f35f21f20 Fix code samples that fail as written
+8bd96814fc8e354d6d98d4ce11a77272ae176418 Port the retrieval examples to the per-property FTS API and fix their run steps
+0029cc5e706f79c05cd8e253751415e666dede37 Point docs/01-12 at the book's architecture pages
+6eef53215013bc08f6a3dcf3f18559019a46925e Correct the architecture pages and diagrams against the code
+c855d4d5a5cf769311ee8462ac04d731fb226443 Withdraw performance and feature claims the code or benchmarks don't support
+eb4f20d2b5ff1968c2991f2d67d1468e137fc370 Fix four small Java binding bugs
+004b02a78773c87c8c912843bc864f487f7bd082 Copy large C buffers in Go without a 32-bit length
+e5cf782b64e3a4a722a6bd5ed7e6309f67bbc174 Fix three small TypeScript binding bugs
+5877b68d4c338367b8c32659df03a53b7aadc513 Fix three small Python binding bugs
+0de957c3dbd9c5eb98a35c3380cb32691ac515da Document the embedding endpoint as the full URL, and drop a stale removal version
+08047e79c41131037189451b63a401e2bad9910b Find an installed Windows DLL under bin/, and fail when a bundle lacks it
+d9f3f624986e88983a0de479e54ea52a3fb83373 Keep the Java database handle when close is refused
+4d0571c2d82171b55f1f8400f1cb6ccfef85c292 Reject set_vector keys other than "embedding"
+1f3cf439edf033a362c587f618f278a1adee24f3 Treat an empty batch-insert label as no label
+70b87fe7267a44e3560b90b2480a9b5090a6daba Reject enum values a C caller made up instead of trusting them
+e60ac27e5f8a22b27201b954b9a517a66fe4cbf4 Copy the embedding client's config strings instead of borrowing them
+37ad218d88eba66cb81186ad1748769e7666d1a6 Read edge types by length, and NUL-terminate them in C
+ea357235cb9b6a06e5f74815139abb8855a8eaeb Hand out every C API handle as a token, not its address
+bebc5203d7d1d9f9702e9035daf625b74590742c Free transaction handles when they end
+29bd207a7c27a2115961eae60cd2c8df50e38313 Roll back after a failed commit in Python query and Go Update
+10eaf9eaccea61e172bb759d5b5e6c75e290f438 Lock database-level C calls and keep close from freeing them
+7ab62fcc0f836a452914c259fe610709a282bf15 Add a sync mode that commits without waiting for the disk
+1024613ec4d76c0eb090c2fbbe5d5680049c9b29 Format src/fts/index.zig
+661be54882a878b5e0c4b55ec1bc723727ff451c Test FTS AND over documents indexed by one multi-node transaction
+96817133461c7c64e98b10100c7ddcedb2a819b5 Fix vector search returning fewer than k results when k > ef
+22f611590967dc277df33f7ffa1fd7e5f01f3e90 Fix FTS AND search ranking a truncated set of matches
+b382338f64168c42383618be947f04ba0e7af0bb Fix FTS AND search ignoring terms no document contains
+630785e36291f09e039028ce59863d48251704b3 Fix FTS AND search missing documents in unordered posting lists
+8e6ac6e92ccb7678cc4f631c9f7d0f63b6128e32 Stop invalidating the query cache on data writes
+02da0a22960f2725ba49f77f4dab5f97260b026c Drive label scans from the label index
+127085fc3a992bccd8ec7ee41e80c333625fdf8e Make changefeed sequence assignment O(1) per append
+5d79894fb97c0da069fdd9f3cb2cc74b064278de Use smp_allocator for the C API outside Debug builds
+4c4f17e691abe413aea04f261fcabf8c8f55174a Open a log whose tail or header was torn by a power failure
+102fe5ecd2160d3db47346504e5a97dc799c17e0 Make the synced commit record the commit point
+bc35ee48709bcc453f8abd617c1983a6e3205e79 Close gaps in what the fsyncs cover
+b35de996b80a684f36c9f4d6a43d42da602de52c Refuse to open when the node tree cannot be scanned
+73c2cc15d772391c2d0836c1805df428ff8e4f72 Empty the log after recovery and at close, and number transactions past it
+6924fded09b62ec15c350e7737137e7aa77aa0f7 Keep transactions that write nothing out of the WAL
+851a5b71fc327e03f4c7d0525f434c15b17685a8 Stop node deletes from making a database unopenable
+1ba8aa8607238fac3c6a2132ab0923e0db8200d2 Save tree roots and the vector index in every checkpoint
+ddfa856fdc9e12fda431ac0038b1b2a396261d3f ci: run the Linux Python 3.9 tests on Ubuntu 24.04
+0f9bc087fda3e7af06561d94f7e5203dc02977d1 Release v0.16.0
+3f797d5f5e9c98d67d7c940320a555526445873d Recover committed vector mutations from WAL after process crashes (#22)
+f8e778359a54c4a79d7a49210bf75aa152f47820 ci: give Windows test binaries time for a sibling to let go of their pipes (#20)
+8c2c672b89203ef8a594a622c1121da7dd39a4d1 repl: show the prompt, and what each command printed, before waiting (#17)
+473181373fec4a1bcd7824c45077c8bff95942a4 test: run the CLI's own tests (#18)
+90eaf5c1c08eb0085336b0c3a80f8efda4736c26 ci: let each platform's binding tests report whatever the others do (#19)
+0baa12c56b02dab18880d27add81a7272fbc1142 storage: copy what was committed even when there is no log (#16)
+610b8d89da1601a064b508dc4a7f2ef5226c612f Keep the page count in memory instead of asking the file every time (#15)
+1973d6bcc966d9baf2d4950554f18614d3254d2b Windows and Electron support, plus a release gated on the full test suite (#11)
+827891e2c6fd55d13aa8f8284a7c7043f68b60fd repl: leave the Windows port to be written, not written badly
+3ec32850ed11d7202665fbaef97333aa6e710c1b ci: keep Windows compiling, and say what actually blocks running there
+950666725a60c36af6eb5504abe0176891f5954f repl: put the history file where each platform keeps user state
+5362c28727913c0f20c25e869c136543ab8076e3 repl: put the terminal behind a platform boundary, and build for Windows
+4335c7b7c2d0b5e6a4817d0b29107cc682c38240 repl: decode keys from bytes in one place, apart from the platform
+c1539c05a6deda54a00a578d36309f69970ded0b fix(bench): measure the database, not the allocator or a debug build
+68d3dfdb511ed075de87a32982c63fdbfff6bfdf perf(query): seek the rarer of two ANDed full-text predicates
+e58a17f9bb1508ccb2221761b444e053c76691c4 ci: compile the benchmarks on every push
+43aedb8fbdf3d14d6042f152ff5683e0defbd6e2 fix(bench): migrate the benchmarks off the removed full-text API

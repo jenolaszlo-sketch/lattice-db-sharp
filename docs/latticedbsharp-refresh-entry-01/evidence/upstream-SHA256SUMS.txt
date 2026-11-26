@@ -1,0 +1,6 @@
+9dfd4d0b2ed161075b6b6090e5e413f39c54476f3d545adcefab30427c1b82bc  latticedb-0.18.1-aarch64-linux-gnu.tar.gz
+8946f214e09ae473d7ccb5a914800cf504e9c3b568bdbc4a4246148e1a66580b  latticedb-0.18.1-aarch64-macos.tar.gz
+813c77628d8856775cca649e7ed9e90565da47146e8534e87e3b4ab3808ef8a8  latticedb-0.18.1-x86_64-linux-gnu.tar.gz
+dcc5d941fed3d3696deff137ebae71554099addb0cc306fa4474d5ec8570554d  latticedb-0.18.1-x86_64-macos.tar.gz
+33b771fef1f09f2df32d6dc372bd37ebec40a32999cd6148c7a85a8624730163  latticedb-0.18.1-aarch64-windows-gnu.zip
+b57f5640d049b8b5ed792c8f326b890c37974873df9273f4f0c19743f5483a34  latticedb-0.18.1-x86_64-windows-gnu.zip

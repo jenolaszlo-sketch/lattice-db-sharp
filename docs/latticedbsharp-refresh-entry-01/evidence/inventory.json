@@ -1,0 +1,237 @@
+{
+  "packages": [
+    {
+      "version": "0.1.0-preview.1",
+      "source_revision": "ae5b05a8f47c977e7a98139f4d270a0ebf8e216a",
+      "package_sha256": "af4ce9d9d0389d08e53b7db69a20e8deb42ac6c6a0c2c6d0eee41eb36121cf13",
+      "managed_dll": {
+        "lib/net8.0/LatticeDbSharp.dll": "b3f478ec218b1eb8af64e8ffbc591e68772decb87b128697677194118f97668e"
+      },
+      "signature_present": true,
+      "native_assets": {
+        "linux-x64": {
+          "file": "liblattice.so",
+          "bytes": 14374704,
+          "sha256": "313eaafa5f2c8e15e988cb71219ed903540772c95c3f5375a827db0d891e3dc5",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 36,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        },
+        "win-x64": {
+          "file": "lattice.dll",
+          "bytes": 2580992,
+          "sha256": "6742e099b4b0db73f626d12763d4466306c2e9467e3db2a0ed1c8895e657c459",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 36,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        }
+      }
+    },
+    {
+      "version": "0.1.0",
+      "source_revision": "1afb0252643c41f1e7b756e395ae358a32a315a0",
+      "package_sha256": "87d6041b09999309fc3284fc77a4e30b171ead8b60be240fd0efc9f6ffd0fcca",
+      "managed_dll": {
+        "lib/net8.0/LatticeDbSharp.dll": "4f61d665da9d33ef119354ebf79942b950d78f5e514ca221583c93051d71f0d2"
+      },
+      "signature_present": true,
+      "native_assets": {
+        "linux-x64": {
+          "file": "liblattice.so",
+          "bytes": 14374704,
+          "sha256": "2eb5aaea3ed87093e3af19bf38b9ff260a44f0e9e18dc6f0253b3c48834b1535",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 48,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        },
+        "osx-arm64": {
+          "file": "liblattice.dylib",
+          "bytes": 2173424,
+          "sha256": "9d59df5933306f177e71dd06e78db1120eb6c8cd81b0b3a29cb4be945bc02822",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 48,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        },
+        "win-x64": {
+          "file": "lattice.dll",
+          "bytes": 2580992,
+          "sha256": "db4e903fda3494c7fcbfd41027674ab112381fec78b1ed6e1362c73e8f98366d",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 48,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        }
+      }
+    },
+    {
+      "version": "0.1.1",
+      "source_revision": "2d62668002f8c2efc43255983948d26ca3b86fba",
+      "package_sha256": "6f7318a5a5c3e22833ae064acd161383a4783cfaa934b3f026450b040f0479e4",
+      "managed_dll": {
+        "lib/net8.0/LatticeDbSharp.dll": "fa1d48a7d1a55059db28bd201bf49967fe2effba4f27970e4b7a203c83c16600"
+      },
+      "signature_present": true,
+      "native_assets": {
+        "linux-x64": {
+          "file": "liblattice.so",
+          "bytes": 14374704,
+          "sha256": "07e09b4dcbe2d4b1c7f9dbf50f6308c57a92b72cd36711717930b527b4ac2ec2",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 48,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        },
+        "osx-arm64": {
+          "file": "liblattice.dylib",
+          "bytes": 2173424,
+          "sha256": "3fa31891fda1d483943fc4792c08a8f10c240f6bb2760d1bac168683f64da9ac",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 48,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        },
+        "win-x64": {
+          "file": "lattice.dll",
+          "bytes": 2580992,
+          "sha256": "77f9e7d479325c13c943393a6ec3162d59cce65a853cbf6d01b31b6ba12d60eb",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 48,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        }
+      }
+    },
+    {
+      "version": "0.2.0",
+      "source_revision": "40bc81ce8806602d09017037ed3e13c39d342109",
+      "package_sha256": "04bda0b634306bb664dd36e7cb7a33822ec45ce52061fae7baf64bf81b35ac9e",
+      "managed_dll": {
+        "lib/net8.0/LatticeDbSharp.dll": "d803ca19fad1c0628558b0c8f6b5387471ef72d69db67a543e5b3e7c4555cf46"
+      },
+      "signature_present": true,
+      "native_assets": {
+        "linux-x64": {
+          "file": "liblattice.so",
+          "bytes": 14374704,
+          "sha256": "dc5b45344fb05f6db2b9c77bf8dbbc0d0dbcf937494e5d69a419d7c25321687b",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 84,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        },
+        "osx-arm64": {
+          "file": "liblattice.dylib",
+          "bytes": 2173424,
+          "sha256": "8d99e8224d5ca062f12042f0a899c69bb8db21f73d917a5e67805c0b0309e660",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 84,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        },
+        "win-x64": {
+          "file": "lattice.dll",
+          "bytes": 2580992,
+          "sha256": "3dec7386cf0adbf96962f89ab818a4236afc82bbf80086b30a87cecdbacfd6c1",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 84,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        }
+      }
+    },
+    {
+      "version": "0.3.0",
+      "source_revision": "6a07c06a3f4177d6b6b4f132ab400bb0dffae042",
+      "package_sha256": "714a712fcce6694e471cf3970bc1a7fb31f62735627f19f2afb86c8bc880bef0",
+      "managed_dll": {
+        "lib/net8.0/LatticeDbSharp.dll": "8b25401736c3a1d80c50fd099cf65c3ed00976c9b313a82f4fa940f7fd4e4302"
+      },
+      "signature_present": true,
+      "native_assets": {
+        "linux-x64": {
+          "file": "liblattice.so",
+          "bytes": 14374704,
+          "sha256": "1a1d692ee3a60be9e72b0e11d25b373354a7564beb6c1d97fc41117f779f5c25",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 84,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        },
+        "osx-arm64": {
+          "file": "liblattice.dylib",
+          "bytes": 2173424,
+          "sha256": "93aaaa0baac3d26c15b3719450de8a3a4c71032bfd4eb8743d76e54d7695c267",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 84,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        },
+        "win-x64": {
+          "file": "lattice.dll",
+          "bytes": 2580992,
+          "sha256": "edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914",
+          "upstreamVersion": "0.15.0",
+          "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+          "zigVersion": "0.16.0",
+          "sourceMode": "upstream-plus-patches",
+          "verifiedExportCount": 84,
+          "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "baseline_declarations": 104,
+    "target_declarations": 115,
+    "imports": 84,
+    "added": [
+      "lattice_changefeed_status",
+      "lattice_changefeed_trim",
+      "lattice_checkpoint",
+      "lattice_deserialize_borrowed_v5",
+      "lattice_deserialize_v5",
+      "lattice_free_vector",
+      "lattice_node_detach_delete",
+      "lattice_node_get_vector",
+      "lattice_node_remove_vector",
+      "lattice_open_v5",
+      "lattice_set_auto_checkpoint"
+    ],
+    "removed": [],
+    "changed_declarations": [],
+    "baseline_missing_dll_exports": [],
+    "target_missing_dll_exports": [],
+    "unused_imports": []
+  },
+  "target_windows_dll_sha256": "6e752adf300c8337848fec0111a5158e5499f6856411a0a2c93f9b437e2e05b0"
+}

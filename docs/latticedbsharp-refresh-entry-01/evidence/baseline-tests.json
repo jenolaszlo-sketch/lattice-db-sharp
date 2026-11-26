@@ -1,0 +1,251 @@
+{
+  "revision": "6a07c06a3f4177d6b6b4f132ab400bb0dffae042",
+  "os": "Windows x64",
+  "sdk": "10.0.401",
+  "tfm": "net8.0",
+  "native_sha256": "edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914",
+  "suites": [
+    {
+      "suite": "unit",
+      "passed": 13,
+      "failed": 0,
+      "total": 13,
+      "skipped": 0,
+      "tests": [
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Byte_and_vector_accessors_do_not_expose_backing_storage",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Managed_binding_assembly_has_the_expected_identity",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Managed_binding_assembly_identifies_the_pinned_native_contract",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Missing_explicit_native_library_has_actionable_diagnostics",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Native_diagnostics_expose_the_same_pinned_contract",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Native_label_decoder_rejects_a_successful_null_output",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Native_recursive_pointer_overflow_is_reported_as_invalid_data",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Recursive_value_builder_enforces_depth_and_allocation_limits",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Recursive_value_decoder_rejects_oversized_native_lengths_before_dereferencing",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Rows_support_ordinal_access_without_losing_name_lookup",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Value_strings_reject_unpaired_utf16_surrogates",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Values_define_equality_for_every_shape_and_ordered_collections",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.Tests.ScaffoldTests.Values_use_structural_equality_for_nested_data_and_order_independent_maps",
+          "result": "Passed"
+        }
+      ]
+    },
+    {
+      "suite": "native",
+      "passed": 43,
+      "failed": 0,
+      "total": 43,
+      "skipped": 0,
+      "tests": [
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Concurrent_reads_on_one_transaction_stay_consistent",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Corrupt_database_file_fails_cleanly_without_harming_others",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Database_deserialize_rejects_corrupt_bytes",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Database_serialize_deserialize_round_trip_is_independent",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Edge_delete_properties_and_traversal_round_trip",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Edge_operations_reject_read_only_disposed_and_malformed_input",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Failed_batch_requires_rollback_and_reports_native_progress",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.File_database_survives_close_and_reopen",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Finalized_transaction_releases_database_child_ownership",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Full_database_serialize_restore_preserves_graph",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Full_text_search_scores_and_drops_cleanly",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Hash_embeddings_are_deterministic_lexical_fingerprints",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Identifiers_reject_embedded_nulls_before_index_or_fts_operations",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Invalid_cypher_preserves_structured_native_diagnostics",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Managed_open_options_match_the_pinned_native_abi",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Memory_database_commits_and_reads_a_minimal_graph",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Native_crash_recovery_preserves_committed_data_and_allows_new_writes",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Native_file_locks_are_cross_process_and_release_after_kill",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Native_library_selection_does_not_change_after_database_open",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Native_node_graph_mutations_rollback_and_reject_ambiguous_labels",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Native_node_graph_operations_reject_read_only_and_disposed_usage",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Native_node_graph_operations_round_trip_labels_properties_and_vectors",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Nested_list_and_map_values_round_trip_as_detached_snapshots",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Node_enumeration_lists_labeled_and_all_nodes",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Pinned_native_library_opens_and_reports_its_version",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Prepared_query_binds_parameters_and_preserves_result_column_order",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Prepared_query_exposes_advisory_write_classification_and_disposed_behavior",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Prepared_write_query_observes_explicit_commit_and_rollback",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Property_indexes_serve_indexed_finds_and_drop_cleanly",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Query_conveniences_enforce_cardinality_and_complete_parameter_sets",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Query_result_must_be_disposed_before_its_query_and_database",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Read_only_transactions_reject_mutation_before_native_dispatch",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Repeated_create_query_dispose_cycles_are_stable",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Repeated_database_lifecycles_keep_process_memory_bounded",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Repeated_database_lifecycles_stay_memory_bounded",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Rollback_hides_created_node_and_close_rejects_active_children",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Scoped_transaction_helpers_commit_and_rollback_without_lazy_owner_escape",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Second_open_of_locked_file_fails_fast_instead_of_hanging",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Second_writer_is_rejected_until_the_first_writer_rolls_back",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Truncated_tail_repairs_or_rejects_within_process_deadline",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Vector_batch_insert_search_and_bind_round_trip",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Windows_file_paths_support_unicode_and_long_wal_suffixes",
+          "result": "Passed"
+        },
+        {
+          "name": "LatticeDbSharp.IntegrationTests.NativeFeasibilityTests.Windows_file_read_only_open_rejects_writes_and_missing_paths",
+          "result": "Passed"
+        }
+      ]
+    }
+  ]
+}

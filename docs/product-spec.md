@@ -8,7 +8,7 @@ LatticeDB exposes its primary API through a native C ABI. Existing Python, TypeS
 
 The goal of LatticeDbSharp is to provide the same capabilities to .NET applications without exposing P/Invoke, native handles, pointer management or manual memory ownership to consumers.
 
-The initial motivation is Penghou, particularly Hetu and potentially Cangjie, but the package must remain independent of Penghou concepts.
+The initial motivation is Penghou, particularly Andirit and potentially Cangjie, but the package must remain independent of Penghou concepts.
 
 ## Goals
 
@@ -33,7 +33,7 @@ The first release should not implement:
 * an object graph mapper or ORM
 * automatic persistence of arbitrary CLR objects
 * Penghou-specific graph schemas
-* Hetu-specific abstractions
+* Andirit-specific abstractions
 * Cangjie-specific memory abstractions
 * automatic RAG pipelines
 * automatic embedding generation through Baize
@@ -911,7 +911,7 @@ Target:
 0.2.0
 ```
 
-This should make the package sufficient for a real Hetu experiment.
+This should make the package sufficient for a real Andirit experiment.
 
 ## Phase 3: durable event capabilities
 
@@ -947,11 +947,11 @@ NuGet release automation
 
 A stable `1.0` should wait until both the API shape and upstream ABI integration have proven themselves in real usage.
 
-## Hetu validation spike
+## Andirit validation spike
 
-After Phase 2, create a separate experimental integration in Hetu.
+After Phase 2, create a separate experimental integration in Andirit.
 
-Do not add Hetu concepts to LatticeDbSharp.
+Do not add Andirit concepts to LatticeDbSharp.
 
 Load a representative repository as a graph containing:
 
@@ -997,7 +997,7 @@ Construct the smallest useful context set for changing a workflow behavior.
 
 The success criterion is not merely that LatticeDbSharp works.
 
-The spike should determine whether combining graph traversal, semantic search and full-text retrieval materially improves Hetu's context selection.
+The spike should determine whether combining graph traversal, semantic search and full-text retrieval materially improves Andirit's context selection.
 
 ## Acceptance criteria for 0.1
 
@@ -1040,7 +1040,7 @@ LatticeDbSharp
 Domain-specific behavior remains above it:
 
 ```text
-                  Hetu
+                  Andirit
                     │
                  Cangjie
                     │

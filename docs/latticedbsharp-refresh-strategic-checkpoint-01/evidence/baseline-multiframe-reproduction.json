@@ -1,0 +1,332 @@
+{
+  "subject": {
+    "bytes": 2580992,
+    "sha256": "edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914"
+  },
+  "fixture_wal": {
+    "frame_size": 4096,
+    "frame_count": 12,
+    "version": 2,
+    "bytes": 53248,
+    "frames": [
+      {
+        "index": 0,
+        "frame_number": 0,
+        "record_count": 7,
+        "data_size": 689,
+        "prev_lsn": 0,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17,
+          16,
+          16,
+          16,
+          2
+        ],
+        "commit": true,
+        "offset": 4096
+      },
+      {
+        "index": 1,
+        "frame_number": 1,
+        "record_count": 7,
+        "data_size": 689,
+        "prev_lsn": 7,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17,
+          16,
+          16,
+          16,
+          2
+        ],
+        "commit": true,
+        "offset": 8192
+      },
+      {
+        "index": 2,
+        "frame_number": 2,
+        "record_count": 7,
+        "data_size": 689,
+        "prev_lsn": 14,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17,
+          16,
+          16,
+          16,
+          2
+        ],
+        "commit": true,
+        "offset": 12288
+      },
+      {
+        "index": 3,
+        "frame_number": 3,
+        "record_count": 3,
+        "data_size": 153,
+        "prev_lsn": 21,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17
+        ],
+        "commit": false,
+        "offset": 16384
+      },
+      {
+        "index": 4,
+        "frame_number": 4,
+        "record_count": 1,
+        "data_size": 4064,
+        "prev_lsn": 24,
+        "synced": 0,
+        "types": [
+          96
+        ],
+        "commit": false,
+        "offset": 20480
+      },
+      {
+        "index": 5,
+        "frame_number": 5,
+        "record_count": 1,
+        "data_size": 4064,
+        "prev_lsn": 25,
+        "synced": 0,
+        "types": [
+          96
+        ],
+        "commit": false,
+        "offset": 24576
+      },
+      {
+        "index": 6,
+        "frame_number": 6,
+        "record_count": 1,
+        "data_size": 4064,
+        "prev_lsn": 26,
+        "synced": 0,
+        "types": [
+          96
+        ],
+        "commit": false,
+        "offset": 28672
+      },
+      {
+        "index": 7,
+        "frame_number": 7,
+        "record_count": 4,
+        "data_size": 583,
+        "prev_lsn": 27,
+        "synced": 0,
+        "types": [
+          96,
+          16,
+          16,
+          16
+        ],
+        "commit": false,
+        "offset": 32768
+      },
+      {
+        "index": 8,
+        "frame_number": 8,
+        "record_count": 1,
+        "data_size": 4064,
+        "prev_lsn": 31,
+        "synced": 0,
+        "types": [
+          96
+        ],
+        "commit": false,
+        "offset": 36864
+      },
+      {
+        "index": 9,
+        "frame_number": 9,
+        "record_count": 1,
+        "data_size": 4064,
+        "prev_lsn": 32,
+        "synced": 0,
+        "types": [
+          96
+        ],
+        "commit": false,
+        "offset": 40960
+      },
+      {
+        "index": 10,
+        "frame_number": 10,
+        "record_count": 1,
+        "data_size": 4064,
+        "prev_lsn": 33,
+        "synced": 0,
+        "types": [
+          96
+        ],
+        "commit": false,
+        "offset": 45056
+      },
+      {
+        "index": 11,
+        "frame_number": 11,
+        "record_count": 2,
+        "data_size": 247,
+        "prev_lsn": 34,
+        "synced": 0,
+        "types": [
+          96,
+          2
+        ],
+        "commit": true,
+        "offset": 49152
+      }
+    ]
+  },
+  "receipt": {
+    "acknowledged": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  "results": [
+    {
+      "case": "clean",
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "ccc6946aa7b25330a0c352e2de0b4d5c783b8f43febda203cc6dd717c4f01a7b",
+        "-wal": "27db69c46c1934dfd42edb3a35a5963ca0719c24ffec7421f8da666518935a59"
+      },
+      "output_family": {
+        "database": "b1c7eb3b4a6c3f62f9493fead0997d657d8919d7e1ffe2be9266c4f566557013",
+        "-wal": "efbb9778222f314eb8789c2d2638e59f5469bb0154a7630f24e0c5f81030b274"
+      },
+      "byte_preserved": false
+    },
+    {
+      "case": "truncate-final-half",
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "ccc6946aa7b25330a0c352e2de0b4d5c783b8f43febda203cc6dd717c4f01a7b",
+        "-wal": "428b923744209869c48bba5a068a9744eeded98c169ca7ce9cd2e07b97a7be3f"
+      },
+      "output_family": {
+        "database": "2543041d5650adbffa9fde503c2787bf8393a393edf5c48aad569ec248715927",
+        "-wal": "efbb9778222f314eb8789c2d2638e59f5469bb0154a7630f24e0c5f81030b274"
+      },
+      "byte_preserved": false
+    },
+    {
+      "case": "remove-final",
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "ccc6946aa7b25330a0c352e2de0b4d5c783b8f43febda203cc6dd717c4f01a7b",
+        "-wal": "2d665e6ac3e54809efd30b4971dc865a0cf5279844a9b6be0b473a5189d939b4"
+      },
+      "output_family": {
+        "database": "2543041d5650adbffa9fde503c2787bf8393a393edf5c48aad569ec248715927",
+        "-wal": "efbb9778222f314eb8789c2d2638e59f5469bb0154a7630f24e0c5f81030b274"
+      },
+      "byte_preserved": false
+    },
+    {
+      "case": "header-undercount",
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "ccc6946aa7b25330a0c352e2de0b4d5c783b8f43febda203cc6dd717c4f01a7b",
+        "-wal": "38143faeeb5031bf518faeb6b668be0b5c6e9d87a24f6f864e229430588bb64b"
+      },
+      "output_family": {
+        "database": "b84629b626e016a0a8f0e5b71afc1a6b8f2019173b8badcbd5eaaa5ec9f582b6",
+        "-wal": "efbb9778222f314eb8789c2d2638e59f5469bb0154a7630f24e0c5f81030b274"
+      },
+      "byte_preserved": false
+    }
+  ]
+}

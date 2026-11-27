@@ -4,8 +4,9 @@
 
 Provide a safe, predictable .NET binding for the official LatticeDB C API while
 preserving the native engine's capabilities and semantics. The binding remains
-independent of Penghou. A later Hetu spike decides whether LatticeDB improves
-code-graph and retrieval quality enough to replace or complement DuckDB.
+independent of consumer-specific projects. A later Andirit evaluation decides
+whether LatticeDB improves code-graph and retrieval quality enough to replace or
+complement DuckDB.
 
 ## Phase 0 — prove the native boundary
 
@@ -186,12 +187,14 @@ retry, or distributed messaging framework.
   gate has proven one runtime identifier: Linux x64, Windows x64, and macOS
   ARM64 each build, gate, and pack independently.
 - [ ] Native compatibility matrix and upgrade protocol.
-- [x] WAL recovery, corruption, checksum, read-only, full-database, and lock
-  failure tests: widespread file corruption fails at open while a healthy
-  database stays usable, truncated tails repair or reject without hanging,
-  full-graph serialize/restore preserves 100 nodes and 99 edges, second
-  opens of locked files fail fast, and single-byte tolerance in unchecked
-  space is documented rather than asserted.
+- [x] Process-interruption WAL recovery, corruption, checksum, read-only,
+  full-database, and lock failure tests: widespread file corruption fails at
+  open while a healthy database stays usable, truncated tails repair or reject
+  without hanging, full-graph serialize/restore preserves 100 nodes and 99
+  edges, second opens of locked files fail fast, and single-byte tolerance in
+  unchecked space is documented rather than asserted. Post-acknowledgement
+  storage alteration remains a documented limitation; see
+  [durability.md](durability.md).
 - [x] Memory stress/leak checks for every result and buffer owner: 100
   create/query/dispose lifecycles stay within a 64 MiB managed-growth bound.
 - [ ] BenchmarkDotNet project measuring wrapper overhead separately.
@@ -199,9 +202,53 @@ retry, or distributed messaging framework.
   analyzer-enforced API declarations shipped for 0.1.0, full XML surface docs,
   and the package verifier contract covering all three RIDs.
 
-Stable 1.0 waits for real consumer use and at least one upstream ABI upgrade.
+Stable 1.0 waits for real consumer use, at least one upstream ABI upgrade, and a
+settled native durability contract.
 
-## Hetu validation spike
+## Current focus after 0.3.0
+
+### Experimental native refresh
+
+LatticeDB v0.18.1 is the intended experimental upgrade target, but it remains
+behind the published 0.3.0 pin while structural recovery issues, strict-mode
+compatibility, and the final WAL boundary are resolved. The project prefers
+upstream ownership of native storage-engine remediation and does not plan a
+custom WAL format or downstream durability protocol.
+
+The published 0.3.0 baseline keeps its existing qualification. Its
+post-acknowledgement storage limitation is documented in
+[durability.md](durability.md) and must not be presented as a comprehensive
+corruption-detection or physical power-loss guarantee.
+
+### Richer graph-result APIs
+
+Add typed graph-result primitives needed by graph clients:
+
+- node, relationship, and path result values;
+- complete entity property maps, including nested values;
+- labels and relationship types;
+- relationship endpoints and direction;
+- stable identities that map safely to protocol integer constraints;
+- catalog/schema metadata sufficient for client startup.
+
+These APIs are also the feasibility dependency for the planned Bolt adapter.
+
+### BoltSharp interoperability
+
+A separate, provisional `LatticeDbSharp.Bolt` adapter is planned against the
+published `BoltSharp 1.0.0-preview.2` package. The intended path is:
+
+```text
+Neo4j-compatible clients -> BoltSharp -> LatticeDbSharp.Bolt
+    -> LatticeDbSharp -> LatticeDB
+```
+
+This is planned functionality, not implemented functionality. The adapter must
+preserve graph entity types and may stop if the native engine and managed binding
+cannot expose them truthfully. See [bolt-integration.md](bolt-integration.md) and
+the [BOLT-FEASIBILITY-01 entry proposal](LATTICEDBSHARP-BOLT-FEASIBILITY-01-ENTRY-PROPOSAL.md).
+
+## Andirit validation spike
 
 Before starting this spike, complete the remaining idiomatic-.NET API review.
 The preview already has deterministic `using`, non-throwing rollback disposal,
@@ -212,7 +259,7 @@ nullable/Try patterns, and additional concise query conveniences. Ambient
 prepare/2PC contract, so any future opt-in enlistment must reject promotion and
 must not imply distributed atomicity.
 
-After Phase 2, build an experimental Hetu provider outside this repository.
+After Phase 2, build an experimental Andirit provider outside this repository.
 Compare the current implementation with LatticeDB using the same representative
 repositories and questions:
 
@@ -226,11 +273,39 @@ Measure retrieval relevance, latency, index cost, persistence/recovery,
 operational complexity, and migration cost. LatticeDB replaces or complements
 DuckDB only if the evidence is materially better.
 
+After Hongxian's disposable projection provider is proven, build an
+experimental Cangjie provider outside this repository. Cangjie is a stronger
+durability and mixed-query workload than Hongxian, so adoption should drive
+general wrapper improvements rather than Cangjie-specific APIs here.
+
+Provider-driven investigation targets:
+
+- efficient projection-scoped equality and lexical/vector queries without
+  unbounded over-fetch;
+- deterministic bounded multi-hop traversal and relationship-property filters;
+- index creation/existence/introspection and correct index maintenance across
+  insert, delete, rollback, reopen, and rebuild;
+- well-defined multi-writer behavior, WAL/locking combinations, busy outcomes,
+  cancellation boundaries, and crash recovery;
+- schema/version metadata, backup/restore, integrity verification, and
+  corruption diagnostics suitable for long-lived local stores;
+- transaction ergonomics for atomic node/relationship/revision writes;
+- stable score/distance semantics and composition primitives for lexical,
+  vector, graph, scope, and temporal filters without pretending unlike scores
+  are universal confidence;
+- multi-platform packed-consumer and long-running stress tests representative
+  of working-memory graphs.
+
+The acceptance bar is evidence from provider conformance and realistic
+workloads. `LatticeDbSharp` remains an idiomatic native binding; typed memory
+mapping, provenance, epistemic status, retention, and context compilation stay
+in Cangjie.
+
 ## Non-goals
 
 - ORM, object persistence, or LINQ-to-Cypher.
 - Generic database abstractions shared with SQLite or DuckDB.
-- Penghou, Hetu, Cangjie, Baize, RAG, or embedding-provider concepts.
+- Penghou, Andirit, Cangjie, Baize, RAG, or embedding-provider concepts.
 - Fake asynchronous APIs or unsupported cancellation claims.
 - Hidden writer serialization or silent index-to-scan fallback.
 - Distributed database, broker, lease, retry, or dead-letter semantics.
@@ -269,7 +344,22 @@ and configured vector writes are now complete. The real-engine suite passes
 the 43-test native suite on each OS, including child-process hard-kill recovery,
 resolver pinning, corruption deadlines, and process-memory evidence.
 The current 0.3.0 source surface completes graph and retrieval work; durable
-streams are the next slice.
+streams remain future work and are not exposed by the 0.3.0 managed package.
 The preview intentionally keeps the API synchronous, deterministic, detached,
 and non-lossy; revisit the deferred ergonomics only after those native paths
-have real consumer evidence.
+have real consumer evidence. The published 0.3.0 package retains its
+process-interruption qualification; see [durability.md](durability.md) for the
+post-acknowledgement storage limitation.
+
+## Cross-store knowledge projection - idea, unscheduled
+
+Recorded 2026-10-13. **Status: Idea. Priority: Unscheduled. Implementation commitment: none.**
+
+See the [full cross-store knowledge projection idea](https://github.com/jenolaszlo-sketch/penghou/blob/main/docs/ideas/cross-store-knowledge-projection.md).
+
+Existing graph, lexical, metadata and optional vector capabilities may be evaluated by a future projection consumer. This is an external use case, not a commitment to a backend or to embedding consumer-specific memory, retrieval policy or authority semantics in the independent binding.
+
+This is context for future design discussions, not an accepted decision or a new
+delivery/release gate. Revisit when cross-repository knowledge retrieval becomes
+a measurable problem or existing stores require duplicated indexing logic.
+Do not implement a projection merely because this idea has been recorded.

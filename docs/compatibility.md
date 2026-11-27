@@ -28,6 +28,13 @@ the initial tree baseline before commits and repairs only a physically
 incomplete final WAL frame. Patch identity is part of every native asset
 manifest and the NuGet package audit.
 
+The published 0.3.0 package archive SHA-256 is
+`714a712fcce6694e471cf3970bc1a7fb31f62735627f19f2afb86c8bc880bef0`. Its
+Windows x64 native member is `edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914`.
+The package has passed process-interruption recovery qualification within its
+documented scope. It does not provide a comprehensive storage-corruption or
+physical power-loss guarantee; see [durability.md](durability.md).
+
 Persisted file-format compatibility is an upstream contract that must be
 checked independently for every upgrade. LatticeDbSharp does not infer it from
 C ABI compatibility or promise compatibility that the pinned upstream release
@@ -39,10 +46,13 @@ does not establish.
 | --- | --- | --- | --- |
 | 0.1.0 | v0.15.0 | `9800159` | linux-x64, win-x64 |
 | 0.1.1 | v0.15.0 | `9800159` | linux-x64, win-x64, osx-arm64 |
+| 0.2.0 | v0.15.0 | `9800159` | linux-x64, win-x64, osx-arm64 |
+| 0.3.0 | v0.15.0 | `9800159` | linux-x64, win-x64, osx-arm64 |
 
-Unlisted wrapper versions were never published; `0.1.0` on NuGet predates the
-macOS asset and has no matching symbols, so `0.1.1` is the first good stable.
-RIDs not listed fail with an actionable diagnostic instead of loading.
+`0.1.0` on NuGet predates the macOS asset and has no matching symbols, so
+`0.1.1` is the first good stable. RIDs not listed fail with an actionable
+diagnostic instead of loading. The 0.3.0 package is the current production
+baseline; `0.2.0` remains a historical published release.
 
 ## Upgrade protocol
 

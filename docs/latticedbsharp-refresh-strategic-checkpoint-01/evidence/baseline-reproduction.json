@@ -1,0 +1,450 @@
+{
+  "label": "published-0.3.0-baseline-win-x64",
+  "subject": "D:\\temp\\latticedbsharp-recovery-01\\baseline\\package\\runtimes\\win-x64\\native\\lattice.dll",
+  "identity": {
+    "bytes": 2580992,
+    "sha256": "edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914"
+  },
+  "fixture_wal": {
+    "frame_size": 4096,
+    "frame_count": 3,
+    "version": 2,
+    "bytes": 16384,
+    "frames": [
+      {
+        "index": 0,
+        "frame_number": 0,
+        "record_count": 7,
+        "data_size": 689,
+        "prev_lsn": 0,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17,
+          16,
+          16,
+          16,
+          2
+        ],
+        "commit": true,
+        "offset": 4096
+      },
+      {
+        "index": 1,
+        "frame_number": 1,
+        "record_count": 7,
+        "data_size": 689,
+        "prev_lsn": 7,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17,
+          16,
+          16,
+          16,
+          2
+        ],
+        "commit": true,
+        "offset": 8192
+      },
+      {
+        "index": 2,
+        "frame_number": 2,
+        "record_count": 7,
+        "data_size": 689,
+        "prev_lsn": 14,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17,
+          16,
+          16,
+          16,
+          2
+        ],
+        "commit": true,
+        "offset": 12288
+      }
+    ]
+  },
+  "receipt": {
+    "acknowledged": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "results": [
+    {
+      "case": "clean",
+      "mode": "read-write",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "84ff66b8ac9deeb693a1e2d563ef8a49d388026fb8ff480e4c826bf08a0ace8c"
+      },
+      "output_family": {
+        "database": "d2d9f4cb3c786d051c182638224dc49d693fd9d4ffc3733227b44f0ab78bc24c",
+        "-wal": "4d18c94f5e704b1fba1b36d43d4051cf22f6406547aad8c17ada186304fc51cd"
+      },
+      "byte_preserved": false
+    },
+    {
+      "case": "clean",
+      "mode": "read-only",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": []
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "84ff66b8ac9deeb693a1e2d563ef8a49d388026fb8ff480e4c826bf08a0ace8c"
+      },
+      "output_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "84ff66b8ac9deeb693a1e2d563ef8a49d388026fb8ff480e4c826bf08a0ace8c"
+      },
+      "byte_preserved": true
+    },
+    {
+      "case": "truncate-final-half",
+      "mode": "read-write",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "c94facc2cade3293a1b05b0f0ac683bb1115e6a849a9c914b5acb247336259de"
+      },
+      "output_family": {
+        "database": "d8903705a357431e427135e7b287402737232110588053f3cfddc48ee5925947",
+        "-wal": "4d18c94f5e704b1fba1b36d43d4051cf22f6406547aad8c17ada186304fc51cd"
+      },
+      "byte_preserved": false
+    },
+    {
+      "case": "truncate-final-half",
+      "mode": "read-only",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": []
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "c94facc2cade3293a1b05b0f0ac683bb1115e6a849a9c914b5acb247336259de"
+      },
+      "output_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "c94facc2cade3293a1b05b0f0ac683bb1115e6a849a9c914b5acb247336259de"
+      },
+      "byte_preserved": true
+    },
+    {
+      "case": "remove-final",
+      "mode": "read-write",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "dd96452c1f59edb9fc75fd011dbe32effd9111912fbe9d442c94b9c984b2f692"
+      },
+      "output_family": {
+        "database": "d8903705a357431e427135e7b287402737232110588053f3cfddc48ee5925947",
+        "-wal": "4d18c94f5e704b1fba1b36d43d4051cf22f6406547aad8c17ada186304fc51cd"
+      },
+      "byte_preserved": false
+    },
+    {
+      "case": "remove-final",
+      "mode": "read-only",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": []
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "dd96452c1f59edb9fc75fd011dbe32effd9111912fbe9d442c94b9c984b2f692"
+      },
+      "output_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "dd96452c1f59edb9fc75fd011dbe32effd9111912fbe9d442c94b9c984b2f692"
+      },
+      "byte_preserved": true
+    },
+    {
+      "case": "truncate-at-boundary",
+      "mode": "read-write",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "dd96452c1f59edb9fc75fd011dbe32effd9111912fbe9d442c94b9c984b2f692"
+      },
+      "output_family": {
+        "database": "c803cb93cb4226873b9eb1a5bbd124a718cdd6f2d712f1a9710eb26292ab5e34",
+        "-wal": "4d18c94f5e704b1fba1b36d43d4051cf22f6406547aad8c17ada186304fc51cd"
+      },
+      "byte_preserved": false
+    },
+    {
+      "case": "truncate-at-boundary",
+      "mode": "read-only",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": []
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "dd96452c1f59edb9fc75fd011dbe32effd9111912fbe9d442c94b9c984b2f692"
+      },
+      "output_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "dd96452c1f59edb9fc75fd011dbe32effd9111912fbe9d442c94b9c984b2f692"
+      },
+      "byte_preserved": true
+    },
+    {
+      "case": "header-undercount",
+      "mode": "read-write",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "e29c9c7e772952ba6318182a5c06d6312efdb0c59e18b90f6724af347b8bd566"
+      },
+      "output_family": {
+        "database": "c803cb93cb4226873b9eb1a5bbd124a718cdd6f2d712f1a9710eb26292ab5e34",
+        "-wal": "4d18c94f5e704b1fba1b36d43d4051cf22f6406547aad8c17ada186304fc51cd"
+      },
+      "byte_preserved": false
+    },
+    {
+      "case": "header-undercount",
+      "mode": "read-only",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": []
+      },
+      "input_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "e29c9c7e772952ba6318182a5c06d6312efdb0c59e18b90f6724af347b8bd566"
+      },
+      "output_family": {
+        "database": "f4633c3265d60a1115616fb84e97a2f3ad41501291ea3fed4b88e0aca77ea5e0",
+        "-wal": "e29c9c7e772952ba6318182a5c06d6312efdb0c59e18b90f6724af347b8bd566"
+      },
+      "byte_preserved": true
+    }
+  ]
+}

@@ -7,138 +7,147 @@
 
 LatticeDbSharp is an independent, safe, idiomatic .NET binding for
 [LatticeDB](https://github.com/jeffhajewski/latticedb), an embedded single-file
-property-graph database with Cypher, vector search, full-text search, ACID
-transactions, and durable streams.
+property-graph database. It brings Cypher, semantic vector search, BM25 and
+fuzzy full-text search, explicit transactions, and local-first storage to .NET
+without exposing native handles, pointers, or manual memory ownership.
 
 LatticeDbSharp is an **unofficial community wrapper**. It is not affiliated
 with, sponsored by, endorsed by, or maintained by the LatticeDB project or its
-authors.
-
-LatticeDB was created by
-[Jeff Hajewski](https://github.com/jeffhajewski) and is developed by the
+authors. LatticeDB is created by
+[Jeff Hajewski](https://github.com/jeffhajewski) and the
 [LatticeDB contributors](https://github.com/jeffhajewski/latticedb/graphs/contributors).
-They receive full credit for the database engine, C API, file format,
-documentation, and upstream language bindings. LatticeDbSharp claims no
-ownership of LatticeDB, its source code, native binaries, documentation,
-project name, or trademarks.
+They retain ownership of the engine, C API, file format, documentation, and
+upstream bindings.
 
-The goal is to make the native C API feel natural in .NET without exposing
-P/Invoke, pointers, opaque native handles, or manual memory ownership:
+## What you get
 
-    LatticeDB C API
-           |
-    verified interop and SafeHandle ownership
-           |
-    idiomatic synchronous .NET API
-           |
-    LatticeDbSharp
+- **Embedded property-graph storage** in a single local database file, with an
+  in-memory mode for tests and ephemeral workloads.
+- **Cypher query execution** through prepared statements, parameter binding,
+  detached rows, and structured query diagnostics.
+- **Semantic vector retrieval** with per-node vectors, batch ingestion, and
+  top-k similarity search.
+- **BM25 and fuzzy full-text search** for indexed node properties, with
+  per-property node and edge FTS index management.
+- **Explicit transactions** with read-only and read-write modes, deterministic
+  commit and rollback, and single-writer behavior.
+- **Database serialization and restoration** without exposing native pointers.
+- **Idiomatic .NET ownership** through `IDisposable`, `SafeHandle`, detached
+  values, and predictable close semantics.
+- **NativeAOT and trimming** within the verified smoke-test scope.
+- **Local-first knowledge storage** for connected data, retrieval, and
+  code-intelligence workloads.
+
+LatticeDbSharp stays a binding. It is not an ORM, a generic database
+abstraction, or a consumer-specific schema. It is evaluated in local-first
+knowledge and code-intelligence work, including Andirit, but does not encode
+Andirit-specific concepts.
 
 ## Status
 
-**The current source targets 0.3.0.** The binding opens file or memory databases, runs explicit
-read/write transactions, and covers node/edge creation, edge deletion,
-properties, detached traversal, commit, rollback, single-writer behavior,
-finalizer cleanup, close/reopen persistence, cross-process locking, and
-hard-kill recovery on Linux x64, Windows x64, and macOS ARM64. The managed
-assembly is trim-clean and NativeAOT-compatible, proven by a gated smoke test.
+The current published package is **LatticeDbSharp 0.3.0**. It targets `net8.0`
+and ships verified native assets for:
 
-The upstream baseline is pinned to LatticeDB v0.15.0, commit
-9800159e22e200f2b6888c7c6be1810adb695506. Its exact public header and a
-machine-readable capability matrix are archived and hash-verified in CI. Native
-assets are built through a pinned, traceable process from that exact base plus a small, disclosed,
-hash-verified durable-recovery patch carried in this repository. The staging and
-package validation carry verified Linux x64, Windows x64, and macOS ARM64
-runtimes with their build, patch, and ABI evidence. The 43-test native suite
-runs for each supported platform in CI. Other runtime identifiers fail with an actionable
-diagnostic rather than loading an arbitrary system library. The macOS asset is
-built natively on the macOS CI runner and ad-hoc code-signed so its pages map
-on Apple Silicon.
+- `linux-x64`
+- `win-x64`
+- `osx-arm64`
 
-## Why it is interesting
+The native engine is pinned to LatticeDB v0.15.0 at commit
+`9800159e22e200f2b6888c7c6be1810adb695506` plus a disclosed, hash-verified
+durable-recovery patch. Native packaging, ABI checks, and the integration suite
+run independently for each shipped RID. NativeAOT is smoke-tested on Linux x64;
+validate AOT and trimming on your own target RID before relying on them.
 
-LatticeDB combines graph traversal, semantic vector retrieval, BM25 full-text
-search, and durable change streams in one embedded database and query layer.
-That makes it a compelling candidate for connected local knowledge and code
-intelligence workloads without operating a database server.
+Process-interruption recovery has passed the established qualification on the
+supported platforms. A separate, narrower storage-corruption limitation is
+documented below and must be considered for workloads that require
+post-acknowledgement storage integrity.
 
-LatticeDbSharp stays a binding rather than becoming an ORM or Penghou-specific
-framework. Hetu may later evaluate it against the current DuckDB-backed design,
-but replacement is a benchmark and capability decision after the wrapper's
-retrieval features are proven.
+## Install
 
-## API
-
-The 0.3.0 source surface provides synchronous database lifecycle, transactions, graph
-values and identifiers, node/edge/property operations, detached edge
-traversal, Cypher preparation and execution, parameter binding, result
-lifetimes, structured native/query errors, property indexes, vector writes and
-search, and BM25/fuzzy full-text indexes and search. Batch vector ingestion
-reports native progress and requires rollback after a partial failure. Values
-are detached and support structural equality, including nested lists and maps.
-
-The native v0.15.0 vector setter accepts a `key` parameter but ignores it and
-stores one vector per node, so LatticeDbSharp intentionally omits that key from
-the managed API rather than implying multiple named vectors.
-
-Fake asynchronous wrappers, LINQ-to-Cypher, object mapping, embedding generation,
-and generic database abstractions are non-goals.
+```shell
+dotnet add package LatticeDbSharp --version 0.3.0
+```
 
 ## Quick start
 
-The package contains verified Linux x64, Windows x64, and macOS ARM64 native assets:
-
-```shell
-dotnet add package LatticeDbSharp
-```
-
 ```csharp
+using System.Collections.Generic;
 using LatticeDbSharp;
 
 using var database = LatticeDatabase.OpenMemory();
-LatticeNodeId alice;
 
+LatticeNodeId alice;
 using (var write = database.BeginWriteTransaction())
 {
     alice = write.CreateNode("Person");
     var bob = write.CreateNode("Person");
-    _ = write.CreateEdge(alice, bob, "KNOWS");
+
+    write.SetProperty(alice, "name", LatticeValue.From("Ada"));
+    write.SetProperty(bob, "name", LatticeValue.From("Grace"));
+    write.CreateEdge(alice, bob, "KNOWS");
+
     write.Commit();
 }
 
+using var query = database.Prepare(
+    "MATCH (p:Person) WHERE p.name = $name RETURN p.name AS name");
+
 using var read = database.BeginReadTransaction();
-Console.WriteLine(read.NodeExists(alice));
-foreach (var edge in read.GetOutgoingEdges(alice))
-    Console.WriteLine($"{edge.Type} -> {edge.Target.Value}");
+var name = query.ExecuteScalar(read, new Dictionary<string, LatticeValue>
+{
+    ["name"] = LatticeValue.From("Ada"),
+}).AsString();
 read.Commit();
+
+Console.WriteLine(name); // Ada
+
+// Snapshot and restore without native pointers.
+byte[] snapshot = database.Serialize();
+using var restored = LatticeDatabase.Deserialize(snapshot);
 ```
 
 Vector and full-text retrieval use the same explicit transaction model:
 
 ```csharp
-using var vectorDb = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions
+using LatticeDbSharp;
+
+using var database = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions
 {
     EnableVector = true,
     VectorDimensions = 3,
 });
-vectorDb.ExecuteWrite(write => write.BatchInsertNodes([
-    new("Article", new float[] { 1, 0, 0 }),
-    new("Article", new float[] { 0, 1, 0 }),
-]));
-var nearest = vectorDb.VectorSearch(new float[] { 1, 0, 0 }, count: 2);
 
-vectorDb.ExecuteWrite(write =>
+database.ExecuteWrite(write =>
+{
+    write.BatchInsertNodes(
+    [
+        new LatticeNodeVector("Article", new float[] { 1, 0, 0 }),
+        new LatticeNodeVector("Article", new float[] { 0, 1, 0 }),
+    ]);
+});
+
+var nearest = database.VectorSearch(new float[] { 1, 0, 0 }, count: 2);
+
+database.ExecuteWrite(write =>
 {
     var article = write.CreateNode("Article");
     write.SetProperty(article, "text", LatticeValue.From("quick brown fox"));
 });
-vectorDb.CreateNodeFtsIndex("Article", "text");
-var matches = vectorDb.FtsSearch("Article", "text", "quick", limit: 10);
+
+database.CreateNodeFtsIndex("Article", "text");
+var matches = database.FtsSearch("Article", "text", "quick", limit: 10);
 ```
 
-If a batch fails, catch `LatticeBatchInsertException` to inspect
-`CompletedCount`, then roll back before retrying:
+Batch insertion reports native progress on partial failure. Roll back before
+retrying:
 
 ```csharp
+IReadOnlyList<LatticeNodeVector> nodes =
+[
+    new LatticeNodeVector("Article", new float[] { 1, 0, 0 }),
+];
+
 using var write = database.BeginWriteTransaction();
 try
 {
@@ -147,70 +156,80 @@ try
 }
 catch (LatticeBatchInsertException error)
 {
-    Console.WriteLine($"Native progress: {error.CompletedCount}/{error.RequestedCount}");
+    Console.WriteLine($"{error.CompletedCount}/{error.RequestedCount} nodes created");
     write.Rollback();
 }
 ```
 
-Databases can be snapshotted and restored without exposing native pointers:
-
-```csharp
-byte[] snapshot = database.Serialize();
-using var restored = LatticeDatabase.Deserialize(snapshot);
-```
-
-Prepared queries support an atomic parameter-dictionary execution path plus
-strict single-row and scalar helpers:
-
-```csharp
-using var query = database.Prepare(
-    "MATCH (n:Person) WHERE n.name = $name RETURN n.name AS name");
-using var read = database.BeginReadTransaction();
-var name = query.ExecuteScalar(read, new Dictionary<string, LatticeValue>
-{
-    ["name"] = LatticeValue.From("Ada"),
-}).AsString();
-read.Commit();
-```
-
-Individual query operations are synchronized, but a sequence of separate
-`Bind` calls followed by `Execute` belongs to one caller. Use the dictionary
-overloads when a query is shared; every dictionary execution on that prepared
-query must provide the same parameter names because the native API cannot clear
-old bindings. Consume each result cursor from one caller. `ReadAll` holds the
-cursor lock for the complete materialization, and retained rows are detached.
-
 Transactions, prepared queries, and results are native owners. Dispose them in
-reverse nesting order; a database intentionally refuses to close while a child
-is active. An uncommitted transaction rolls back when disposed.
+reverse nesting order. A database refuses to close while a child is active, and
+an uncommitted transaction rolls back when disposed.
 
-LatticeDbSharp transactions are explicit and do not currently enlist in
-`System.Transactions.Transaction.Current`. The native API has no prepare/2PC
-contract, so ambient enlistment would otherwise imply guarantees it cannot make.
+LatticeDbSharp does not enlist in `System.Transactions.Transaction.Current`. The
+pinned engine exposes no prepare or two-phase-commit contract, so ambient
+enlistment would imply guarantees the binding cannot make.
 
-## Build
+## Durability and recovery
 
-The managed scaffold requires the .NET 10 SDK and targets .NET 8:
+Ordinary process-interruption recovery is qualified. Subsequent investigation
+found that certain **post-acknowledgement** WAL alterations can cause the
+published engine to open successfully with fewer acknowledged transactions than
+the client committed. The affected states include a truncated or removed final
+frame and a valid header frame-count undercount.
 
-    dotnet build LatticeDbSharp.slnx
-    dotnet test tests/LatticeDbSharp.Tests/LatticeDbSharp.Tests.csproj
+This is not a failure of the ordinary crash-recovery qualification. LatticeDbSharp
+does not claim comprehensive storage-corruption detection or physical power-loss
+qualification. Preserve the complete file family before a writable open after a
+storage incident, and keep an independent backup or ledger when
+post-acknowledgement integrity matters.
 
-Native integration tests are skipped by default for managed-only development.
-The Linux x64, Windows x64, and macOS ARM64 CI gates build the exact pinned
-base plus the verified patch set, check ABI evidence, and enable native tests
-against the generated libraries. A NativeAOT smoke test publishes and runs a
-trimmed binary against the staged engine on Linux. Additional platforms will
-only be advertised after their own lifecycle, recovery, locking, and cleanup
-gates pass.
+Read the full notice and the additive qualification erratum:
+
+- [Durability and recovery](docs/durability.md)
+- [Baseline qualification erratum](docs/latticedbsharp-refresh-strategic-checkpoint-01/BASELINE-QUALIFICATION-ERRATUM.md)
+
+## Roadmap
+
+- **Experimental native refresh.** LatticeDB v0.18.1 is the intended
+  experimental upgrade target, retained behind the stable 0.3.0 pin while
+  structural recovery issues and an upstream-owned durable-boundary solution are
+  assessed. No custom WAL format is planned.
+- **Richer graph-result APIs.** Typed node, relationship, and path results with
+  complete property maps, labels, relationship types, and endpoints.
+- **BoltSharp interoperability.** A separate, provisional `LatticeDbSharp.Bolt`
+  adapter is planned against the published `BoltSharp 1.0.0-preview.2` package.
+  It is not implemented. The adapter must preserve graph entity types and is
+  gated on native and managed feasibility.
+
+See the [roadmap](docs/roadmap.md) and
+[Bolt integration direction](docs/bolt-integration.md) for detail.
 
 ## Documentation
 
-- [Product specification](docs/product-spec.md)
+- [Durability and recovery](docs/durability.md)
 - [Architecture](docs/architecture.md)
+- [Product specification](docs/product-spec.md)
 - [Roadmap](docs/roadmap.md)
+- [Compatibility policy](docs/compatibility.md)
 - [Native runtime and packaging](docs/native-runtime.md)
 - [Native ownership contract](docs/native-ownership.md)
-- [Compatibility policy](docs/compatibility.md)
+- [Bolt integration direction](docs/bolt-integration.md)
+- [BOLT-FEASIBILITY-01 entry proposal](docs/LATTICEDBSHARP-BOLT-FEASIBILITY-01-ENTRY-PROPOSAL.md)
+- [Strategic checkpoint and evidence](docs/latticedbsharp-refresh-strategic-checkpoint-01/LATTICEDBSHARP-REFRESH-STRATEGIC-CHECKPOINT-01.md)
+
+## Build
+
+The repository requires the .NET 10 SDK and targets .NET 8:
+
+```shell
+dotnet build src/LatticeDbSharp/LatticeDbSharp.csproj
+dotnet test tests/LatticeDbSharp.Tests/LatticeDbSharp.Tests.csproj
+```
+
+Native integration tests are skipped by default for managed-only development.
+The Linux x64, Windows x64, and macOS ARM64 CI gates build the pinned native
+base plus the verified patch set, check ABI evidence, and enable native tests
+against the generated libraries.
 
 ## License and attribution
 

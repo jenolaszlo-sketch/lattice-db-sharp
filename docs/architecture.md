@@ -54,4 +54,8 @@ outcome semantics without implying distributed atomicity.
 - Search — vectors, FTS, fuzzy search, and property indexes.
 - Streams — durable streams and graph changefeeds.
 
-Domain schemas, embeddings, RAG, Hetu, and Cangjie remain above this boundary.
+Domain schemas, embeddings, RAG, Andirit, and Cangjie remain above this boundary.
+
+Protocol servers also remain outside the core. A planned `LatticeDbSharp.Bolt`
+adapter would sit between BoltSharp and this binding; the core assembly must not
+take a dependency on Bolt, ASP.NET Core, or a network host.

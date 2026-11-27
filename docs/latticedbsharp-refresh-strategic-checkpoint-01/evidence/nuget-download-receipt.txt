@@ -1,0 +1,9 @@
+NuGet package download receipt
+Date: 2026-11-27
+URL: https://api.nuget.org/v3-flatcontainer/latticedbsharp/0.3.0/latticedbsharp.0.3.0.nupkg
+Size: 5974974 bytes
+SHA-256: 714a712fcce6694e471cf3970bc1a7fb31f62735627f19f2afb86c8bc880bef0
+
+The package was downloaded to an external qualification workspace, not to this
+repository. This size and hash match the archival copy used for the baseline
+reproduction.

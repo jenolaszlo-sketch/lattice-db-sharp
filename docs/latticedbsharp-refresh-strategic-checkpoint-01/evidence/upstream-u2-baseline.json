@@ -1,0 +1,241 @@
+{
+  "label": "published-0.3.0-baseline-win-x64",
+  "identity": {
+    "subject": {
+      "bytes": 2580992,
+      "sha256": "edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914"
+    },
+    "producer": {
+      "bytes": 2580992,
+      "sha256": "edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914"
+    }
+  },
+  "fixture_wal": {
+    "frame_size": 4096,
+    "frame_count": 3,
+    "version": 2,
+    "bytes": 16384,
+    "frames": [
+      {
+        "index": 0,
+        "frame_number": 0,
+        "record_count": 7,
+        "data_size": 689,
+        "prev_lsn": 0,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17,
+          16,
+          16,
+          16,
+          2
+        ],
+        "commit": true,
+        "offset": 4096
+      },
+      {
+        "index": 1,
+        "frame_number": 1,
+        "record_count": 7,
+        "data_size": 689,
+        "prev_lsn": 7,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17,
+          16,
+          16,
+          16,
+          2
+        ],
+        "commit": true,
+        "offset": 8192
+      },
+      {
+        "index": 2,
+        "frame_number": 2,
+        "record_count": 7,
+        "data_size": 689,
+        "prev_lsn": 14,
+        "synced": 0,
+        "types": [
+          1,
+          16,
+          17,
+          16,
+          16,
+          16,
+          2
+        ],
+        "commit": true,
+        "offset": 12288
+      }
+    ]
+  },
+  "receipt": {
+    "acknowledged": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "results": [
+    {
+      "case": "clean",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "829fdeb02e9a547b2ba5ab6ebb11225fe2a61551a5818cad6cc3e604db8eb7cd",
+        "-wal": "0d149f602076be8abdba2fc13dfdfcf5443b10e88f416388d30d5b6607fda35f"
+      },
+      "output_family": {
+        "database": "34e9468a1de17c5a007c4621a21c1da6f1b3762aa46b6feb90d0b52cdaf3dde2",
+        "-wal": "256c3e63a80e660e27f6ded725b4fad48f01c4cb0d729e08514c3af0547e79d8"
+      },
+      "byte_preserved": false
+    },
+    {
+      "case": "unknown-record-type",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "exit": "0xc0000005",
+        "stderr": []
+      },
+      "input_family": {
+        "database": "829fdeb02e9a547b2ba5ab6ebb11225fe2a61551a5818cad6cc3e604db8eb7cd",
+        "-wal": "6bc22dac83c99478e62395e719cf4f48293fb1a27b6c652b5c5c9b978982ad35"
+      },
+      "output_family": {
+        "database": "829fdeb02e9a547b2ba5ab6ebb11225fe2a61551a5818cad6cc3e604db8eb7cd",
+        "-wal": "6bc22dac83c99478e62395e719cf4f48293fb1a27b6c652b5c5c9b978982ad35"
+      },
+      "byte_preserved": true
+    },
+    {
+      "case": "removed-middle",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": -3
+      },
+      "input_family": {
+        "database": "829fdeb02e9a547b2ba5ab6ebb11225fe2a61551a5818cad6cc3e604db8eb7cd",
+        "-wal": "b101b2a07299a5455d06b6a0032a3d889a2e87b36f937f886da6953152b81a2b"
+      },
+      "output_family": {
+        "database": "829fdeb02e9a547b2ba5ab6ebb11225fe2a61551a5818cad6cc3e604db8eb7cd",
+        "-wal": "b101b2a07299a5455d06b6a0032a3d889a2e87b36f937f886da6953152b81a2b"
+      },
+      "byte_preserved": true
+    },
+    {
+      "case": "invalid-prev-lsn",
+      "receipt_acknowledged": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observed": {
+        "open": 0,
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "input_family": {
+        "database": "829fdeb02e9a547b2ba5ab6ebb11225fe2a61551a5818cad6cc3e604db8eb7cd",
+        "-wal": "07bfa92dea4f6ab0eb2766f010eb4699f9b8d1d58ab6a165ea04d0d44e021702"
+      },
+      "output_family": {
+        "database": "b485d15c4f88860164ca96cc9a8afc9df437aa64c7bd3edaa96bde2c8f8d5707",
+        "-wal": "256c3e63a80e660e27f6ded725b4fad48f01c4cb0d729e08514c3af0547e79d8"
+      },
+      "byte_preserved": false
+    }
+  ]
+}

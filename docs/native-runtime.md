@@ -12,9 +12,11 @@ checks the packaged bytes against the generated SHA-256 asset manifests. The
 macOS build runs natively on the macOS runner and ad-hoc signs the dylib and
 probe so sealed Apple Silicon pages map and execute.
 
-The expanded suite passes all 22 tests on Linux x64, Windows x64, and macOS
-ARM64, including hard-kill recovery and subsequent writes. The assets are ready
-for a durable first preview.
+The expanded suite passes on Linux x64, Windows x64, and macOS ARM64, including
+process-kill recovery and subsequent writes. The assets are ready for the first
+preview. See [durability.md](durability.md) for the documented
+post-acknowledgement storage limitation; the assets are not advertised as a
+comprehensive corruption-detection or physical power-loss solution.
 
 ## Loading precedence
 

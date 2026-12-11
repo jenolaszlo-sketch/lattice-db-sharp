@@ -1,0 +1,79 @@
+﻿{
+ "commission": "LATTICEDB-STORAGE-CONTRACT-REFINE-01",
+ "generated_utc": "2026-12-02T20:10:00Z",
+ "terminal_disposition": "A - REFINED CONTRACT COMPLETE; ALL ADMITTED COUNTEREXAMPLES ADDRESSED AT SPECIFICATION LEVEL",
+ "note": "sha256 over raw file bytes; excludes this manifest itself and .git",
+ "file_count": 14,
+ "files": [
+  {
+   "path": "docs/D-REF-01-qualification-reconciliation.md",
+   "bytes": 6972,
+   "sha256": "b5a530314540680c06c3bb62ba1b9f7c692fb4378109d2a034649d3d67af68bf"
+  },
+  {
+   "path": "docs/D-REF-02-revised-architectural-obligations.md",
+   "bytes": 6466,
+   "sha256": "ed370d508df70d966ddc32e6a156cc28466fa4dfe49e32579c658af85bbcc27e"
+  },
+  {
+   "path": "docs/D-REF-03-counterexample-remediation-traceability.md",
+   "bytes": 4810,
+   "sha256": "dc6ba5ef2c1d0707aee15820b15d090b828307e8f379e5879e9d6e20177690d5"
+  },
+  {
+   "path": "docs/D-REF-04-alternative-architecture-evaluation.md",
+   "bytes": 4993,
+   "sha256": "0b2126e5271dabf264563685d5dfcdaa6ebaeef9243f1327054dad485bbbe9a1"
+  },
+  {
+   "path": "docs/D-REF-05-refined-normative-storage-contract.md",
+   "bytes": 7903,
+   "sha256": "11f835a4104502f66014f7bd996510c0c188fa2169cbec54c3eeff97cb50ebfa"
+  },
+  {
+   "path": "docs/D-REF-06-durable-state-transitions.md",
+   "bytes": 7604,
+   "sha256": "ae77da1671bb89097e2731e52db308b7755957198cfdd2cef8767a5896990708"
+  },
+  {
+   "path": "docs/D-REF-07-commit-acknowledgement-semantics.md",
+   "bytes": 4314,
+   "sha256": "12a4645385a1eba638d3fcc169accfbf949b951b9b2ed2c7fe33a35283e7a310"
+  },
+  {
+   "path": "docs/D-REF-08-evidence-lifecycle-specification.md",
+   "bytes": 6810,
+   "sha256": "6e65845bb8a52becc1e3e64786ee9acc6e3ec0cffce279081207b7fd98414683"
+  },
+  {
+   "path": "docs/D-REF-09-failure-recovery-decision-matrix.md",
+   "bytes": 5981,
+   "sha256": "59a2d0d90b31d4a19a7371898d99ad24a2915e71643c5cf573b1dd01e19b384e"
+  },
+  {
+   "path": "docs/D-REF-11-independent-qualification-specification.md",
+   "bytes": 3027,
+   "sha256": "fbf9211969e6b1ec0354e431a31ee29ef828ac1a771a0e5e3fc873a717a67107"
+  },
+  {
+   "path": "docs/D-REF-12-remaining-limitations.md",
+   "bytes": 3655,
+   "sha256": "cf1917563ed0539278c72e5aaf0791ca471f080270e7ffb7d72f92e6e9af0a7a"
+  },
+  {
+   "path": "experiments/e-ref-01-model.py",
+   "bytes": 31644,
+   "sha256": "43818bcd1303d8bf90294b1b9d64b9027daafcddd9bafe43972d501763804ec1"
+  },
+  {
+   "path": "LEDGER.md",
+   "bytes": 9968,
+   "sha256": "ae2e61da07ea32768513d3586713c3af30171605c646dd7888752c0923e4ada1"
+  },
+  {
+   "path": "machine-readable/ledger.jsonl",
+   "bytes": 6252,
+   "sha256": "ec8c057b3de21301a76770c3abc46d3ea36e8e361334720f2f266e2efab6d82d"
+  }
+ ]
+}

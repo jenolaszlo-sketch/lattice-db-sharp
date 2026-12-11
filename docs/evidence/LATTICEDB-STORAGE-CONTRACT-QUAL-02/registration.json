@@ -1,0 +1,25 @@
+﻿{
+  "id": "LATTICEDB-STORAGE-CONTRACT-QUAL-02",
+  "commissionId": "LATTICEDB-STORAGE-CONTRACT-QUAL-02",
+  "project": "Independent storage contract admission and small sequential abstract-state experiments",
+  "canonicalRepository": "C:\\Users\\Laszlos\\source\\repos\\Solo\\LATTICEDB-STORAGE-CONTRACT-QUAL-02",
+  "type": "BuildTest",
+  "workspace": "D:\\temp\\LATTICEDB-STORAGE-CONTRACT-QUAL-02",
+  "temporaryPaths": [
+    "scratch",
+    "results",
+    "remote"
+  ],
+  "evidenceRetention": "Preserve results, traces, seal and source identities in QUAL-02. Retain scratch for owner review.",
+  "recovery": "Inspect receipts and durable evidence. Resume interruption only under toolkit admission. No disposal.",
+  "budget": {
+    "class": "Ordinary",
+    "peakCBytes": 268435456,
+    "peakDBytes": 536870912,
+    "physicalBytes": 201326592,
+    "commitBytes": 536870912,
+    "maxProcesses": 12,
+    "timeoutSeconds": 600,
+    "workers": 1
+  }
+}

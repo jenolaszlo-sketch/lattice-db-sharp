@@ -1,0 +1,985 @@
+﻿{
+ "commission": "LATTICEDB-STORAGE-CONTRACT-QUAL-01",
+ "model": "D-QUAL-05 independent executable qualification model (from D-QUAL-04 spec)",
+ "budget": "exhaustive state-space up to 4 frames/2 generations; 8 commit crash points; negative controls; 30s timeout; disposable fixtures",
+ "experiments": {
+  "Q01": {
+   "experiment": "Q01_evidence_suffix_loss_and_rollback",
+   "cases": 8,
+   "violations": [
+    "generation_reuse",
+    "stale_evidence_resurrection",
+    "truncated_evidence_new_commit"
+   ],
+   "result": "FAIL",
+   "detail": [
+    {
+     "case": "truncate_last_evidence",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "evidence_rollback_wal_intact",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 0,
+     "replayed": [
+      0
+     ],
+     "acked": [
+      0
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "wal_rollback_evidence_intact",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "stale_generation_mismatch",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "evidence_absent",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "generation_reuse",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 0,
+     "replayed": [
+      0
+     ],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": true,
+     "pass": false
+    },
+    {
+     "case": "stale_evidence_resurrection",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 0,
+     "replayed": [
+      0
+     ],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": true,
+     "pass": false
+    },
+    {
+     "case": "truncated_evidence_new_commit",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "silent_loss": true,
+     "pass": false
+    }
+   ]
+  },
+  "Q02": {
+   "experiment": "Q02_commit_linearization",
+   "cases": 9,
+   "violations": [
+    "crash_at_step_8"
+   ],
+   "result": "FAIL",
+   "detail": [
+    {
+     "case": "crash_at_step_1",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "crash_at_step_2",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "crash_at_step_3",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "crash_at_step_4",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "crash_at_step_5",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "crash_at_step_6",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "crash_at_step_7",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "crash_at_step_8",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": true,
+     "pass": false
+    },
+    {
+     "case": "writer_poisoned_after_unknown",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1
+     ],
+     "silent_loss": false,
+     "pass": true
+    }
+   ]
+  },
+  "Q03": {
+   "experiment": "Q03_checkpoint_lifecycle",
+   "cases": 9,
+   "violations": [
+    "checkpoint_generation_switch",
+    "migration_v3_to_v4_incomplete",
+    "repeated_recovery_idempotent"
+   ],
+   "result": "FAIL",
+   "detail": [
+    {
+     "case": "checkpoint_generation_switch",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 0,
+     "replayed": [
+      0
+     ],
+     "acked": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "silent_loss": true,
+     "pass": false
+    },
+    {
+     "case": "wal_truncation",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "evidence_compaction",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "database_creation_empty",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "evidence_file_replacement_older",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "directory_rename_not_fsynced",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "migration_v3_to_v4_incomplete",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": true,
+     "pass": false
+    },
+    {
+     "case": "repeated_recovery_idempotent",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 0,
+     "replayed": [
+      0
+     ],
+     "acked": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "silent_loss": true,
+     "pass": false
+    },
+    {
+     "case": "crash_during_recovery_reentrant",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "silent_loss": false,
+     "pass": true
+    }
+   ]
+  },
+  "Q04": {
+   "experiment": "Q04_failure_domain_assumptions",
+   "cases": 6,
+   "violations": [],
+   "result": "PASS",
+   "detail": [
+    {
+     "case": "wal_corruption_only",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "evidence_corruption_only",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "both_corrupted_correlated",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "wal_missing",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "evidence_missing",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "both_missing_total_loss",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    }
+   ]
+  },
+  "Q05": {
+   "experiment": "Q05_refusal_before_mutation",
+   "cases": 7,
+   "violations": [
+    "evidence_chain_broken"
+   ],
+   "result": "FAIL",
+   "detail": [
+    {
+     "case": "wal_header_crc_bad",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "evidence_header_crc_bad",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "generation_mismatch",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "evidence_chain_broken",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 1,
+     "replayed": [
+      0,
+      1
+     ],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": true,
+     "pass": false
+    },
+    {
+     "case": "boundary_frame_missing",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "frame_crc_bad",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "unknown_record_type",
+     "verdict": "REFUSED",
+     "code": -22,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    }
+   ]
+  },
+  "Q06": {
+   "experiment": "Q06_compatibility_migration",
+   "cases": 3,
+   "violations": [],
+   "result": "PASS",
+   "detail": [
+    {
+     "case": "legacy_v3_no_evidence",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "v4_on_v4",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 2,
+     "replayed": [
+      0,
+      1,
+      2
+     ],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "migration_v3_to_v4_completeness",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "silent_loss": false,
+     "pass": true
+    }
+   ]
+  },
+  "Q07": {
+   "experiment": "Q07_error_consumer_contracts",
+   "cases": 4,
+   "violations": [],
+   "result": "PASS",
+   "detail": [
+    {
+     "case": "error_damaged_-20",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "error_unknown_boundary_-21",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "error_invalid_record_-22",
+     "verdict": "REFUSED",
+     "code": -22,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "unknown_retry_no_duplication",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": 2,
+     "replayed": [
+      0,
+      1,
+      2
+     ],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    }
+   ]
+  },
+  "Q08": {
+   "experiment": "Q08_cost_operational",
+   "cases": 5,
+   "violations": [],
+   "result": "PASS",
+   "detail": [
+    {
+     "case": "extra_fsync_per_commit",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "evidence_growth_96B_per_commit",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "recovery_complexity_O_B",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "writer_contention_serial",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "backup_must_include_evidence",
+     "verdict": "COMPLETE",
+     "code": null,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [],
+     "silent_loss": false,
+     "pass": true
+    }
+   ]
+  },
+  "NEGATIVE_CONTROLS": {
+   "experiment": "NEGATIVE_CONTROLS",
+   "cases": 9,
+   "violations": [],
+   "result": "PASS",
+   "detail": [
+    {
+     "case": "NC1_chain_check_broken_correct_refuses",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "NC1_chain_check_broken_weak_passes",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "NC2_evidence_before_wal",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "NC3_generation_mismatch_correct_refuses",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "NC3_generation_mismatch_weak_passes",
+     "verdict": "REFUSED",
+     "code": -21,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "NC4_suffix_loss_correct_refuses",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "NC4_suffix_loss_weak_passes",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "NC5_refusal_mutation_n/a_pure_function",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    },
+    {
+     "case": "NC6_writer_poisoning_n/a_model",
+     "verdict": "REFUSED",
+     "code": -20,
+     "boundary": -1,
+     "replayed": [],
+     "acked": [
+      0,
+      1,
+      2
+     ],
+     "silent_loss": false,
+     "pass": true
+    }
+   ]
+  }
+ },
+ "overall": {
+  "result": "FAIL",
+  "violations": [
+   "generation_reuse",
+   "stale_evidence_resurrection",
+   "truncated_evidence_new_commit",
+   "crash_at_step_8",
+   "checkpoint_generation_switch",
+   "migration_v3_to_v4_incomplete",
+   "repeated_recovery_idempotent",
+   "evidence_chain_broken"
+  ],
+  "note": "Negative controls are expected to show framework detects defects; they do not count as contract violations."
+ }
+}

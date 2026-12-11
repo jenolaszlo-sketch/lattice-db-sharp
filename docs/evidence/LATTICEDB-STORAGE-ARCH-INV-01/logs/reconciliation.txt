@@ -1,0 +1,52 @@
+﻿{
+  "manifests": {
+    "latticedbsharp-refresh-recovery-alt-design-01": {
+      "manifest": "d226df92a4ee1b23cf616ef930c3581f7c7e252a37a8b2d514a814a3389cf3fd",
+      "count": 26
+    },
+    "latticedbsharp-refresh-strategic-checkpoint-01-internal-20261127": {
+      "manifest": "25a89246e2089e138cdc298e65ba5e52584b30d19b38f5ba8c25bb3c0c86786d",
+      "count": 20
+    },
+    "latticedbsharp-bolt-release-gates-01-owner-acceptance-01": {
+      "manifest": "6a4b0ce0a9dbb87c80426059d6d1bc9c38d64dc30b450ee6e85a52869558b3fc",
+      "count": 7
+    },
+    "latticedbsharp-bolt-release-gates-01-qual-01": {
+      "manifest": "5027d9b3da098db325eff40fed1c9e41e9e606b6f94447d16761e2a0be850f3c",
+      "count": 254
+    }
+  },
+  "andirit": [
+    {
+      "seal": "60c47dfcebb8219a3efdbe0e6411847fa2cf87c1",
+      "tree": "e66afb57ab0ca2f08b81ba6b7261cebc90740b71",
+      "payload": {
+        "commit": "e18e2cc2a87748b2368112b5fb537603632c0596",
+        "tree": "8c46e5a968505d24ac044f57c3f27d1b3efa8c14"
+      },
+      "manifest": "9cb77cf147fc9573a9a5cc411ba24c2997e4f1ce9ff4bdb086919b2cba2cc3fe",
+      "count": 200
+    },
+    {
+      "seal": "0afd0fc2c49a876a0d0cb2eedc4bcab71c4d4f6e",
+      "tree": "165b47437dd65bc1f80fd6b59f0b0f8d50cd4db2",
+      "payload": {
+        "commit": "55a841a193ad169dedce4e2dbcb0d3293390827c",
+        "tree": "ca9e0e8f3dbf5b78f318888af99664b576e6329d"
+      },
+      "manifest": "dc2d2ef8b0d083c0b80aa4d001449e3a57114c76961ab8a08874f8c6fbe7cb33",
+      "count": 29
+    }
+  ],
+  "alt_archive": "71a7c152bc6ccb35e5a4670acfef7be40d0c2b16551b0f7f53bbf46fe5d15df1",
+  "historical_blob_digests_verified": 55,
+  "candidate_project_reference": [
+    "<PackageReference Include=\"LatticeDbSharp\" Version=\"0.2.0\" />"
+  ],
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "git": "git version 2.55.0.windows.3"
+  }
+}

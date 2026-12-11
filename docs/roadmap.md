@@ -363,3 +363,21 @@ This is context for future design discussions, not an accepted decision or a new
 delivery/release gate. Revisit when cross-repository knowledge retrieval becomes
 a measurable problem or existing stores require duplicated indexing logic.
 Do not implement a projection merely because this idea has been recorded.
+
+## CDC research status (cross-reference)
+
+Native CDC research is maintained as an owner-authorized EXCEPTION in the separate private repository
+latticedb-native-cdc-research (repository governance rule: one product, one canonical repository, with
+explicitly owner-authorized exceptions for independent experimental research). Research evidence is preserved in
+protected custody (see docs/evidence/README.md). A viable, independently qualified CDC solution will be
+commissioned for controlled integration into canonical LatticeDbSharp; until then CDC research does not block
+unrelated product work and is not integrated into production storage.
+
+## CDC research status (cross-reference)
+
+Native CDC research is maintained as an owner-authorized EXCEPTION in the separate private repository
+latticedb-native-cdc-research (repository governance rule: one product, one canonical repository, with
+explicitly owner-authorized exceptions for independent experimental research). Research evidence is preserved in
+protected custody (see docs/evidence/README.md). A viable, independently qualified CDC solution will be
+commissioned for controlled integration into canonical LatticeDbSharp; until then CDC research does not block
+unrelated product work and is not integrated into production storage.

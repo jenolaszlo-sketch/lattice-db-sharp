@@ -1,0 +1,114 @@
+﻿{
+ "commission": "LATTICEDB-STORAGE-CONTRACT-01",
+ "generated_utc": "2026-12-02T13:00:00Z",
+ "terminal_disposition": "B - CONTRACT DESIGN COMPLETE WITH EXPLICIT QUALIFICATIONS",
+ "note": "sha256 over raw file bytes; excludes this manifest itself and .git",
+ "file_count": 21,
+ "files": [
+  {
+   "path": "docs/D-01-evidence-admission-and-baseline-verification.md",
+   "bytes": 4820,
+   "sha256": "99d79c8a063488486800d437718f50d5c9f6bbd9a1292aa56de50f38e9b298d7"
+  },
+  {
+   "path": "docs/D-02-requirements-traceability-matrix.md",
+   "bytes": 11637,
+   "sha256": "efb0ed4f90b1e6cb48defd1bab0c6c4fc81d5fcbf57182e5cbe85e53d5f01b57"
+  },
+  {
+   "path": "docs/D-03-failure-model-and-environmental-assumptions.md",
+   "bytes": 6864,
+   "sha256": "e5aa76904630b238540dd8a0ab188b995fe897ea01fceca56c0dd188d0623c3c"
+  },
+  {
+   "path": "docs/D-04-candidate-architecture-comparison.md",
+   "bytes": 6570,
+   "sha256": "39cc1433ac84a5726e8ad2652935a821ea2ef4ff9d8507ce1b01ec06cc9a0a45"
+  },
+  {
+   "path": "docs/D-05-counterexamples-and-rejected-alternatives.md",
+   "bytes": 6183,
+   "sha256": "76ee39e8e4726d2ddd0c85f52ca0da39db711c766b9e88ce55ef8c5dad04eb8b"
+  },
+  {
+   "path": "docs/D-06-recommended-native-storage-architecture.md",
+   "bytes": 5639,
+   "sha256": "f36a725ea75c0e449d57e3b0dec147fa7bf691492a215553ca3ceaaf3e8f23e1"
+  },
+  {
+   "path": "docs/D-07-normative-storage-contract.md",
+   "bytes": 6883,
+   "sha256": "365027620cd00c814cc2132c910dbb24d7b57f955321df8ba2fe79d623bb6eb1"
+  },
+  {
+   "path": "docs/D-08-state-machine-and-transitions.md",
+   "bytes": 5216,
+   "sha256": "d38d820362a31c79f3139043e21f5330f4805792fdb1420e98b525d612e72c27"
+  },
+  {
+   "path": "docs/D-09-persistence-ordering-and-acknowledgement.md",
+   "bytes": 3387,
+   "sha256": "bd66695bd4871f80b736f3433dfabb6547506c69e95287ad407da411d499bea2"
+  },
+  {
+   "path": "docs/D-10-recovery-and-refusal-semantics.md",
+   "bytes": 4285,
+   "sha256": "6fddd0c6f5d355857227bea73c58fe1213d9edace21dd1ad1d34983ccc8f4d78"
+  },
+  {
+   "path": "docs/D-11-compatibility-and-migration-contract.md",
+   "bytes": 3052,
+   "sha256": "060eba5cbcc9fcc4c698bb75c3bce4add4adb6349c56de3f9f2fcd8714907654"
+  },
+  {
+   "path": "docs/D-12-performance-and-implementation-impact.md",
+   "bytes": 3306,
+   "sha256": "bf9f06325e4b096c25bf9700c7bbe3065fde858f74b166377ca0f50c7642e70d"
+  },
+  {
+   "path": "docs/D-13-independent-qualification-architecture.md",
+   "bytes": 4021,
+   "sha256": "113a4b1a0364ac06dda5ead0c0cdba4d039824e99004ba704b24faca7281fff9"
+  },
+  {
+   "path": "docs/D-14-residual-findings-and-prerequisites.md",
+   "bytes": 3574,
+   "sha256": "f102a1dfa67697e814976ff01d8f1030bea1ea001be832650e0089234919d3cc"
+  },
+  {
+   "path": "docs/D-16-owner-decision-package-and-terminal-report.md",
+   "bytes": 3289,
+   "sha256": "8dfe854df3c6b988e88b54bc76410f9c63ebb296fd08789b5af27951a858aec9"
+  },
+  {
+   "path": "experiments/e-ctr-01-model-check.py",
+   "bytes": 6056,
+   "sha256": "bd1b059b71a04de7022b126c075f68801ff8634e67e8f1509631512279833f43"
+  },
+  {
+   "path": "experiments/e-ctr-01-results.json",
+   "bytes": 2899,
+   "sha256": "d9fd763288929462b0151b81350574ff7cf87b414d8701a4d719475ad9764343"
+  },
+  {
+   "path": "LEDGER.md",
+   "bytes": 7535,
+   "sha256": "e94acf7e64b512ce5a19285f6ef2b88669ece16d063833ebfd566f1578b6329a"
+  },
+  {
+   "path": "machine-readable/contract.json",
+   "bytes": 7297,
+   "sha256": "4c2b5ed34f44bafb56d297f05427aa1b05fdc92236854874561de8d62fe837f3"
+  },
+  {
+   "path": "machine-readable/ledger.jsonl",
+   "bytes": 7474,
+   "sha256": "86eaccccd79d38d756b4d8f9157bf7869f1e228afe6aa6627f61ec45c42f3110"
+  },
+  {
+   "path": "machine-readable/traceability.jsonl",
+   "bytes": 3825,
+   "sha256": "19ef2be5c2da373408345cd9d2086304bf811e417cac8321e9a0df54e9d5fa6e"
+  }
+ ]
+}

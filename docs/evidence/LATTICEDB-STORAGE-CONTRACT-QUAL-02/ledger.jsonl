@@ -1,0 +1,7 @@
+﻿{"id": "L-001", "subject": "Admission", "decision": "Recovered five exact main tips from private GitHub into bare stores and checked both sets of objects.", "evidence": "evidence/admission.json"}
+{"id": "L-002", "subject": "Historical replay", "decision": "Replayed QUAL-01, REFINE-01, incomplete REM-01 and the sealed candidate. Original output provenance gaps preserved.", "evidence": "evidence/historical-runs.json"}
+{"id": "L-003", "subject": "Independent model", "decision": "Compared external issued and observed tokens to candidate output. Repeated the complete main fixture suite.", "evidence": "evidence/model-verification.json"}
+{"id": "L-004", "subject": "Material counterexample", "decision": "A valid B2 snapshot restored after caller success loses the transaction under FC-3.", "evidence": "evidence/byte-witness.json"}
+{"id": "L-005", "subject": "Coverage and sensitivity", "decision": "Audited all 16 families, negative controls, normative source mappings, and implementation gaps.", "evidence": "evidence/aggregate.json"}
+{"id": "L-006", "subject": "Preservation", "decision": "Checked source and worktree identities and retained historical findings, proof obligations and runner receipts.", "evidence": "evidence/preservation.json"}
+{"id": "L-007", "subject": "Terminal decision", "decision": "Disposition C. Withhold native implementation and stop for owner review. The sealing commit and separate recovery receipt identify the published bytes.", "evidence": "docs/D-Q2-15-terminal.md"}

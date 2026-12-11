@@ -1,0 +1,1546 @@
+﻿{
+  "experiment": "E-NEW-A",
+  "commission": "LATTICEDB-STORAGE-ARCH-INV-01",
+  "started_utc": "1970-01-04T04:46:50Z",
+  "budget": {
+    "wall_clock_seconds": 600,
+    "trial_timeout_seconds": 60,
+    "sequential": true,
+    "scratch_root": "C:\\Windows\\Temp\\opencode\\storage-arch-01"
+  },
+  "shapes": [
+    "single",
+    "multi"
+  ],
+  "cases": [
+    "intact",
+    "half",
+    "frame",
+    "count",
+    "absent",
+    "checksum"
+  ],
+  "modes": [
+    "ro",
+    "rw"
+  ],
+  "artifacts": [
+    {
+      "label": "baseline-030",
+      "library": "D:\\temp\\latticedbsharp-recovery-01\\baseline\\package\\runtimes\\win-x64\\native\\lattice.dll",
+      "library_sha256": "edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914",
+      "library_bytes": 2580992,
+      "trials": [
+        {
+          "shape": "single",
+          "case": "intact",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1290
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.125
+        },
+        {
+          "shape": "single",
+          "case": "intact",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 2393
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": true,
+          "family_unchanged": false,
+          "seconds": 0.129
+        },
+        {
+          "shape": "single",
+          "case": "half",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1165
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.125
+        },
+        {
+          "shape": "single",
+          "case": "half",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2550
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.127
+        },
+        {
+          "shape": "single",
+          "case": "frame",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1250
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.121
+        },
+        {
+          "shape": "single",
+          "case": "frame",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2572
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.127
+        },
+        {
+          "shape": "single",
+          "case": "count",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1754
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.122
+        },
+        {
+          "shape": "single",
+          "case": "count",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2442
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.127
+        },
+        {
+          "shape": "single",
+          "case": "absent",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1674
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.137
+        },
+        {
+          "shape": "single",
+          "case": "absent",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2304
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.127
+        },
+        {
+          "shape": "single",
+          "case": "checksum",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1276
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.122
+        },
+        {
+          "shape": "single",
+          "case": "checksum",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": -3,
+            "open_us": 2112
+          },
+          "observed_rows": null,
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.121
+        },
+        {
+          "shape": "multi",
+          "case": "intact",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1272
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.125
+        },
+        {
+          "shape": "multi",
+          "case": "intact",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21,
+              32
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ],
+              [
+                3,
+                32
+              ]
+            ],
+            "close": 0,
+            "open_us": 3056
+          },
+          "observed_rows": [
+            10,
+            21,
+            32
+          ],
+          "matches_acknowledged": true,
+          "family_unchanged": false,
+          "seconds": 0.128
+        },
+        {
+          "shape": "multi",
+          "case": "half",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1593
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.124
+        },
+        {
+          "shape": "multi",
+          "case": "half",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 3137
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.14
+        },
+        {
+          "shape": "multi",
+          "case": "frame",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1349
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.124
+        },
+        {
+          "shape": "multi",
+          "case": "frame",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 3015
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.129
+        },
+        {
+          "shape": "multi",
+          "case": "count",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1814
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.123
+        },
+        {
+          "shape": "multi",
+          "case": "count",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 2913
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.125
+        },
+        {
+          "shape": "multi",
+          "case": "absent",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1310
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.123
+        },
+        {
+          "shape": "multi",
+          "case": "absent",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2250
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.127
+        },
+        {
+          "shape": "multi",
+          "case": "checksum",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1310
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.126
+        },
+        {
+          "shape": "multi",
+          "case": "checksum",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": -3,
+            "open_us": 2038
+          },
+          "observed_rows": null,
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.123
+        }
+      ],
+      "receipts": {
+        "single": [
+          10,
+          21
+        ],
+        "multi": [
+          10,
+          21,
+          32
+        ]
+      }
+    },
+    {
+      "label": "upstream-0181",
+      "library": "D:\\temp\\latticedbsharp-recovery-01\\release\\win\\latticedb-0.18.1\\lib\\lattice.dll",
+      "library_sha256": "6e752adf300c8337848fec0111a5158e5499f6856411a0a2c93f9b437e2e05b0",
+      "library_bytes": 3546624,
+      "trials": [
+        {
+          "shape": "single",
+          "case": "intact",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 1519
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": true,
+          "family_unchanged": true,
+          "seconds": 0.13
+        },
+        {
+          "shape": "single",
+          "case": "intact",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 5657
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": true,
+          "family_unchanged": false,
+          "seconds": 0.136
+        },
+        {
+          "shape": "single",
+          "case": "half",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1302
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.128
+        },
+        {
+          "shape": "single",
+          "case": "half",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2752
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.131
+        },
+        {
+          "shape": "single",
+          "case": "frame",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1201
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.127
+        },
+        {
+          "shape": "single",
+          "case": "frame",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2846
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.134
+        },
+        {
+          "shape": "single",
+          "case": "count",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1278
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.128
+        },
+        {
+          "shape": "single",
+          "case": "count",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2800
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.147
+        },
+        {
+          "shape": "single",
+          "case": "absent",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1297
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.126
+        },
+        {
+          "shape": "single",
+          "case": "absent",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2910
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.132
+        },
+        {
+          "shape": "single",
+          "case": "checksum",
+          "mode": "ro",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1329
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.126
+        },
+        {
+          "shape": "single",
+          "case": "checksum",
+          "mode": "rw",
+          "expected": [
+            10,
+            21
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2590
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.134
+        },
+        {
+          "shape": "multi",
+          "case": "intact",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21,
+              32
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ],
+              [
+                3,
+                32
+              ]
+            ],
+            "close": 0,
+            "open_us": 1659
+          },
+          "observed_rows": [
+            10,
+            21,
+            32
+          ],
+          "matches_acknowledged": true,
+          "family_unchanged": true,
+          "seconds": 0.129
+        },
+        {
+          "shape": "multi",
+          "case": "intact",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21,
+              32
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ],
+              [
+                3,
+                32
+              ]
+            ],
+            "close": 0,
+            "open_us": 6243
+          },
+          "observed_rows": [
+            10,
+            21,
+            32
+          ],
+          "matches_acknowledged": true,
+          "family_unchanged": false,
+          "seconds": 0.135
+        },
+        {
+          "shape": "multi",
+          "case": "half",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 1636
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.143
+        },
+        {
+          "shape": "multi",
+          "case": "half",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 6885
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.137
+        },
+        {
+          "shape": "multi",
+          "case": "frame",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 1577
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.127
+        },
+        {
+          "shape": "multi",
+          "case": "frame",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 5734
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.136
+        },
+        {
+          "shape": "multi",
+          "case": "count",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 1862
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.129
+        },
+        {
+          "shape": "multi",
+          "case": "count",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10,
+              21
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                21
+              ]
+            ],
+            "close": 0,
+            "open_us": 5506
+          },
+          "observed_rows": [
+            10,
+            21
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.134
+        },
+        {
+          "shape": "multi",
+          "case": "absent",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 1208
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.127
+        },
+        {
+          "shape": "multi",
+          "case": "absent",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": 0,
+            "rows": [
+              10
+            ],
+            "ids": [
+              [
+                1,
+                10
+              ]
+            ],
+            "close": 0,
+            "open_us": 2874
+          },
+          "observed_rows": [
+            10
+          ],
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.133
+        },
+        {
+          "shape": "multi",
+          "case": "checksum",
+          "mode": "ro",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": -3,
+            "open_us": 5150
+          },
+          "observed_rows": null,
+          "matches_acknowledged": false,
+          "family_unchanged": true,
+          "seconds": 0.13
+        },
+        {
+          "shape": "multi",
+          "case": "checksum",
+          "mode": "rw",
+          "expected": [
+            10,
+            21,
+            32
+          ],
+          "observed": {
+            "open": -3,
+            "open_us": 7078
+          },
+          "observed_rows": null,
+          "matches_acknowledged": false,
+          "family_unchanged": false,
+          "seconds": 0.133
+        }
+      ],
+      "receipts": {
+        "single": [
+          10,
+          21
+        ],
+        "multi": [
+          10,
+          21,
+          32
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-12-01T19:41:02Z",
+  "elapsed_seconds": 8.98,
+  "scratch_retained": null
+}

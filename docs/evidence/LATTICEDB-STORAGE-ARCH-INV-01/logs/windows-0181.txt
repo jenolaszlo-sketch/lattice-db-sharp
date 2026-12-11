@@ -1,0 +1,50 @@
+﻿checkpoint intact ro [10] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2400} unchanged True
+checkpoint intact ro-off [10] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 1712} unchanged True
+checkpoint intact rw [10] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2836} unchanged False
+checkpoint absent ro [10] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2265} unchanged True
+checkpoint absent ro-off [10] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 1729} unchanged True
+checkpoint absent rw [10] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 3134} unchanged False
+staged intact ro [10] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2374} unchanged True
+staged intact ro-off [10] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 1910} unchanged True
+staged intact rw [10] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 3838} unchanged False
+single intact ro [10, 21] {'open': 0, 'rows': [10, 21], 'ids': [[1, 10], [2, 21]], 'close': 0, 'open_us': 2590} unchanged True
+single intact ro-off [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2327} unchanged True
+single intact rw [10, 21] {'open': 0, 'rows': [10, 21], 'ids': [[1, 10], [2, 21]], 'close': 0, 'open_us': 8040} unchanged False
+single half ro [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 3116} unchanged True
+single half ro-off [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2601} unchanged True
+single half rw [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 3926} unchanged False
+single frame ro [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 1920} unchanged True
+single frame ro-off [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2394} unchanged True
+single frame rw [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 3543} unchanged False
+single count ro [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2527} unchanged True
+single count ro-off [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2159} unchanged True
+single count rw [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 3293} unchanged False
+single absent ro [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 1916} unchanged True
+single absent ro-off [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2092} unchanged True
+single absent rw [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 3683} unchanged False
+single checksum ro [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2445} unchanged True
+single checksum ro-off [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2012} unchanged True
+single checksum rw [10, 21] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 4773} unchanged False
+multi intact ro [10, 21, 32] {'open': 0, 'rows': [10, 21, 32], 'ids': [[1, 10], [2, 21], [3, 32]], 'close': 0, 'open_us': 2671} unchanged True
+multi intact ro-off [10, 21, 32] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 1760} unchanged True
+multi intact rw [10, 21, 32] {'open': 0, 'rows': [10, 21, 32], 'ids': [[1, 10], [2, 21], [3, 32]], 'close': 0, 'open_us': 8864} unchanged False
+multi half ro [10, 21, 32] {'open': 0, 'rows': [10, 21], 'ids': [[1, 10], [2, 21]], 'close': 0, 'open_us': 2786} unchanged True
+multi half ro-off [10, 21, 32] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2239} unchanged True
+multi half rw [10, 21, 32] {'open': 0, 'rows': [10, 21], 'ids': [[1, 10], [2, 21]], 'close': 0, 'open_us': 7525} unchanged False
+multi frame ro [10, 21, 32] {'open': 0, 'rows': [10, 21], 'ids': [[1, 10], [2, 21]], 'close': 0, 'open_us': 2791} unchanged True
+multi frame ro-off [10, 21, 32] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 1864} unchanged True
+multi frame rw [10, 21, 32] {'open': 0, 'rows': [10, 21], 'ids': [[1, 10], [2, 21]], 'close': 0, 'open_us': 9002} unchanged False
+multi count ro [10, 21, 32] {'open': 0, 'rows': [10, 21], 'ids': [[1, 10], [2, 21]], 'close': 0, 'open_us': 3103} unchanged True
+multi count ro-off [10, 21, 32] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 1851} unchanged True
+multi count rw [10, 21, 32] {'open': 0, 'rows': [10, 21], 'ids': [[1, 10], [2, 21]], 'close': 0, 'open_us': 6848} unchanged False
+multi absent ro [10, 21, 32] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2067} unchanged True
+multi absent ro-off [10, 21, 32] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2507} unchanged True
+multi absent rw [10, 21, 32] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 3516} unchanged False
+multi checksum ro [10, 21, 32] {'open': -3, 'open_us': 7406} unchanged True
+multi checksum ro-off [10, 21, 32] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 1880} unchanged True
+multi checksum rw [10, 21, 32] {'open': -3, 'open_us': 9063} unchanged False
+mixed intact ro [10, 21, 32] {'open': 0, 'rows': [10, 21, 32], 'ids': [[1, 10], [2, 21], [3, 32]], 'close': 0, 'open_us': 3359} unchanged True
+mixed intact ro-off [10, 21, 32] {'open': 0, 'rows': [10], 'ids': [[1, 10]], 'close': 0, 'open_us': 2372} unchanged True
+mixed intact rw [10, 21, 32] {'open': 0, 'rows': [10, 21, 32], 'ids': [[1, 10], [2, 21], [3, 32]], 'close': 0, 'open_us': 6946} unchanged False
+writer-active {'staged': {'ro': {'open': -16, 'open_us': 1563}, 'rw': {'open': -16, 'open_us': 1467}}, 'single': {'ro': {'open': -16, 'open_us': 9975}, 'rw': {'open': -16, 'open_us': 923}}, 'multi': {'ro': {'open': -16, 'open_us': 20860}, 'rw': {'open': -16, 'open_us': 1010}}, 'mixed': {'ro': {'open': -16, 'open_us': 24227}, 'rw': {'open': -16, 'open_us': 1176}}}
+retained scratch <solo>\.tmp\storage-arch-01\storage-investigation-q34qser7

@@ -1,0 +1,93 @@
+﻿{
+  "commission": "LATTICEDB-STORAGE-ARCH-INV-01 / LATTICEDB-STORAGE-ARCH-PRESERVE-01",
+  "purpose": "Canonical recovery point. The investigation is now published to a private GitHub repository and verified recoverable from it by a fresh clone.",
+  "prepared_utc": "2026-12-01T19:05:00Z",
+  "published_utc": "2026-12-02T06:13:27Z",
+  "canonical_repository": {
+    "url": "https://github.com/<owner-handle>-sketch/latticedb-storage-arch-inv-01-evidence.git",
+    "html_url": "https://github.com/<owner-handle>-sketch/latticedb-storage-arch-inv-01-evidence",
+    "visibility": "private",
+    "default_branch": "main",
+    "sole_branch": "main (git ls-remote shows exactly refs/heads/main and HEAD)",
+    "local_working_copy": "C:\\Users\\Laszlos\\source\\repos\\Solo\\LATTICEDB-STORAGE-ARCH-INV-01 (branch main, tracking origin/main, clean tree; the only local clone)",
+    "published_by": "LATTICEDB-STORAGE-ARCH-PRESERVE-01 under explicit owner authorisation"
+  },
+  "repository": {
+    "path": "C:\\Users\\Laszlos\\source\\repos\\Solo\\LATTICEDB-STORAGE-ARCH-INV-01",
+    "branch": "main",
+    "remote_configured": true,
+    "remote_note": "origin = https://github.com/<owner-handle>-sketch/latticedb-storage-arch-inv-01-evidence.git. Consolidated from branch 'evidence' by 'git branch -m evidence main' (ref move only: evidence @ 6444b11 became main @ 6444b11; no commit rewritten)."
+  },
+  "recovery_point": {
+    "clone_verified_remote_commit": "f7e53c8373d316521097eb756e539eb3f82fa9ae",
+    "clone_verified_remote_tree": "7007ea6cf65907af20344ad4e7cfa47f9c97479c",
+    "commit_count_local": 11,
+    "commit_count_remote": 11,
+    "live_head_command": "git ls-remote https://github.com/<owner-handle>-sketch/latticedb-storage-arch-inv-01-evidence.git refs/heads/main",
+    "live_head_note": "A commit cannot contain its own hash, so the live HEAD is identified by this command rather than stored here; the clone-verified commit above is the recorded identity.",
+    "sealed_evidence_commit": "f589990003488a8c98962e1d362c67f994245291",
+    "sealed_evidence_tree": "d0e8733a479c184f236700f86f5ec91371f96711",
+    "sealed_evidence_subject": "Close LATTICEDB-STORAGE-ARCH-INV-01: source-level storage investigation, D-01..D-14, terminal disposition A",
+    "baseline_commit": "da0657d35e6fa92e5b2c6aa8dfedfda42ea129ec",
+    "baseline_subject": "Seal resumed investigation baseline: prior harness, fixtures, logs, contract draft",
+    "decision_transition_commit": "7b190ba",
+    "ledger_entries": {
+      "sealed": "L-001..L-011 (sealed at f589990)",
+      "decision_transition": "L-012..L-017 (appended after sealing; the two live ledgers are append-only by design)",
+      "preservation": "L-018..L-022 (appended by PRESERVE-01)"
+    },
+    "sealed_evidence_manifest": {
+      "path": "machine-readable/evidence-manifest.json",
+      "sha256": "3eae9354ab61108d6a316d5ca409da5b9b06d8a92afbd359bd83e92e9eaaa706",
+      "file_count": 51,
+      "note": "Preserved without rewriting. Covers the sealed evidence set only. Digests were taken over the working tree: 33 of 49 immutable files match the raw LF blob digest, 16 inherited Windows text files match the CRLF-checkout form of the LF blob (see tools/verify-sealed-blobs.py)."
+    },
+    "post_decision_manifest": {
+      "path": "machine-readable/evidence-manifest-2.json",
+      "note": "Additive; covers the working tree. Does not replace the sealed manifest. Excludes itself and machine-readable/bundle-receipt.json."
+    }
+  },
+  "transfer_bundle": {
+    "status": "REMOVED after remote recoverability was demonstrated",
+    "artefact": "git bundle --all, 226710 bytes, sha256 a4028ff218eae43d407d5451ff25067f6819363631c11b20fc356162d27d7a7f, tip 6c148e7",
+    "removal_justification": "The bundle tip 6c148e7, the sealed commit f589990 and the baseline da0657d were all confirmed ancestors of origin/main, with identical local and remote commit counts (11 = 11), after a fresh GitHub clone at f7e53c8 passed git fsck, both verifiers and five negative tamper tests. Its contents are therefore recoverable from the canonical remote.",
+    "receipt": "machine-readable/bundle-receipt.json (retained as the record of the bundle and its verification)",
+    "rebuild_command": "git bundle create <target>\\latticedb-storage-arch-inv-01.bundle --all && git bundle verify <target>\\latticedb-storage-arch-inv-01.bundle"
+  },
+  "recovery_procedure": [
+    "git clone https://github.com/<owner-handle>-sketch/latticedb-storage-arch-inv-01-evidence.git recovered-investigation",
+    "cd recovered-investigation && git checkout main",
+    "git fsck --full",
+    "python tools\\verify-sealed-integrity.py   (working-tree, line-ending aware; expect RESULT: PASS, exit 0)",
+    "python tools\\verify-sealed-blobs.py       (canonical blob level; expect RESULT: PASS, exit 0)"
+  ],
+  "verification_results": {
+    "fresh_clone_from_github_at": "f7e53c8373d316521097eb756e539eb3f82fa9ae",
+    "git_fsck_full": "clean, exit 0",
+    "verify_sealed_integrity": "RESULT: PASS, exit 0 (49 immutable files match, line-ending aware; ledgers insertion-only 148/6 inserted, 0 removed/modified; order L-001..L-017; twins consistent)",
+    "verify_sealed_blobs": "RESULT: PASS, exit 0 (49/49 sealed-manifest digests explained by the f589990 blob: 33 raw, 16 CRLF form; all 49 immutable blobs byte-identical f589990..HEAD; ledgers insertion-only)",
+    "negative_tamper_tests_in_clone": {
+      "T1_altered_sealed_deliverable": "detected (MODIFIED docs/D-01...), exit 1",
+      "T2_rewritten_sealed_ledger_line": "detected (sealed lines ... are replace), exit 1",
+      "T3_forged_index_row_without_jsonl_twin": "detected (LEDGER TWINS INCONSISTENT), exit 1",
+      "T4_committed_rewrite_of_immutable_file": "detected at blob level (REWRITTEN docs/D-02...), exit 1",
+      "T5_tampered_sealed_manifest_digest": "detected (MANIFEST-MISMATCH), exit 1",
+      "after_restore": "both verifiers PASS again, exit 0, clean tree"
+    }
+  },
+  "source_repositories_untouched": {
+    "LatticeDBSharp": "7b90961",
+    "LatticeDBSharp-recovery-01": "40fc5b4",
+    "latticedb upstream v0.18.1": "ce4d672ed3996931f2bd00c36238203502a7360c"
+  },
+  "verification_note": "Do NOT use a naive per-file hash loop against machine-readable/evidence-manifest.json: the two execution ledgers (LEDGER.md, machine-readable/ledger.jsonl) are append-only by design and legitimately differ from their sealed digests after the owner-decision transition. Use tools/verify-sealed-integrity.py (working tree, line-ending aware) and tools/verify-sealed-blobs.py (canonical Git blobs), which distinguish append-only extension from modification.",
+  "authorisation_state": {
+    "next_commission": "LATTICEDB-STORAGE-CONTRACT-01",
+    "next_commission_authorised": false,
+    "implementation_authorised": false,
+    "upstream_submission_authorised": false,
+    "storage_contract_design_authorised": false,
+    "andirit_resumption_authorised": false,
+    "publication_authorised": "PRESERVE-01 only, for this private evidence repository"
+  }
+}

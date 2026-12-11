@@ -1,0 +1,84 @@
+﻿{
+ "commission": "LATTICEDB-STORAGE-CONTRACT-REFINE-REM-01",
+ "generated_utc": "2026-12-03T21:30:00Z",
+ "terminal_disposition": "A - REMEDIATED CONTRACT CANDIDATE COMPLETE; READY FOR INDEPENDENT REQUALIFICATION",
+ "note": "sha256 over raw file bytes; excludes this manifest itself and .git",
+ "file_count": 15,
+ "files": [
+  {
+   "path": "docs/D-REM-05-evidence-authority-stale-state-analysis.md",
+   "bytes": 9793,
+   "sha256": "51eaf146459c8ce50d457cefe0ba59c313e8d50ed10416ef908ef2165a5a4c42"
+  },
+  {
+   "path": "docs/D-REM-06-commitment-acknowledgement-linearization-analysis.md",
+   "bytes": 10383,
+   "sha256": "9d96e1db18f2d95eaf5656a843d5be19f514d33d987e3e95f735845c34a17482"
+  },
+  {
+   "path": "docs/D-REM-07-checkpoint-generation-publication-specification.md",
+   "bytes": 12520,
+   "sha256": "fb87234d8de82f9eb17d74c17b12aeb20a6323229e291247cfe04cd2c2c1d85d"
+  },
+  {
+   "path": "docs/D-REM-08-migration-repeated-recovery-specification.md",
+   "bytes": 11072,
+   "sha256": "5cb9bde124743bc0c9edca430bdf78a5c50db54c77f43786aa3850b957c562d9"
+  },
+  {
+   "path": "docs/D-REM-09-evidence-lifecycle-operational-feasibility.md",
+   "bytes": 9137,
+   "sha256": "0fb4fe008a22f428afc9c812031bd86efaa3cc70c67385267f48fd8d63118086"
+  },
+  {
+   "path": "docs/D-REM-11-experiment-results-negative-controls.md",
+   "bytes": 6352,
+   "sha256": "0eda1fe2c7eed641ca688118fc0bb56b9a330597f2558d5de665705d03ce1b50"
+  },
+  {
+   "path": "docs/D-REM-12-consolidated-normative-storage-contract.md",
+   "bytes": 6658,
+   "sha256": "6415a090de58354b737d300ca4cd5a7d85c35586270bdad5b3bf33f697edb3c5"
+  },
+  {
+   "path": "docs/D-REM-13-requirement-evidence-traceability.md",
+   "bytes": 4885,
+   "sha256": "543df07bb24a0b8512ad4cde6a5d03cbc75a90e15e6cfbbc7cb3a9852550f746"
+  },
+  {
+   "path": "docs/D-REM-14-finding-preservation-limitations.md",
+   "bytes": 3282,
+   "sha256": "ed73bb0736192ce07c85635965cfba3530291c3d85f8b5203ec17a8ada58ee83"
+  },
+  {
+   "path": "docs/D-REM-15-independent-requalification-specification.md",
+   "bytes": 3125,
+   "sha256": "b8f6a205a648c671f31ac66a18748a20d8013151e4f3070a3a10686757b760a1"
+  },
+  {
+   "path": "docs/D-REM-16-sealed-terminal-report.md",
+   "bytes": 7271,
+   "sha256": "ce6955ae15465ebd2c122071611e7a168bc774e0791999019cd130280dfe44a7"
+  },
+  {
+   "path": "experiments/e-rem-01-model.py",
+   "bytes": 33019,
+   "sha256": "263efee1028b13adc359c4043b3def54210c5cbd6e0a9223b1715afecb1b2393"
+  },
+  {
+   "path": "experiments/e-rem-01-results.json",
+   "bytes": 22688,
+   "sha256": "2e09ea21aca267f43dceeba2ec6ab7ef69e03dfb2cc4a7d46e7d280748f390ae"
+  },
+  {
+   "path": "LEDGER.md",
+   "bytes": 15455,
+   "sha256": "6bff577c8c4fe063568dd1ef3bb2adffb4fd4afebb53dd51c377854064ba4593"
+  },
+  {
+   "path": "machine-readable/ledger.jsonl",
+   "bytes": 9860,
+   "sha256": "72cdd83d0a66c923741e613949838d827514a2f07f354a413bf2500b360a2742"
+  }
+ ]
+}

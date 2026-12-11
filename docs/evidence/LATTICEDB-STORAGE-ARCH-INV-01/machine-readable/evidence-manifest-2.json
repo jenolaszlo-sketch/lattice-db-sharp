@@ -1,0 +1,360 @@
+﻿{
+    "commission":  "LATTICEDB-STORAGE-ARCH-INV-01",
+    "generated_utc":  "2026-12-02T07:41:49Z",
+    "terminal_disposition":  "A (INV-01); PRESERVE-01 disposition A",
+    "owner_decision":  "accepted: disposition A; R1 binding",
+    "canonical_remote":  "https://github.com/<owner-handle>-sketch/latticedb-storage-arch-inv-01-evidence.git (branch main, private)",
+    "supersedes":  null,
+    "note":  "Additive manifest. The sealed manifest machine-readable/evidence-manifest.json is preserved unmodified and remains the authority for the sealed evidence set. Hashes are over the canonical (LF) file bytes as stored in git; a checkout with core.autocrlf=true will differ in line endings only - verify with tools/verify-sealed-integrity.py and tools/verify-sealed-blobs.py rather than a naive hash loop. This manifest excludes itself and machine-readable/bundle-receipt.json.",
+    "file_count":  58,
+    "files":  [
+                  {
+                      "path":  "docs/D-01-architecture-reconstruction.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  18492,
+                      "sha256":  "ae3949ef3e960913ac8342d647b53868092a8b43b908e62da0d2953f6140f23d"
+                  },
+                  {
+                      "path":  "docs/D-02-version-matrix.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  7636,
+                      "sha256":  "5f8cef71ababbb0beaeb7296c3b08f9be687cdd12b0dc71abb88c5b97a2c9ad2"
+                  },
+                  {
+                      "path":  "docs/D-03-failure-model-durability-contract.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  13743,
+                      "sha256":  "f9987e9971fb9d4c08644b68702236574d7d469f1b5905ffd8e0a524826a3444"
+                  },
+                  {
+                      "path":  "docs/D-04-wal-checkpoint-crash-point-matrix.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  10241,
+                      "sha256":  "bef2931922a8c2fb2b4a0db673bdc2a0a9d46f724cc41812bad0fcae57c15f6d"
+                  },
+                  {
+                      "path":  "docs/D-05-experiment-inventory.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  8418,
+                      "sha256":  "31a351647166409070c6217bcd2230f9707b25b12ff1208b61f64a931ca3b42f"
+                  },
+                  {
+                      "path":  "docs/D-06-readonly-atomicity-assessment.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  8814,
+                      "sha256":  "ed86241800cc939eec6ae55e61583ad3cd5d38021debc369f31ac81ff0c17d2d"
+                  },
+                  {
+                      "path":  "docs/D-07-comparative-engine-assessment.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  9451,
+                      "sha256":  "d680affc8650c6070a5c0d0716247e373503dec0d50c0b02cf3ece24f6cfec2b"
+                  },
+                  {
+                      "path":  "docs/D-08-alternatives-decision-matrix.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  8948,
+                      "sha256":  "97dd851423b0cac8eda49612ec6a9bd1a6678783d0dbc90629228bde53b87694"
+                  },
+                  {
+                      "path":  "docs/D-09-recommended-direction.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  8673,
+                      "sha256":  "69a5030dffadb13375e27c53b6eaea3b1bf64ecb732cbe9c5641a2fa4716b9e5"
+                  },
+                  {
+                      "path":  "docs/D-10-api-abi-impact.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  9587,
+                      "sha256":  "366aa1a51101670c04c8ff000b94e7e2233ab19717e67d4912ba8969ff23293b"
+                  },
+                  {
+                      "path":  "docs/D-11-roadmap.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  5782,
+                      "sha256":  "ecec5475c2eb39c65dd95a7693340c909498648b901ed8ee94dd047ccd19a8f0"
+                  },
+                  {
+                      "path":  "docs/D-12-independent-challenge-register.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  9083,
+                      "sha256":  "ea3cad91f2373be320396de7f503644281155b7f1fe8efbb3bc841159ff2ff2f"
+                  },
+                  {
+                      "path":  "docs/D-13-disposition-andirit-identifiers.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  11557,
+                      "sha256":  "309b5cba31b6555f258a509acdc235398efb7d291a7ad5c422333fd961cfdd5c"
+                  },
+                  {
+                      "path":  "docs/D-14-terminal-record.md",
+                      "role":  "sealed-deliverable",
+                      "bytes":  11003,
+                      "sha256":  "9664c7eb130c088b30649e7a21432807dfa5124a73581f2fe331b309f883681b"
+                  },
+                  {
+                      "path":  "docs/D-15-owner-decision-record.md",
+                      "role":  "owner-decision-record",
+                      "bytes":  10008,
+                      "sha256":  "0cd4190c9f706d7feefffffd6ca41775f306996bbeccbf40589daaf6573b8cb9"
+                  },
+                  {
+                      "path":  "docs/PRESERVE-01-terminal-report.md",
+                      "role":  "preserve-terminal-report",
+                      "bytes":  13673,
+                      "sha256":  "458ccbe9f416f18b2fb1492e7c714fc11f13d773724c6460c824d9f31867d565"
+                  },
+                  {
+                      "path":  "experiments/confirm-decisive-matrix.py",
+                      "role":  "experiment-code",
+                      "bytes":  8488,
+                      "sha256":  "55aa1010e41d01b2824b93858eb302e075bd1a7c210a084de363bf6d14c9d24e"
+                  },
+                  {
+                      "path":  "experiments/e-new-a-results.json",
+                      "role":  "receipt",
+                      "bytes":  33426,
+                      "sha256":  "25789b03e58d84cde1c8d9648b6f8b3637aca664545efb63c71b705f9fbd5d03"
+                  },
+                  {
+                      "path":  "experiments/e-new-a-results.txt",
+                      "role":  "receipt",
+                      "bytes":  5024,
+                      "sha256":  "518d44e1acb2dfb7310074339fb83d7f9afd2cbe3e7d2d679bdeda71e4201a28"
+                  },
+                  {
+                      "path":  "fixtures/linux-020/inputs.zip",
+                      "role":  "inherited-fixture",
+                      "bytes":  20173,
+                      "sha256":  "5847abd1e222b4c3dd23d0633c1bbedb4ecd7522872be92a7862222dec1c6912"
+                  },
+                  {
+                      "path":  "fixtures/linux-020/results.json",
+                      "role":  "inherited-fixture",
+                      "bytes":  60773,
+                      "sha256":  "f09ff7cfed7eaf87cc460cf27b809667ceb554ffbf0f9aab76d8596fa238569b"
+                  },
+                  {
+                      "path":  "fixtures/linux-030/inputs.zip",
+                      "role":  "inherited-fixture",
+                      "bytes":  20207,
+                      "sha256":  "86ca572762afa8d13f46c22cafabe562c38f8bc4798c91960b6965253d8c9093"
+                  },
+                  {
+                      "path":  "fixtures/linux-030/results.json",
+                      "role":  "inherited-fixture",
+                      "bytes":  60782,
+                      "sha256":  "e8a57531e9bd725d6910cd462d8d20fe8d349a27e19002b4e90bcd0a2adda083"
+                  },
+                  {
+                      "path":  "fixtures/linux-graph/inputs.zip",
+                      "role":  "inherited-fixture",
+                      "bytes":  18566,
+                      "sha256":  "d96e7e5b2c86c9b3ee0f9abc014bfa97ebb6830a248847f990b2a13dc8b06354"
+                  },
+                  {
+                      "path":  "fixtures/linux-graph/results.json",
+                      "role":  "inherited-fixture",
+                      "bytes":  75052,
+                      "sha256":  "dd13269364bacc6537e6e6827193cb2285fc2e66a698a023841fc749dfc1bd2a"
+                  },
+                  {
+                      "path":  "fixtures/oracle.json",
+                      "role":  "inherited-fixture",
+                      "bytes":  480,
+                      "sha256":  "52ae80b88c075448ae264ff9dcaab30314524b4eb93d5d6ac673cb861472ebd4"
+                  },
+                  {
+                      "path":  "fixtures/windows-0181/inputs.zip",
+                      "role":  "inherited-fixture",
+                      "bytes":  18360,
+                      "sha256":  "f45ed587658dae9f2755d1b9cd539df8ab2f6e47071b7c5fc20328f6d986d778"
+                  },
+                  {
+                      "path":  "fixtures/windows-0181/results.json",
+                      "role":  "inherited-fixture",
+                      "bytes":  78088,
+                      "sha256":  "c4ddf2101ebec6b86646ad1172a72c1cfaa038ac0d17f86786cd8deed6cce193"
+                  },
+                  {
+                      "path":  "fixtures/windows-020/inputs.zip",
+                      "role":  "inherited-fixture",
+                      "bytes":  20021,
+                      "sha256":  "2a829513f5b797a78fa0334c463072ba32ed4b4e2fa4652eef702f9c26026c71"
+                  },
+                  {
+                      "path":  "fixtures/windows-020/results.json",
+                      "role":  "inherited-fixture",
+                      "bytes":  63436,
+                      "sha256":  "7c2fa1db9cb69176ca78c90e7d6599e00a8bf23bd9ab88abb43da6bd25bf50cd"
+                  },
+                  {
+                      "path":  "fixtures/windows-030/inputs.zip",
+                      "role":  "inherited-fixture",
+                      "bytes":  19936,
+                      "sha256":  "56c1cbc7898526d5954ad2435e7c5f7258b316a908f55a729f672b448f4f522a"
+                  },
+                  {
+                      "path":  "fixtures/windows-030/results.json",
+                      "role":  "inherited-fixture",
+                      "bytes":  63451,
+                      "sha256":  "5bfbd3ad4c72ea177acd3e64dac9b898e9dea712f60a1a0e76cde61366c12abd"
+                  },
+                  {
+                      "path":  "fixtures/windows-graph/inputs.zip",
+                      "role":  "inherited-fixture",
+                      "bytes":  18443,
+                      "sha256":  "8c4708a1a9f81f0305c972503eee8f77f93a3fa891d1761ae18634477bda7d80"
+                  },
+                  {
+                      "path":  "fixtures/windows-graph/results.json",
+                      "role":  "inherited-fixture",
+                      "bytes":  78142,
+                      "sha256":  "da865906020e3d1b825d95275c26eb80c4aec5a41c2b390e80b2f2d220f769c0"
+                  },
+                  {
+                      "path":  "fixtures/windows-strict/inputs.zip",
+                      "role":  "inherited-fixture",
+                      "bytes":  18349,
+                      "sha256":  "2d6cac66aed9bee4de624480e2bb17199a408637760bb240b85db6194e48b89a"
+                  },
+                  {
+                      "path":  "fixtures/windows-strict/results.json",
+                      "role":  "inherited-fixture",
+                      "bytes":  77762,
+                      "sha256":  "188f76d82eafd9f2591d42550f7182c25b20dda744cdaae011ff401238725d3e"
+                  },
+                  {
+                      "path":  "harness/abi.py",
+                      "role":  "inherited-harness",
+                      "bytes":  4061,
+                      "sha256":  "b3d71d398ccea97b3f05bf1ea72bdb17b640e9a96a018d725f0205a8051a7bf0"
+                  },
+                  {
+                      "path":  "harness/campaign.py",
+                      "role":  "inherited-harness",
+                      "bytes":  7113,
+                      "sha256":  "75b497657ae2d57b50313ff7c0a576cd043c1e717b8db8870608782260b0ac0b"
+                  },
+                  {
+                      "path":  "harness/reconcile.py",
+                      "role":  "inherited-harness",
+                      "bytes":  6523,
+                      "sha256":  "30e4b8ad97ece4639ff677a3749e49f8d1fed651f8ff244e198d12f37b50e5ae"
+                  },
+                  {
+                      "path":  "LEDGER.md",
+                      "role":  "ledger",
+                      "bytes":  41413,
+                      "sha256":  "a97a455f445f832009588cf272c4cc7567daa0c5eedf3b91f82db19610cc969a"
+                  },
+                  {
+                      "path":  "logs/linux-020.txt",
+                      "role":  "inherited-log",
+                      "bytes":  6006,
+                      "sha256":  "030649268ccff1c4e18322aed547bdd35676036a54a6335f3d756f1bb9099946"
+                  },
+                  {
+                      "path":  "logs/linux-030.txt",
+                      "role":  "inherited-log",
+                      "bytes":  6003,
+                      "sha256":  "e6357f4d607ce2c21a281d25286b6fe4cb943a5ed855ab0bb7402ba77a9d876a"
+                  },
+                  {
+                      "path":  "logs/linux-graph.txt",
+                      "role":  "inherited-log",
+                      "bytes":  6139,
+                      "sha256":  "1bf5181333786129938519fe1edb67c36ef37481128c3871e1685d40577062ba"
+                  },
+                  {
+                      "path":  "logs/prior-model-verify.txt",
+                      "role":  "inherited-log",
+                      "bytes":  82,
+                      "sha256":  "3f5d896820c6dc55f2252bab583059fe4fbc08d655d6ad9da4c635e6e303bfce"
+                  },
+                  {
+                      "path":  "logs/reconciliation.txt",
+                      "role":  "inherited-log",
+                      "bytes":  1995,
+                      "sha256":  "3c280d2f0cd5894cb62e158c391b7f58501fd20f3c41cdb11b988e3eb63102f2"
+                  },
+                  {
+                      "path":  "logs/windows-0181.txt",
+                      "role":  "inherited-log",
+                      "bytes":  6233,
+                      "sha256":  "fb5dbe5999830ab58fc1c2159fe3bbd2ced339096038af2ba7490bcfd9a30717"
+                  },
+                  {
+                      "path":  "logs/windows-020.txt",
+                      "role":  "inherited-log",
+                      "bytes":  6121,
+                      "sha256":  "6862c600eb749dffd7bf550c55fb642340e297e2c28d23e329347ac3fcdc50f0"
+                  },
+                  {
+                      "path":  "logs/windows-030.txt",
+                      "role":  "inherited-log",
+                      "bytes":  6122,
+                      "sha256":  "8ab8fbb07ebb1a3ef64259e9b25b3e1519d186aebc89e689c3e0d6cef0c3cc77"
+                  },
+                  {
+                      "path":  "logs/windows-graph.txt",
+                      "role":  "inherited-log",
+                      "bytes":  6264,
+                      "sha256":  "2b71336f5a64c90d85d0ddc62621a163b8b8dbd7f2d008cd963d095b71a7dccf"
+                  },
+                  {
+                      "path":  "logs/windows-strict.txt",
+                      "role":  "inherited-log",
+                      "bytes":  6151,
+                      "sha256":  "a53a6c6cd35f2443a678212fbc6b3dc33cf88becfa12e8aa7a0ee784e3134065"
+                  },
+                  {
+                      "path":  "machine-readable/baseline.json",
+                      "role":  "inherited",
+                      "bytes":  23579,
+                      "sha256":  "2114b8c9df51afeb0f5eab7a9808448417468c5b562f932c82365e9be0de706d"
+                  },
+                  {
+                      "path":  "machine-readable/evidence-manifest.json",
+                      "role":  "sealed-manifest",
+                      "bytes":  15441,
+                      "sha256":  "3eae9354ab61108d6a316d5ca409da5b9b06d8a92afbd359bd83e92e9eaaa706"
+                  },
+                  {
+                      "path":  "machine-readable/ledger.jsonl",
+                      "role":  "ledger",
+                      "bytes":  26211,
+                      "sha256":  "76b78376ae9f78714817b7980f5f50e5bf58c53b006c4ee0d879ced70a74fd9a"
+                  },
+                  {
+                      "path":  "machine-readable/RECOVERY-POINT.json",
+                      "role":  "recovery-preparation",
+                      "bytes":  7016,
+                      "sha256":  "f779b53b11f01783a9788c40e17b44240b5af7d36593139c2d176fbf5460a8e7"
+                  },
+                  {
+                      "path":  "RECOVERY.md",
+                      "role":  "recovery-preparation",
+                      "bytes":  10103,
+                      "sha256":  "5f6ca0ad8495fc2ee06e6223c5a643eb6345fb415a0c2b2d7c280b0c8e96cbae"
+                  },
+                  {
+                      "path":  "STORAGE-CORRECTNESS-CONTRACT.md",
+                      "role":  "inherited",
+                      "bytes":  3859,
+                      "sha256":  "753025970c53ef1b07d4f6b08d9749b5f4bff2a40d3aecd67076cfff9c5c2877"
+                  },
+                  {
+                      "path":  "tools/verify-sealed-blobs.py",
+                      "role":  "verification-tool",
+                      "bytes":  7846,
+                      "sha256":  "a25497ed194aa3c8ddef4cd51a3cbc63c3dee73f39ec2d2bfb970fe091d4549b"
+                  },
+                  {
+                      "path":  "tools/verify-sealed-integrity.py",
+                      "role":  "verification-tool",
+                      "bytes":  12612,
+                      "sha256":  "2b97951074776bc569f79970d05f6dafd2f9ca780b05b2c55f7b8403fd641c2d"
+                  }
+              ]
+}

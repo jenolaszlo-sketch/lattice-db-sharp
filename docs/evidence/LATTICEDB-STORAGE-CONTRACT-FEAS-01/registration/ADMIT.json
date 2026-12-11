@@ -1,0 +1,25 @@
+﻿{
+  "id": "LATTICEDB-STORAGE-CONTRACT-FEAS-01-ADMIT",
+  "commissionId": "LATTICEDB-STORAGE-CONTRACT-FEAS-01",
+  "project": "Feasibility research: ADMIT",
+  "canonicalRepository": "C:\\Users\\Laszlos\\source\\repos\\Solo\\LATTICEDB-STORAGE-CONTRACT-FEAS-01",
+  "type": "BuildTest",
+  "workspace": "D:\\temp\\LATTICEDB-STORAGE-CONTRACT-FEAS-01-ADMIT",
+  "temporaryPaths": [
+    "scratch",
+    "results",
+    "remote"
+  ],
+  "evidenceRetention": "Preserve receipts and research evidence outside scratch. Retain scratch for owner review.",
+  "recovery": "Inspect receipts and incomplete work; resume under toolkit admission. No disposal.",
+  "budget": {
+    "class": "Ordinary",
+    "peakCBytes": 134217728,
+    "peakDBytes": 536870912,
+    "physicalBytes": 201326592,
+    "commitBytes": 536870912,
+    "maxProcesses": 16,
+    "timeoutSeconds": 600,
+    "workers": 1
+  }
+}

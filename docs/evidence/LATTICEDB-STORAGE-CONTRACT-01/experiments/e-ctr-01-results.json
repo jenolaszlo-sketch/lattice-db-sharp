@@ -1,0 +1,206 @@
+﻿{
+ "experiment": "E-CTR-01",
+ "model": "independent Python model of D-10 recovery verdict (ALT-2 two-domain boundary)",
+ "budget": "12 fixed cases, single pass, no engine code, no production stores",
+ "cases": 12,
+ "violations": [],
+ "result": "PASS",
+ "detail": [
+  {
+   "case": "intact",
+   "verdict": "COMPLETE",
+   "code": null,
+   "recovered": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "half beyond B",
+   "verdict": "COMPLETE",
+   "code": null,
+   "recovered": [
+    0,
+    1,
+    2
+   ],
+   "ack": [
+    0,
+    1,
+    2
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "half inside B",
+   "verdict": "REFUSED",
+   "code": "-20",
+   "recovered": [],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "frame removed <= B",
+   "verdict": "REFUSED",
+   "code": "-20",
+   "recovered": [],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "frame removed > B",
+   "verdict": "COMPLETE",
+   "code": null,
+   "recovered": [
+    0,
+    1,
+    2
+   ],
+   "ack": [
+    0,
+    1,
+    2
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "count lowered",
+   "verdict": "COMPLETE",
+   "code": null,
+   "recovered": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "wal absent",
+   "verdict": "REFUSED",
+   "code": "-21",
+   "recovered": [],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "evidence absent",
+   "verdict": "REFUSED",
+   "code": "-21",
+   "recovered": [],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "checksum flip f0",
+   "verdict": "REFUSED",
+   "code": "-20",
+   "recovered": [],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "unknown type f3",
+   "verdict": "REFUSED",
+   "code": "-22",
+   "recovered": [],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "evidence torn",
+   "verdict": "REFUSED",
+   "code": "-21",
+   "recovered": [],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  },
+  {
+   "case": "generation mismatch",
+   "verdict": "REFUSED",
+   "code": "-21",
+   "recovered": [],
+   "ack": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "silent_loss": false,
+   "pass": true
+  }
+ ]
+}

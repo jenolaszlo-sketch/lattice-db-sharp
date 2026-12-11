@@ -1,0 +1,104 @@
+﻿{
+ "commission": "LATTICEDB-STORAGE-CONTRACT-QUAL-01",
+ "generated_utc": "2026-12-02T14:45:00Z",
+ "terminal_disposition": "C - CONTRACT REJECTED; MATERIAL COUNTEREXAMPLE ESTABLISHED",
+ "note": "sha256 over raw file bytes; excludes this manifest itself and .git",
+ "file_count": 19,
+ "files": [
+  {
+   "path": "docs/D-QUAL-02-independent-requirements-matrix.md",
+   "bytes": 7890,
+   "sha256": "e2972a40ba4d274bba80f5fd475cc51ddd9169206988096a59e548deb66cefe5"
+  },
+  {
+   "path": "docs/D-QUAL-03-failure-model-assessment.md",
+   "bytes": 5568,
+   "sha256": "dacb724aebd1e63174557096ff7b98e13602b584f8d7486fe941e8c54a43c5b4"
+  },
+  {
+   "path": "docs/D-QUAL-04-independent-state-machine.md",
+   "bytes": 8148,
+   "sha256": "6eeb8be1c4f4b41c0ce0cd99f006e897f1eb0bcda97c18aa0cdbe54ff2011faf"
+  },
+  {
+   "path": "docs/D-QUAL-05-executable-qualification-model.md",
+   "bytes": 4840,
+   "sha256": "7bbc28969f158dc6a29b7c216f6706b3445632069fdb19b1fa30f2a31f6186eb"
+  },
+  {
+   "path": "docs/D-QUAL-06-counterexample-catalogue.md",
+   "bytes": 4343,
+   "sha256": "106561899db7c46077e0796613b1baf827d8a8ec1f0492d1d1eaf98363358dfc"
+  },
+  {
+   "path": "docs/D-QUAL-07-commit-linearization-assessment.md",
+   "bytes": 4197,
+   "sha256": "b75684c582ec27865bd826b7a5048f18c0b143d16257b8f746e07b83a8e2b180"
+  },
+  {
+   "path": "docs/D-QUAL-08-checkpoint-lifecycle-assessment.md",
+   "bytes": 4208,
+   "sha256": "27cd0d7f717a368f89c19554ce97318bb0c6cddb5152e620ab51217e3e3bfe1f"
+  },
+  {
+   "path": "docs/D-QUAL-09-refusal-before-mutation-assessment.md",
+   "bytes": 4377,
+   "sha256": "697a64f90f4f91a9f5ca30ecae7594791706fd4320b63db5c88b376347f3f909"
+  },
+  {
+   "path": "docs/D-QUAL-10-legacy-migration-assessment.md",
+   "bytes": 4037,
+   "sha256": "e818d4afc7c9f02160206ae84c7ecd581b5921d47b6692274335eb532f6ce83e"
+  },
+  {
+   "path": "docs/D-QUAL-11-error-contract-assessment.md",
+   "bytes": 3548,
+   "sha256": "825c656a129629487aec087caca3ed675f76e3c58bc6e1ba0fc99f76cf66ea1b"
+  },
+  {
+   "path": "docs/D-QUAL-12-negative-control-results.md",
+   "bytes": 2020,
+   "sha256": "dd57aacb0fa9069b930f6e2ca2c4e7354279c4ecbec0a1d1b79a0e996fac5f2f"
+  },
+  {
+   "path": "docs/D-QUAL-13-requirements-traceability.md",
+   "bytes": 2947,
+   "sha256": "80701ef85071dcf5ebb8a0a64e03f98c3c52f5f1b520661557046eae740ca6a5"
+  },
+  {
+   "path": "docs/D-QUAL-14-residual-qualifications.md",
+   "bytes": 3119,
+   "sha256": "e471044554446cf5e61d660af24d148e1df9c059c3cbaf18421186404491bf3c"
+  },
+  {
+   "path": "docs/D-QUAL-15-implementation-readiness.md",
+   "bytes": 2740,
+   "sha256": "6349dbbd213f94e55811d06a8cd5e3909e0ad447bed763eb096ecce00c786b9d"
+  },
+  {
+   "path": "docs/D-QUAL-16-sealed-terminal-report.md",
+   "bytes": 4713,
+   "sha256": "a58185c38cd3e7754cd6c7304a7e752fe1aff22a238734a2ef70df71f8acd8ad"
+  },
+  {
+   "path": "experiments/e-qual-01-model.py",
+   "bytes": 32578,
+   "sha256": "fdf422ae11f5c6af280585c50307dac0db1841e5dbc5b6e87f12cf9bf1c48d2f"
+  },
+  {
+   "path": "experiments/e-qual-01-results.json",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "LEDGER.md",
+   "bytes": 8572,
+   "sha256": "94f86bd1d1846dbbc228d7c9c74e92bbc9c2c163ce7a1594353544012685a2ba"
+  },
+  {
+   "path": "machine-readable/ledger.jsonl",
+   "bytes": 7263,
+   "sha256": "d34dbc284a6f9d46a77edd82f5e8f232fe1570491b776c50f86e45cf5bb3c204"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+﻿{"req":"R1","kind":"owner-binding","source":"INV-01 D-15 owner decision record; CONTRACT-01 commission text Â§2","contract_clauses":["D-06 Â§3","D-07 INV-1","D-09 Â§2","D-10 Â§2"],"qualification":["Q-R1"],"status":"addressed-by-design; NOT closed"}
+{"req":"DISPOSITION-A","kind":"architectural-direction","source":"INV-01 D-08/D-14; owner decision D-15","contract_clauses":["D-06 (whole design native, upstream-owned)","D-11 (format ownership)"],"qualification":["Q-C1 upstream review gate"],"status":"carried"}
+{"req":"O-1","kind":"obligation","source":"INV-01 D-15 Â§1 (AR-01..AR-03)","contract_clauses":["D-06 Â§3","D-07 Â§4","D-08","D-10 Â§2"],"qualification":["Q-B1"],"status":"addressed-by-design; NOT closed"}
+{"req":"O-2","kind":"obligation","source":"INV-01 D-15 Â§1 (AR-01, AR-04)","contract_clauses":["D-07 Â§8","D-10 Â§3"],"qualification":["Q-R1","Q-N1"],"status":"addressed-by-design; NOT closed"}
+{"req":"O-3","kind":"obligation","source":"INV-01 D-15 Â§1 (AR-05; F-S64W-01 invariant preserved)","contract_clauses":["D-06 Â§5","D-07 INV-5","D-10 Â§3"],"qualification":["Q-M1"],"status":"addressed-by-design; NOT closed"}
+{"req":"O-4","kind":"obligation","source":"INV-01 D-15 Â§1 (AR-06)","contract_clauses":["D-06 Â§5","D-10 Â§5"],"qualification":["Q-RO1"],"status":"addressed-by-design; NOT closed"}
+{"req":"O-5","kind":"obligation","source":"INV-01 D-15 Â§1 (AR-10, AR-11)","contract_clauses":["D-06 Â§6","D-08","D-10 Â§4"],"qualification":["Q-CK1"],"status":"addressed-by-design; NOT closed"}
+{"req":"O-6","kind":"obligation","source":"INV-01 D-15 Â§1 (SC-020..SC-022)","contract_clauses":["D-09 Â§2","D-07 Â§6"],"qualification":["Q-ACK1"],"status":"addressed-by-design; NOT closed"}
+{"req":"O-7","kind":"obligation","source":"INV-01 D-15 Â§1 (AR-02)","contract_clauses":["D-11","D-10 Â§6"],"qualification":["Q-LEG1"],"status":"addressed-by-design; NOT closed"}
+{"req":"O-8","kind":"obligation","source":"INV-01 D-15 Â§1 (AR-01, AR-04, AR-06; H1)","contract_clauses":["D-07 Â§9","D-10 Â§5"],"qualification":["Q-RO1"],"status":"addressed-by-design; NOT closed"}
+{"req":"FC-1","kind":"failure-class","source":"INV-01 D-15 Â§2","contract_clauses":["D-09 Â§3","D-10 Â§2"],"qualification":["Q-ACK1","Q-DEV"],"status":"distinguished; power-loss claim environmental (E1-E3)"}
+{"req":"FC-2","kind":"failure-class","source":"INV-01 D-15 Â§2","contract_clauses":["D-07 INV-3","D-10 Â§1"],"qualification":["Q-WAL","Q-R1"],"status":"distinguished"}
+{"req":"FC-3","kind":"failure-class","source":"INV-01 D-15 Â§2","contract_clauses":["D-06 Â§3","D-10 Â§2","D-11 Â§5"],"qualification":["Q-FAM"],"status":"distinguished"}
+{"req":"FC-4","kind":"failure-class","source":"INV-01 D-15 Â§2.1 (SC-017)","contract_clauses":["D-03 Â§4 non-guarantee","D-14 Q-1"],"qualification":[],"status":"NOT addressed; no detection claim without external evidence"}
+{"finding":"AR-01..AR-12","kind":"existing-findings","source":"INV-01 D-14 Â§3","contract_clauses":["D-02 Â§4 mapping"],"qualification":["D-13 matrix"],"status":"preserved OPEN as recorded; none closed by design"}
+{"finding":"SC-001..SC-026","kind":"existing-findings","source":"LatticeDBSharp FINDINGS-REGISTER (read-only)","contract_clauses":["D-02 Â§4 mapping"],"qualification":["D-13 matrix"],"status":"preserved; none closed"}
+{"finding":"F-S64W-01","kind":"open-identifier","source":"INV-01 D-13/D-15","contract_clauses":["O-3 carries the refusal-before-mutation invariant only"],"qualification":["Q-M1"],"status":"OPEN; definition not invented"}
+{"finding":"R1-04","kind":"open-identifier","source":"INV-01 D-13/D-15","contract_clauses":[],"qualification":[],"status":"OPEN"}
+{"finding":"H1","kind":"open-identifier","source":"INV-01 D-13/D-15","contract_clauses":["D-07 Â§9 verdict separation addresses the requirement side"],"qualification":["Q-RO1"],"status":"OPEN"}

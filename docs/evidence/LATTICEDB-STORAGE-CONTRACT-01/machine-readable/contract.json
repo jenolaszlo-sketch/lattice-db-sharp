@@ -1,0 +1,97 @@
+﻿{
+  "contract_id": "LATTICEDB-STORAGE-CONTRACT-01",
+  "version": "1.0-design",
+  "status": "design complete; recommended for independent qualification; NOT implemented, NOT qualified, no finding closed",
+  "commission_authorized_utc": "2026-12-02",
+  "evidence_baseline": {
+    "url": "https://github.com/<owner-handle>-sketch/latticedb-storage-arch-inv-01-evidence",
+    "branch": "main",
+    "commit": "71c91043b5bf26937217c290cee754bb081be39d",
+    "tree": "dca20a8210f417e2554f875bd8c2fa8a820fd921",
+    "verified_by": ["tools/verify-sealed-integrity.py RESULT: PASS", "tools/verify-sealed-blobs.py RESULT: PASS", "git fsck --full clean"],
+    "admission_deliverable": "docs/D-01-evidence-admission-and-baseline-verification.md"
+  },
+  "binding_direction": {
+    "disposition": "A - upstream-owned native boundary extension",
+    "r1_no_silent_loss": "binding",
+    "obligations_binding": ["O-1","O-2","O-3","O-4","O-5","O-6","O-7","O-8"],
+    "failure_classes": ["FC-1","FC-2","FC-3","FC-4"],
+    "fc4_non_guarantee": "no arbitrary whole-family rollback detection without independently trusted external evidence"
+  },
+  "recommended_architecture": {
+    "id": "ALT-2",
+    "name": "two-domain boundary evidence (WAL v4 + separate P-wal.evidence file)",
+    "selected_in": "docs/D-04-candidate-architecture-comparison.md",
+    "rejected_alternatives": ["ALT-1 single-domain boundary","ALT-3 dual-slot in one 4KiB unit (SC-015)","ALT-4 full-image protocol (SC-016..019)","ALT-5 managed-only (insufficient for R1)","ALT-6 external anchor (FC-4 only, out of scope)"]
+  },
+  "entities": {
+    "store": "UUID-bound family {data file P, WAL P-wal, evidence P-wal.evidence (v4), journal P-journal}",
+    "generation": "one WAL incarnation; current generation cross-checked between WAL header and newest evidence record",
+    "committed_boundary_B": "newest valid evidence record {generation, frame_number, lsn, txn_id, prev_digest, record_crc} with generation == header generation"
+  },
+  "invariants": {
+    "INV-1": "R1: after DURABLE_SUCCESS, recovery under FC-1..FC-3 returns every acknowledged transaction exactly once in order, or refuses typed; silent omission is a violation even if readable",
+    "INV-2": "scan bound is always B.frame_number; declared frame_count is advisory; surplus frames reported, never silently deleted",
+    "INV-3": "any frame in [0,B] failing validation => typed refusal -20/-22",
+    "INV-4": "evidence chain monotonic via prev_digest; gap/regression => refusal",
+    "INV-5": "refusal before any persistent mutation: no byte, membership, mtime, lock-file, metadata change (O-3)"
+  },
+  "acknowledgement": {
+    "barrier_sequence": ["append frame to P-wal","write WAL header","fsync(P-wal) B1","append evidence record to P-wal.evidence","fsync(P-wal.evidence) B2","return DURABLE_SUCCESS"],
+    "outcomes": {
+      "DURABLE_SUCCESS": "B1 and B2 succeeded; recovery MUST preserve the transaction",
+      "KNOWN_FAILURE": "failed before evidence write; MUST NOT appear",
+      "UNKNOWN": "barrier outcome unknown after possible publication; writer poisoned; query-by-token on fresh inspection; NEVER reported as rolled back"
+    }
+  },
+  "verdict_model": ["readable","consistent","complete"],
+  "verdict_rule": "successful open MUST NOT implicitly certify historical completeness; complete is established only by two-domain boundary evidence",
+  "error_taxonomy": {"-20":"DAMAGED","-21":"UNKNOWN_BOUNDARY","-22":"INVALID_RECORD","-23":"FOREIGN_MEMBER","-24":"UNSUPPORTED_VERSION","-25":"UNKNOWN_COMMIT"},
+  "guarantee_classes": {
+    "unconditional": ["INV-1..INV-5 under FC-2/FC-3 without barrier assumptions","typed error taxonomy","verdict separation","refusal-before-mutation"],
+    "environmental_E1_E3": ["FC-1 power-loss durability of DURABLE_SUCCESS","atomic generation switch","journal-protected data images"],
+    "non_guarantees": ["FC-4 whole-family rollback detection","restoration of arbitrarily deleted bytes","total device/volume loss","adversaries with write access to all members","lock bypassers"]
+  },
+  "compatibility": {
+    "v2": "read-only; trivially complete",
+    "v3": "read-only; complete=CANNOT-CERTIFY (AR-02); writable open warns",
+    "v4": "full contract",
+    "v3_engine_on_v4": "MUST refuse -24",
+    "migration_v3_to_v4": "explicit, one-way, checkpoint-bounded, re-entrant; legacy prefix marked LEGACY-UNCERTIFIED",
+    "backup_rule": "all four members MUST be included; missing evidence member => -21 refusal (fail-closed)"
+  },
+  "traceability": [
+    {"req":"R1","source":"INV-01 D-15 owner decision; commission text","clauses":["D-06 Â§3","D-07 INV-1","D-09","D-10 Â§2"],"qualification":"Q-R1"},
+    {"req":"O-1","source":"D-15 Â§1 / AR-01..03","clauses":["D-06 Â§3","D-07 Â§4","D-08","D-10 Â§2"],"qualification":"Q-B1"},
+    {"req":"O-2","source":"D-15 Â§1 / AR-01,AR-04","clauses":["D-07 Â§8","D-10 Â§3"],"qualification":"Q-R1,Q-N1"},
+    {"req":"O-3","source":"D-15 Â§1 / AR-05 / F-S64W-01 invariant","clauses":["D-06 Â§5","D-07 INV-5","D-10 Â§3"],"qualification":"Q-M1"},
+    {"req":"O-4","source":"D-15 Â§1 / AR-06","clauses":["D-06 Â§5","D-10 Â§5"],"qualification":"Q-RO1"},
+    {"req":"O-5","source":"D-15 Â§1 / AR-10,AR-11","clauses":["D-06 Â§6","D-08","D-10 Â§4"],"qualification":"Q-CK1"},
+    {"req":"O-6","source":"D-15 Â§1 / SC-020..022","clauses":["D-09 Â§2","D-07 Â§6"],"qualification":"Q-ACK1"},
+    {"req":"O-7","source":"D-15 Â§1 / AR-02","clauses":["D-11","D-10 Â§6"],"qualification":"Q-LEG1"},
+    {"req":"O-8","source":"D-15 Â§1 / AR-01,AR-04,AR-06 / H1","clauses":["D-07 Â§9","D-10 Â§5"],"qualification":"Q-RO1"},
+    {"req":"FC-1","source":"D-15 Â§2","clauses":["D-09 Â§3","D-10 Â§2"],"qualification":"Q-ACK1,Q-DEV"},
+    {"req":"FC-2","source":"D-15 Â§2","clauses":["D-07 INV-3","D-10 Â§1"],"qualification":"Q-WAL,Q-R1"},
+    {"req":"FC-3","source":"D-15 Â§2","clauses":["D-06 Â§3","D-10 Â§2","D-11 Â§5"],"qualification":"Q-FAM"},
+    {"req":"FC-4","source":"D-15 Â§2.1 / SC-017","clauses":["D-03 Â§4 non-guarantee","D-14 Q-1"],"qualification":"none - explicitly out of scope"}
+  ],
+  "open_identifiers": {
+    "F-S64W-01": "OPEN - definition not found, not invented; refusal-before-mutation invariant preserved under O-3",
+    "R1-04": "OPEN",
+    "H1": "OPEN"
+  },
+  "findings_status": "AR-01..AR-12 and SC-001..SC-026 unchanged; none closed by this design; closure requires D-13 qualification evidence",
+  "experiment": {
+    "id": "E-CTR-01",
+    "kind": "bounded analytical model check of the D-10 verdict (independent Python model, no production code)",
+    "budget": "12 fixed cases, single pass, declared before execution (ledger L-005)",
+    "result": "PASS - 12/12 cases; no silent loss of any acknowledged transaction; count/absent cases recover completely or refuse",
+    "files": ["experiments/e-ctr-01-model-check.py","experiments/e-ctr-01-results.json"]
+  },
+  "constraints_honored": {
+    "source_repos_untouched": {"LatticeDBSharp":"7b90961","LatticeDBSharp-recovery-01":"40fc5b4","upstream":"ce4d672"},
+    "no_implementation": true, "no_format_change": true, "no_fork_or_submission": true,
+    "no_publication": true, "no_andirit_remediation": true
+  },
+  "deliverables": ["D-01","D-02","D-03","D-04","D-05","D-06","D-07","D-08","D-09","D-10","D-11","D-12","D-13","D-14","D-15","D-16"]
+}

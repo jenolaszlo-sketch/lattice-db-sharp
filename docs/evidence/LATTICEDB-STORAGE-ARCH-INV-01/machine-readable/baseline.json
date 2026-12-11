@@ -1,0 +1,539 @@
+﻿{
+  "manifests": {
+    "latticedbsharp-refresh-recovery-alt-design-01": {
+      "manifest": "d226df92a4ee1b23cf616ef930c3581f7c7e252a37a8b2d514a814a3389cf3fd",
+      "count": 26
+    },
+    "latticedbsharp-refresh-strategic-checkpoint-01-internal-20261127": {
+      "manifest": "25a89246e2089e138cdc298e65ba5e52584b30d19b38f5ba8c25bb3c0c86786d",
+      "count": 20
+    },
+    "latticedbsharp-bolt-release-gates-01-owner-acceptance-01": {
+      "manifest": "6a4b0ce0a9dbb87c80426059d6d1bc9c38d64dc30b450ee6e85a52869558b3fc",
+      "count": 7
+    },
+    "latticedbsharp-bolt-release-gates-01-qual-01": {
+      "manifest": "5027d9b3da098db325eff40fed1c9e41e9e606b6f94447d16761e2a0be850f3c",
+      "count": 254
+    }
+  },
+  "andirit": [
+    {
+      "seal": "60c47dfcebb8219a3efdbe0e6411847fa2cf87c1",
+      "tree": "e66afb57ab0ca2f08b81ba6b7261cebc90740b71",
+      "payload": {
+        "commit": "e18e2cc2a87748b2368112b5fb537603632c0596",
+        "tree": "8c46e5a968505d24ac044f57c3f27d1b3efa8c14"
+      },
+      "manifest": "9cb77cf147fc9573a9a5cc411ba24c2997e4f1ce9ff4bdb086919b2cba2cc3fe",
+      "count": 200
+    },
+    {
+      "seal": "0afd0fc2c49a876a0d0cb2eedc4bcab71c4d4f6e",
+      "tree": "165b47437dd65bc1f80fd6b59f0b0f8d50cd4db2",
+      "payload": {
+        "commit": "55a841a193ad169dedce4e2dbcb0d3293390827c",
+        "tree": "ca9e0e8f3dbf5b78f318888af99664b576e6329d"
+      },
+      "manifest": "dc2d2ef8b0d083c0b80aa4d001449e3a57114c76961ab8a08874f8c6fbe7cb33",
+      "count": 29
+    }
+  ],
+  "alt_archive": "71a7c152bc6ccb35e5a4670acfef7be40d0c2b16551b0f7f53bbf46fe5d15df1",
+  "historical_blob_digests_verified": 55,
+  "revisions": {
+    "f8c8a289d3f8a828e87a9833e32dfa13d8044708": "7dde06806d37f2b57f4464ee7adc7ffac14659ce",
+    "f8d03fa1c5a531e58c7552c27d6ede7a6cdd163f": "85886a840b8cac9fcbe2c19123df4067c9acdb96",
+    "bea32ec354b698cc47fdac2cb21832001c7d8d1b": "73d2a8356afd54c95efe5b7e27a9f1eb87028d62",
+    "9800159e22e200f2b6888c7c6be1810adb695506": "31d0233137e3af2ea0ea28a31b0b2e8e4b835fc9",
+    "ce4d672ed3996931f2bd00c36238203502a7360c": "c4e001f2519ea2c84fad82b3c089c060f0b7d800",
+    "855de452310554ae451c2ce5302d84f17100f72c": "5c48018c72dd06d786dcdb8c2642e4aa3302b02f",
+    "40bc81ce8806602d09017037ed3e13c39d342109": "940462847c0f554b41acf5649747d74c54ec00dc",
+    "6a07c06a3f4177d6b6b4f132ab400bb0dffae042": "bbbbe1281ab3b4dafdb3b6ce1775d5c6f4007c2a",
+    "5747c8a7c858d0afbca3b5a0d3d022aeb00de3ce": "77a2007d153eed57c689b1b6fde827f30c486b1a",
+    "593d84c13c93038d1ca9be4ef991e6fb5a415be3": "92f47308d7d786a146ca5332d58bc573611f4053",
+    "d467bd604cf1ceb2e374b264f7d4b6405aa4d8a3": "c85ec62d09b31a10efbc669822582dcfe92ba8dd",
+    "42f3eb7da95b9b24d2a19ecdc86fc6f39e994fe7": "1a444d7e04fa70922267094631e04f0b21cfafae",
+    "40fc5b46e26ce040049d9b657607b9495f25a558": "ac0a59019d9aac834e45f0575d8db8ceaa992d56",
+    "976975e5b9443c32dc1db6fee49661e3aa14b294": "9a32e64e31a43174745663d4b79db22786241031",
+    "49845ee48d12ec0fffd9d80e02ffe0ca35007082": "713f8eaba8b0f4e6a5d609091ef43227bce16c76",
+    "7b90961f706ed3c858b438e4acd78e0391a43677": "3366f7de48f0323dedc0106600b5360f57d1effd"
+  },
+  "candidate_project_reference": [
+    "<PackageReference Include=\"LatticeDbSharp\" Version=\"0.2.0\" />"
+  ],
+  "packages": {
+    "latticedbsharp.0.2.0.nupkg": {
+      "archive": "C:\\Users\\Laszlos\\source\\repos\\Solo\\.tmp\\latticedb-refresh-entry-01-20261126\\inputs\\latticedbsharp.0.2.0.nupkg",
+      "sha256": "04bda0b634306bb664dd36e7cb7a33822ec45ce52061fae7baf64bf81b35ac9e",
+      "commit": "40bc81ce8806602d09017037ed3e13c39d342109",
+      "tree": "940462847c0f554b41acf5649747d74c54ec00dc",
+      "native_pin": {
+        "schemaVersion": 1,
+        "repository": "https://github.com/jeffhajewski/latticedb",
+        "reference": "v0.15.0",
+        "commit": "9800159e22e200f2b6888c7c6be1810adb695506",
+        "version": "0.15.0",
+        "zigVersion": "0.16.0",
+        "zigToolchains": "native/zig-toolchains.json",
+        "license": "MIT",
+        "licenseFile": {
+          "path": "native/LICENSE.LatticeDB",
+          "length": 1070,
+          "sha256": "9da5f0a8ddfd1943298c80f3dbd090da064c8200a39deb954dc468cc0d77ea39"
+        },
+        "header": {
+          "path": "native/include/lattice.h",
+          "length": 36070,
+          "sha256": "07fcb3900435130ab239d01274b4ef714cfb0bda6041bcca0b439fcc768bee5e"
+        },
+        "patchSet": {
+          "schemaVersion": 1,
+          "id": "latticedb-v0.15.0-durable-recovery",
+          "path": "native/patches/latticedb-v0.15.0.json",
+          "sha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522"
+        },
+        "capabilities": "native/capabilities.json",
+        "supportedRuntimeIdentifiers": [
+          "linux-x64",
+          "win-x64"
+        ],
+        "candidateRuntimeIdentifiers": [
+          "linux-arm64",
+          "osx-x64",
+          "osx-arm64"
+        ],
+        "blockedRuntimeIdentifiers": {},
+        "buildCommand": "zig build shared -Doptimize=ReleaseFast",
+        "status": "linux-x64-and-win-x64-patched-build-abi-lifecycle-durability-verified"
+      },
+      "members": {
+        "build/LatticeDbSharp/capabilities.json": {
+          "bytes": 4828,
+          "sha256": "cc3cb3eeef78b2a5593d97fbbb4b788378732be26d124f64a0a059f0071923cc"
+        },
+        "build/LatticeDbSharp/native/linux-x64/abi.json": {
+          "bytes": 676,
+          "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+        },
+        "build/LatticeDbSharp/native/linux-x64/asset.json": {
+          "bytes": 3902,
+          "sha256": "716fdeb4dab48f779265c506318e3a012a84a9a333a91432d162268b67cb59b0"
+        },
+        "build/LatticeDbSharp/native/osx-arm64/abi.json": {
+          "bytes": 676,
+          "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+        },
+        "build/LatticeDbSharp/native/osx-arm64/asset.json": {
+          "bytes": 3901,
+          "sha256": "4bdd08accceb5e52d6a7571547085d50d8bd6111a4191bbeb7874b8635eacc1b"
+        },
+        "build/LatticeDbSharp/native/patches/latticedb-v0.15.0-durable-recovery.patch": {
+          "bytes": 6845,
+          "sha256": "19cfd8b7d092a03bec1311691f89169f350d40f4723028dc10c7a15a63349cd7"
+        },
+        "build/LatticeDbSharp/native/patches/latticedb-v0.15.0.json": {
+          "bytes": 675,
+          "sha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522"
+        },
+        "build/LatticeDbSharp/native/win-x64/abi.json": {
+          "bytes": 676,
+          "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+        },
+        "build/LatticeDbSharp/native/win-x64/asset.json": {
+          "bytes": 4019,
+          "sha256": "5ed01ac4ea57a13ebb0464b59494480c875e49d79df8ab93247525ffb6d1cf85"
+        },
+        "build/LatticeDbSharp/upstream.json": {
+          "bytes": 1227,
+          "sha256": "74053b55b687f2f5ecfe5edc453b152fe1539abda0cce637ae65fdffd7cf50d3"
+        },
+        "build/LatticeDbSharp/zig-toolchains.json": {
+          "bytes": 1160,
+          "sha256": "d99dddcc86cc3a02729bce46bcd8c1fac153f8958c659a7f0b3f84bee43a0526"
+        },
+        "runtimes/linux-x64/native/liblattice.so": {
+          "bytes": 14374704,
+          "sha256": "dc5b45344fb05f6db2b9c77bf8dbbc0d0dbcf937494e5d69a419d7c25321687b"
+        },
+        "runtimes/osx-arm64/native/liblattice.dylib": {
+          "bytes": 2173424,
+          "sha256": "8d99e8224d5ca062f12042f0a899c69bb8db21f73d917a5e67805c0b0309e660"
+        },
+        "runtimes/win-x64/native/lattice.dll": {
+          "bytes": 2580992,
+          "sha256": "3dec7386cf0adbf96962f89ab818a4236afc82bbf80086b30a87cecdbacfd6c1"
+        },
+        "lib/net8.0/LatticeDbSharp.dll": {
+          "bytes": 102400,
+          "sha256": "d803ca19fad1c0628558b0c8f6b5387471ef72d69db67a543e5b3e7c4555cf46"
+        },
+        "lib/net8.0/LatticeDbSharp.xml": {
+          "bytes": 31908,
+          "sha256": "d4baf6a0b2c1eab1ba86cdfff49a85e49727735df049526155a585caa9a60241"
+        }
+      },
+      "assets": {
+        "linux-x64": {
+          "native": {
+            "bytes": 14374704,
+            "sha256": "dc5b45344fb05f6db2b9c77bf8dbbc0d0dbcf937494e5d69a419d7c25321687b"
+          },
+          "source": {
+            "id": "latticedb-v0.15.0-durable-recovery",
+            "manifest": "native/patches/latticedb-v0.15.0.json",
+            "manifestSha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522",
+            "patches": [
+              {
+                "id": "durable-recovery",
+                "path": "native/patches/latticedb-v0.15.0-durable-recovery.patch",
+                "sha256": "19cfd8b7d092a03bec1311691f89169f350d40f4723028dc10c7a15a63349cd7",
+                "changedPaths": [
+                  "src/storage/database.zig",
+                  "src/storage/wal.zig"
+                ]
+              }
+            ],
+            "changedPaths": [
+              "src/storage/database.zig",
+              "src/storage/wal.zig"
+            ],
+            "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+          },
+          "exports": 84,
+          "abi": {
+            "bytes": 676,
+            "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+          }
+        },
+        "osx-arm64": {
+          "native": {
+            "bytes": 2173424,
+            "sha256": "8d99e8224d5ca062f12042f0a899c69bb8db21f73d917a5e67805c0b0309e660"
+          },
+          "source": {
+            "id": "latticedb-v0.15.0-durable-recovery",
+            "manifest": "native/patches/latticedb-v0.15.0.json",
+            "manifestSha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522",
+            "patches": [
+              {
+                "id": "durable-recovery",
+                "path": "native/patches/latticedb-v0.15.0-durable-recovery.patch",
+                "sha256": "19cfd8b7d092a03bec1311691f89169f350d40f4723028dc10c7a15a63349cd7",
+                "changedPaths": [
+                  "src/storage/database.zig",
+                  "src/storage/wal.zig"
+                ]
+              }
+            ],
+            "changedPaths": [
+              "src/storage/database.zig",
+              "src/storage/wal.zig"
+            ],
+            "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+          },
+          "exports": 84,
+          "abi": {
+            "bytes": 676,
+            "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+          }
+        },
+        "win-x64": {
+          "native": {
+            "bytes": 2580992,
+            "sha256": "3dec7386cf0adbf96962f89ab818a4236afc82bbf80086b30a87cecdbacfd6c1"
+          },
+          "source": {
+            "id": "latticedb-v0.15.0-durable-recovery",
+            "manifest": "native/patches/latticedb-v0.15.0.json",
+            "manifestSha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522",
+            "patches": [
+              {
+                "id": "durable-recovery",
+                "path": "native/patches/latticedb-v0.15.0-durable-recovery.patch",
+                "sha256": "19cfd8b7d092a03bec1311691f89169f350d40f4723028dc10c7a15a63349cd7",
+                "changedPaths": [
+                  "src/storage/database.zig",
+                  "src/storage/wal.zig"
+                ]
+              }
+            ],
+            "changedPaths": [
+              "src/storage/database.zig",
+              "src/storage/wal.zig"
+            ],
+            "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+          },
+          "exports": 84,
+          "abi": {
+            "bytes": 676,
+            "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+          }
+        }
+      }
+    },
+    "latticedbsharp.0.3.0.nupkg": {
+      "archive": "C:\\Users\\Laszlos\\source\\repos\\Solo\\.tmp\\latticedb-refresh-entry-01-20261126\\inputs\\latticedbsharp.0.3.0.nupkg",
+      "sha256": "714a712fcce6694e471cf3970bc1a7fb31f62735627f19f2afb86c8bc880bef0",
+      "commit": "6a07c06a3f4177d6b6b4f132ab400bb0dffae042",
+      "tree": "bbbbe1281ab3b4dafdb3b6ce1775d5c6f4007c2a",
+      "native_pin": {
+        "schemaVersion": 1,
+        "repository": "https://github.com/jeffhajewski/latticedb",
+        "reference": "v0.15.0",
+        "commit": "9800159e22e200f2b6888c7c6be1810adb695506",
+        "version": "0.15.0",
+        "zigVersion": "0.16.0",
+        "zigToolchains": "native/zig-toolchains.json",
+        "license": "MIT",
+        "licenseFile": {
+          "path": "native/LICENSE.LatticeDB",
+          "length": 1070,
+          "sha256": "9da5f0a8ddfd1943298c80f3dbd090da064c8200a39deb954dc468cc0d77ea39"
+        },
+        "header": {
+          "path": "native/include/lattice.h",
+          "length": 36070,
+          "sha256": "07fcb3900435130ab239d01274b4ef714cfb0bda6041bcca0b439fcc768bee5e"
+        },
+        "patchSet": {
+          "schemaVersion": 1,
+          "id": "latticedb-v0.15.0-durable-recovery",
+          "path": "native/patches/latticedb-v0.15.0.json",
+          "sha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522"
+        },
+        "capabilities": "native/capabilities.json",
+        "supportedRuntimeIdentifiers": [
+          "linux-x64",
+          "win-x64"
+        ],
+        "candidateRuntimeIdentifiers": [
+          "linux-arm64",
+          "osx-x64",
+          "osx-arm64"
+        ],
+        "blockedRuntimeIdentifiers": {},
+        "buildCommand": "zig build shared -Doptimize=ReleaseFast",
+        "status": "linux-x64-and-win-x64-patched-build-abi-lifecycle-durability-verified"
+      },
+      "members": {
+        "build/LatticeDbSharp/capabilities.json": {
+          "bytes": 4828,
+          "sha256": "cc3cb3eeef78b2a5593d97fbbb4b788378732be26d124f64a0a059f0071923cc"
+        },
+        "build/LatticeDbSharp/native/linux-x64/abi.json": {
+          "bytes": 676,
+          "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+        },
+        "build/LatticeDbSharp/native/linux-x64/asset.json": {
+          "bytes": 3902,
+          "sha256": "ad11e3b3a4184dbf264985d5b924fb71a0aa2405c7decc2f4545b52c7ea0558b"
+        },
+        "build/LatticeDbSharp/native/osx-arm64/abi.json": {
+          "bytes": 676,
+          "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+        },
+        "build/LatticeDbSharp/native/osx-arm64/asset.json": {
+          "bytes": 3901,
+          "sha256": "f374d56e2fd16875b06a683d320c1ef859a64bb03b0ff4d1157ca4830967cce9"
+        },
+        "build/LatticeDbSharp/native/patches/latticedb-v0.15.0-durable-recovery.patch": {
+          "bytes": 6845,
+          "sha256": "19cfd8b7d092a03bec1311691f89169f350d40f4723028dc10c7a15a63349cd7"
+        },
+        "build/LatticeDbSharp/native/patches/latticedb-v0.15.0.json": {
+          "bytes": 675,
+          "sha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522"
+        },
+        "build/LatticeDbSharp/native/win-x64/abi.json": {
+          "bytes": 676,
+          "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+        },
+        "build/LatticeDbSharp/native/win-x64/asset.json": {
+          "bytes": 4019,
+          "sha256": "1100736d642ddeeca8c72e4ff233767cfbc135abdcc7ef6a46f99fec1be6e958"
+        },
+        "build/LatticeDbSharp/upstream.json": {
+          "bytes": 1227,
+          "sha256": "74053b55b687f2f5ecfe5edc453b152fe1539abda0cce637ae65fdffd7cf50d3"
+        },
+        "build/LatticeDbSharp/zig-toolchains.json": {
+          "bytes": 1160,
+          "sha256": "d99dddcc86cc3a02729bce46bcd8c1fac153f8958c659a7f0b3f84bee43a0526"
+        },
+        "runtimes/linux-x64/native/liblattice.so": {
+          "bytes": 14374704,
+          "sha256": "1a1d692ee3a60be9e72b0e11d25b373354a7564beb6c1d97fc41117f779f5c25"
+        },
+        "runtimes/osx-arm64/native/liblattice.dylib": {
+          "bytes": 2173424,
+          "sha256": "93aaaa0baac3d26c15b3719450de8a3a4c71032bfd4eb8743d76e54d7695c267"
+        },
+        "runtimes/win-x64/native/lattice.dll": {
+          "bytes": 2580992,
+          "sha256": "edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914"
+        },
+        "lib/net8.0/LatticeDbSharp.dll": {
+          "bytes": 108032,
+          "sha256": "8b25401736c3a1d80c50fd099cf65c3ed00976c9b313a82f4fa940f7fd4e4302"
+        },
+        "lib/net8.0/LatticeDbSharp.xml": {
+          "bytes": 36251,
+          "sha256": "b5d060a86d866154b1465e479b820da79b98be05e755b4d69f1954058e55aba0"
+        }
+      },
+      "assets": {
+        "linux-x64": {
+          "native": {
+            "bytes": 14374704,
+            "sha256": "1a1d692ee3a60be9e72b0e11d25b373354a7564beb6c1d97fc41117f779f5c25"
+          },
+          "source": {
+            "id": "latticedb-v0.15.0-durable-recovery",
+            "manifest": "native/patches/latticedb-v0.15.0.json",
+            "manifestSha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522",
+            "patches": [
+              {
+                "id": "durable-recovery",
+                "path": "native/patches/latticedb-v0.15.0-durable-recovery.patch",
+                "sha256": "19cfd8b7d092a03bec1311691f89169f350d40f4723028dc10c7a15a63349cd7",
+                "changedPaths": [
+                  "src/storage/database.zig",
+                  "src/storage/wal.zig"
+                ]
+              }
+            ],
+            "changedPaths": [
+              "src/storage/database.zig",
+              "src/storage/wal.zig"
+            ],
+            "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+          },
+          "exports": 84,
+          "abi": {
+            "bytes": 676,
+            "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+          }
+        },
+        "osx-arm64": {
+          "native": {
+            "bytes": 2173424,
+            "sha256": "93aaaa0baac3d26c15b3719450de8a3a4c71032bfd4eb8743d76e54d7695c267"
+          },
+          "source": {
+            "id": "latticedb-v0.15.0-durable-recovery",
+            "manifest": "native/patches/latticedb-v0.15.0.json",
+            "manifestSha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522",
+            "patches": [
+              {
+                "id": "durable-recovery",
+                "path": "native/patches/latticedb-v0.15.0-durable-recovery.patch",
+                "sha256": "19cfd8b7d092a03bec1311691f89169f350d40f4723028dc10c7a15a63349cd7",
+                "changedPaths": [
+                  "src/storage/database.zig",
+                  "src/storage/wal.zig"
+                ]
+              }
+            ],
+            "changedPaths": [
+              "src/storage/database.zig",
+              "src/storage/wal.zig"
+            ],
+            "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+          },
+          "exports": 84,
+          "abi": {
+            "bytes": 676,
+            "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+          }
+        },
+        "win-x64": {
+          "native": {
+            "bytes": 2580992,
+            "sha256": "edb4493c9e8ded4d830a9baef5db4fc50cf0c6154a8a30c763919e60e14a6914"
+          },
+          "source": {
+            "id": "latticedb-v0.15.0-durable-recovery",
+            "manifest": "native/patches/latticedb-v0.15.0.json",
+            "manifestSha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522",
+            "patches": [
+              {
+                "id": "durable-recovery",
+                "path": "native/patches/latticedb-v0.15.0-durable-recovery.patch",
+                "sha256": "19cfd8b7d092a03bec1311691f89169f350d40f4723028dc10c7a15a63349cd7",
+                "changedPaths": [
+                  "src/storage/database.zig",
+                  "src/storage/wal.zig"
+                ]
+              }
+            ],
+            "changedPaths": [
+              "src/storage/database.zig",
+              "src/storage/wal.zig"
+            ],
+            "effectiveSourceSha256": "55d9ad7fd417592aa95e7c72d266f8a1717579e26b8996c834136ca094b99920"
+          },
+          "exports": 84,
+          "abi": {
+            "bytes": 676,
+            "sha256": "f5041c8e34e20c083f65ff473e73e44b987d604ce8781f88b4e157284f5dfc25"
+          }
+        }
+      }
+    },
+    "latticedbsharp.0.3.0-graph-preview.1.nupkg": {
+      "archive": "D:\\nuget-packages\\latticedbsharp\\0.3.0-graph-preview.1\\latticedbsharp.0.3.0-graph-preview.1.nupkg",
+      "sha256": "35cf32a7b13713b9903e4646a0f4b1ef155b384fcb59ad685235e13840128af8",
+      "commit": "49845ee48d12ec0fffd9d80e02ffe0ca35007082",
+      "tree": "713f8eaba8b0f4e6a5d609091ef43227bce16c76",
+      "members": {
+        "build/LatticeDbSharp/identity.json": {
+          "bytes": 777,
+          "sha256": "be4d67e89a1a6c4e72552d3f9827bd7fde7ceba57cc11781fe85e89b7cc00eb4"
+        },
+        "build/LatticeDbSharp/zig-toolchains.json": {
+          "bytes": 1160,
+          "sha256": "d99dddcc86cc3a02729bce46bcd8c1fac153f8958c659a7f0b3f84bee43a0526"
+        },
+        "runtimes/linux-x64/native/liblattice.so": {
+          "bytes": 19140936,
+          "sha256": "c7276f9f4ffb17add75809f2121c05f190ca99bbf187a325091762e73e379da3"
+        },
+        "runtimes/win-x64/native/lattice.dll": {
+          "bytes": 3630592,
+          "sha256": "cedfd731419d331f01706de035b8a3d0a036ae131b5228bb51f117dc485775d1"
+        },
+        "lib/net8.0/LatticeDbSharp.dll": {
+          "bytes": 126976,
+          "sha256": "1adccde67afb6f61f1f4a99302e285b64beb3fe2e00eedcf1555662a31a14b93"
+        },
+        "lib/net8.0/LatticeDbSharp.xml": {
+          "bytes": 41423,
+          "sha256": "d8117f6fc377304d0775285ce313aba486616b3724e5c7de80dcfad12317f9ea"
+        }
+      },
+      "identity": {
+        "purpose": "Isolated owned-row graph results. The production native pin is defined separately.",
+        "upstreamVersion": "0.18.1",
+        "upstreamCommit": "ce4d672ed3996931f2bd00c36238203502a7360c",
+        "sourceArchiveSha256": "fa7a1a9a830ca62ec0007d98e747e1ec3c2ff78b8040533e9bceea87ee9424e1",
+        "patchSha256": "ba092bbdd942a68dafacf8d2167e13f34301f1f56c8bcce4c02942abe02a8567",
+        "zigVersion": "0.16.0",
+        "legacyHeaderSha256": "9162ab5b320a26de12d62eb3807fe652c42d564567616a4d7d1f764da33e3172",
+        "exports": [
+          "lattice_graph_result_read_row_v1",
+          "lattice_graph_row_free_v1"
+        ],
+        "qualifiedReferenceSha256": {
+          "win-x64": "55c513d278f7e92934d5806122290c6ae5e7af9c1df094d61ead76a8e2345c6e",
+          "linux-x64": "c7276f9f4ffb17add75809f2121c05f190ca99bbf187a325091762e73e379da3"
+        }
+      }
+    }
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "git": "git version 2.55.0.windows.3"
+  }
+}

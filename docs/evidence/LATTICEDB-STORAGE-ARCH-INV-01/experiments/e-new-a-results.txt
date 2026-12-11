@@ -1,0 +1,50 @@
+﻿== baseline-030 edb4493c9e8ded4d 2580992B
+single intact   ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.125s
+single intact   rw  expected=[10, 21] observed_rows=[10, 21] open=0 unchanged=False match=True 0.129s
+single half     ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.125s
+single half     rw  expected=[10, 21] observed_rows=[10] open=0 unchanged=False match=False 0.127s
+single frame    ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.121s
+single frame    rw  expected=[10, 21] observed_rows=[10] open=0 unchanged=False match=False 0.127s
+single count    ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.122s
+single count    rw  expected=[10, 21] observed_rows=[10] open=0 unchanged=False match=False 0.127s
+single absent   ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.137s
+single absent   rw  expected=[10, 21] observed_rows=[10] open=0 unchanged=False match=False 0.127s
+single checksum ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.122s
+single checksum rw  expected=[10, 21] observed_rows=None open=-3 unchanged=True match=False 0.121s
+multi  intact   ro  expected=[10, 21, 32] observed_rows=[10] open=0 unchanged=True match=False 0.125s
+multi  intact   rw  expected=[10, 21, 32] observed_rows=[10, 21, 32] open=0 unchanged=False match=True 0.128s
+multi  half     ro  expected=[10, 21, 32] observed_rows=[10] open=0 unchanged=True match=False 0.124s
+multi  half     rw  expected=[10, 21, 32] observed_rows=[10, 21] open=0 unchanged=False match=False 0.14s
+multi  frame    ro  expected=[10, 21, 32] observed_rows=[10] open=0 unchanged=True match=False 0.124s
+multi  frame    rw  expected=[10, 21, 32] observed_rows=[10, 21] open=0 unchanged=False match=False 0.129s
+multi  count    ro  expected=[10, 21, 32] observed_rows=[10] open=0 unchanged=True match=False 0.123s
+multi  count    rw  expected=[10, 21, 32] observed_rows=[10, 21] open=0 unchanged=False match=False 0.125s
+multi  absent   ro  expected=[10, 21, 32] observed_rows=[10] open=0 unchanged=True match=False 0.123s
+multi  absent   rw  expected=[10, 21, 32] observed_rows=[10] open=0 unchanged=False match=False 0.127s
+multi  checksum ro  expected=[10, 21, 32] observed_rows=[10] open=0 unchanged=True match=False 0.126s
+multi  checksum rw  expected=[10, 21, 32] observed_rows=None open=-3 unchanged=True match=False 0.123s
+== upstream-0181 6e752adf300c8337 3546624B
+single intact   ro  expected=[10, 21] observed_rows=[10, 21] open=0 unchanged=True match=True 0.13s
+single intact   rw  expected=[10, 21] observed_rows=[10, 21] open=0 unchanged=False match=True 0.136s
+single half     ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.128s
+single half     rw  expected=[10, 21] observed_rows=[10] open=0 unchanged=False match=False 0.131s
+single frame    ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.127s
+single frame    rw  expected=[10, 21] observed_rows=[10] open=0 unchanged=False match=False 0.134s
+single count    ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.128s
+single count    rw  expected=[10, 21] observed_rows=[10] open=0 unchanged=False match=False 0.147s
+single absent   ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.126s
+single absent   rw  expected=[10, 21] observed_rows=[10] open=0 unchanged=False match=False 0.132s
+single checksum ro  expected=[10, 21] observed_rows=[10] open=0 unchanged=True match=False 0.126s
+single checksum rw  expected=[10, 21] observed_rows=[10] open=0 unchanged=False match=False 0.134s
+multi  intact   ro  expected=[10, 21, 32] observed_rows=[10, 21, 32] open=0 unchanged=True match=True 0.129s
+multi  intact   rw  expected=[10, 21, 32] observed_rows=[10, 21, 32] open=0 unchanged=False match=True 0.135s
+multi  half     ro  expected=[10, 21, 32] observed_rows=[10, 21] open=0 unchanged=True match=False 0.143s
+multi  half     rw  expected=[10, 21, 32] observed_rows=[10, 21] open=0 unchanged=False match=False 0.137s
+multi  frame    ro  expected=[10, 21, 32] observed_rows=[10, 21] open=0 unchanged=True match=False 0.127s
+multi  frame    rw  expected=[10, 21, 32] observed_rows=[10, 21] open=0 unchanged=False match=False 0.136s
+multi  count    ro  expected=[10, 21, 32] observed_rows=[10, 21] open=0 unchanged=True match=False 0.129s
+multi  count    rw  expected=[10, 21, 32] observed_rows=[10, 21] open=0 unchanged=False match=False 0.134s
+multi  absent   ro  expected=[10, 21, 32] observed_rows=[10] open=0 unchanged=True match=False 0.127s
+multi  absent   rw  expected=[10, 21, 32] observed_rows=[10] open=0 unchanged=False match=False 0.133s
+multi  checksum ro  expected=[10, 21, 32] observed_rows=None open=-3 unchanged=True match=False 0.13s
+multi  checksum rw  expected=[10, 21, 32] observed_rows=None open=-3 unchanged=False match=False 0.133s

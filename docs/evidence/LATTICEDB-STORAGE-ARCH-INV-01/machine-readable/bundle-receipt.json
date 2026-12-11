@@ -1,0 +1,84 @@
+﻿{
+  "commission": "LATTICEDB-STORAGE-ARCH-INV-01",
+  "purpose": "Receipt for the transfer bundle prepared for durable remote recovery. Prepared, not published: no remote is configured and no push has been performed.",
+  "prepared_utc": "2026-12-01T19:30:00Z",
+  "bundle": {
+    "path": "C:\\Windows\\Temp\\opencode\\storage-arch-01\\latticedb-storage-arch-inv-01.bundle",
+    "bytes": 226710,
+    "sha256": "a4028ff218eae43d407d5451ff25067f6819363631c11b20fc356162d27d7a7f",
+    "hash_algorithm": "sha256",
+    "create_command": "git bundle create <target>\\latticedb-storage-arch-inv-01.bundle --all",
+    "contents": "complete history of refs/heads/evidence and HEAD",
+    "tip_commit": "6c148e7",
+    "tip_subject": "Append L-017: recovery point verified, sealed-evidence verifier added, recovery docs corrected",
+    "supersedes_note": "Earlier bundles were produced at cd2dd82 and 3af5ee8 and verified; each was replaced when the recovery metadata was finalised. Only this digest is current."
+  },
+  "verification": {
+    "git_bundle_verify": {
+      "command": "git bundle verify <bundle>",
+      "result": "okay",
+      "detail": "The bundle contains refs/heads/evidence at 6c148e7 and HEAD at the same commit. The bundle records a complete history.",
+      "exit_code": 0
+    },
+    "clone_test": {
+      "command": "git clone <bundle> <disposable-dir>",
+      "result": "pass",
+      "detail": "Clone into a disposable directory under the approved scratch root reproduced branch 'evidence' at 6c148e7 with the full history (6c148e7, 657ae89, 3af5ee8, 91aa87a, cd2dd82, 1364802, 7b190ba, f589990, da0657d).",
+      "branch": "evidence",
+      "tip_commit": "6c148e7"
+    },
+    "git_fsck": {
+      "command": "git fsck --full",
+      "result": "pass",
+      "exit_code": 0,
+      "detail": "No errors reported in the cloned copy."
+    },
+    "integrity_check": {
+      "command": "python tools\\verify-sealed-integrity.py",
+      "result": "pass",
+      "exit_code": 0,
+      "detail": "RESULT: PASS - sealed evidence intact; only insertions in the live ledgers. In the clone: 49 immutable sealed files match (24 byte-exact, 25 line-ending-equivalent because core.autocrlf=true rewrites LF to CRLF in a fresh checkout); LEDGER.md 148 lines inserted, 0 removed/modified; machine-readable/ledger.jsonl 6 lines inserted, 0 removed/modified; ledger order L-001..L-017; ledger twins consistent; post-decision manifest 56 entries, 0 mismatches."
+    }
+  },
+  "tamper_detection": {
+    "note": "The verifier was exercised against deliberate tampering to establish that it can fail, not merely that it passes.",
+    "cases": [
+      {
+        "case": "altered sealed deliverable (docs/D-01-architecture-reconstruction.md)",
+        "detected": true,
+        "signal": "MODIFIED ... expected ae3949ef3e960913 got <other>"
+      },
+      {
+        "case": "rewritten sealed ledger line (L-009 -> L-909 in LEDGER.md)",
+        "detected": true,
+        "signal": "sealed lines 36-36 are replace (1 line(s) removed or rewritten)"
+      },
+      {
+        "case": "deleted sealed ledger entry (L-005 removed from ledger.jsonl)",
+        "detected": true,
+        "signal": "sealed lines 5-5 are delete; LEDGER ORDER mismatch"
+      },
+      {
+        "case": "forged index row in LEDGER.md with no JSONL twin",
+        "detected": true,
+        "signal": "LEDGER.md index contains entries absent from ledger.jsonl: ['L-017']"
+      }
+    ]
+  },
+  "source_repositories_untouched": {
+    "LatticeDBSharp": "7b90961",
+    "LatticeDBSharp-recovery-01": "40fc5b4",
+    "latticedb upstream v0.18.1": "ce4d672ed3996931f2bd00c36238203502a7360c"
+  },
+  "authorisation_state": {
+    "publication_authorised": false,
+    "remote_configured": false,
+    "note": "Attaching a remote and pushing remains the single publication step and requires explicit owner authorisation. It has not been performed by INV-01."
+  },
+  "status_update_preserve_01": {
+    "updated_utc": "2026-12-02T06:20:00Z",
+    "status": "BUNDLE REMOVED from C:\\Windows\\Temp\\opencode\\storage-arch-01 after remote recoverability was demonstrated",
+    "reason": "LATTICEDB-STORAGE-ARCH-PRESERVE-01 published the repository to the private GitHub repo <owner-handle>-sketch/latticedb-storage-arch-inv-01-evidence (branch main) and verified it with a fresh clone at f7e53c8 (fsck clean, both verifiers PASS, five negative tamper tests detected). The bundle tip 6c148e7 was confirmed an ancestor of origin/main with identical local/remote commit counts (11 = 11), so every commit the bundle carried is recoverable from the canonical remote. This receipt is retained as the record of the bundle and its verification.",
+    "canonical_recovery_point": "https://github.com/<owner-handle>-sketch/latticedb-storage-arch-inv-01-evidence.git (branch main); see RECOVERY.md and machine-readable/RECOVERY-POINT.json"
+  }
+}

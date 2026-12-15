@@ -33,6 +33,64 @@ public static class LatticeNative
         }
     }
 
+    /// <summary>Gets whether the loaded native library supports CDC v1.</summary>
+    public static bool IsCdcAvailable
+    {
+        get
+        {
+            try
+            {
+                _ = CdcCapabilities;
+                return true;
+            }
+            catch (LatticeNativeException)
+            {
+                return false;
+            }
+        }
+    }
+
+    /// <summary>Gets the CDC capability bits reported by the loaded native library.</summary>
+    /// <exception cref="LatticeNativeLoadException">The native library could not be loaded.</exception>
+    /// <exception cref="LatticeNativeCompatibilityException">The library does not support CDC v1 or reports incompatible capabilities.</exception>
+    public static NativeCdcCapabilities CdcCapabilities
+    {
+        get
+        {
+            ulong bits;
+            var buildId = new byte[32];
+            try
+            {
+                NativeLibraryResolver.EnsureInitialized();
+                var code = NativeMethods.CdcInfo(out bits, buildId);
+                if (code != 0)
+                {
+                    throw new LatticeNativeCompatibilityException(
+                        $"CDC info call failed with code {code}. CDC v1 not available.");
+                }
+            }
+            catch (Exception exception) when (
+                exception is DllNotFoundException or
+                BadImageFormatException or
+                EntryPointNotFoundException or
+                PlatformNotSupportedException)
+            {
+                throw new LatticeNativeLoadException(
+                    $"Unable to load LatticeDB {PinnedVersion} for CDC. {NativeLibraryResolver.DescribeSearch()}.",
+                    exception);
+            }
+
+            var required = (ulong)NativeCdcCapabilities.RequiredMask;
+            if ((bits & required) != required)
+            {
+                throw new LatticeNativeCompatibilityException(
+                    $"Loaded LatticeDB library reports CDC capabilities 0x{bits:X}, missing required bits 0x{required:X}.");
+            }
+
+            return (NativeCdcCapabilities)bits;
+        }
+    }
+
     /// <summary>Gets the version reported by the loaded native library.</summary>
     /// <exception cref="LatticeNativeLoadException">The native library could not be loaded.</exception>
     /// <exception cref="LatticeNativeCompatibilityException">The library reports a different version.</exception>

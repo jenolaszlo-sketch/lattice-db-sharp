@@ -482,4 +482,55 @@ internal static partial class NativeMethods
 
     [LibraryImport(LibraryName, EntryPoint = "lattice_result_free")]
     internal static partial void FreeResult(nint result);
+
+    // CDC v1 additive exports (S01)
+    [LibraryImport(LibraryName, EntryPoint = "lattice_cdc_info_v1")]
+    internal static partial int CdcInfo(
+        out ulong bits,
+        [Out] byte[] buildId);
+
+    [LibraryImport(LibraryName, EntryPoint = "lattice_cdc_enroll_v1")]
+    internal static partial int CdcEnroll(
+        nint database,
+        [In] byte[] history);
+
+    [LibraryImport(LibraryName, EntryPoint = "lattice_cdc_status_v1")]
+    internal static partial int CdcStatus(
+        nint database,
+        [Out] byte[] status);
+
+    [LibraryImport(LibraryName, EntryPoint = "lattice_cdc_anchor_v1")]
+    internal static partial int CdcAnchor(
+        nint database,
+        ulong atOrBefore,
+        [Out] byte[] anchor);
+
+    [LibraryImport(LibraryName, EntryPoint = "lattice_cdc_audit_v1")]
+    internal static partial int CdcAudit(nint database);
+
+    [LibraryImport(LibraryName, EntryPoint = "lattice_cdc_verify_v1")]
+    internal static partial int CdcVerify(
+        nint database,
+        [In] byte[] token);
+
+    [LibraryImport(LibraryName, EntryPoint = "lattice_cdc_read_v1")]
+    internal static partial int CdcRead(
+        nint database,
+        [In] byte[] token,
+        ulong maxEvents,
+        byte[] dst,
+        ulong capacity,
+        out ulong used);
+
+    [LibraryImport(LibraryName, EntryPoint = "lattice_cdc_trim_v1")]
+    internal static partial int CdcTrim(
+        nint database,
+        out ulong removed);
+
+    // v5 open for CDC provisioning
+    [LibraryImport(LibraryName, EntryPoint = "lattice_open_v5", StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial NativeErrorCode OpenV5(
+        string path,
+        in NativeOpenOptionsV5 options,
+        out nint database);
 }

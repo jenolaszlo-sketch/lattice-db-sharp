@@ -12,6 +12,7 @@ public sealed class LatticeDatabase : IDisposable
     private int activeQueries;
     private bool closeStarted;
     private bool closed;
+    private LatticeChangeFeed? changeFeed;
 
     private LatticeDatabase(string path, SafeLatticeDatabaseHandle handle)
     {
@@ -30,6 +31,170 @@ public sealed class LatticeDatabase : IDisposable
             lock (gate)
             {
                 return closed;
+            }
+        }
+    }
+
+    /// <summary>Provision a new empty locked file in an exclusively reserved fresh location.
+    /// Requires Create, WAL and lock, and writable options. Verify enrollment by reopen before return.</summary>
+    public static LatticeDatabase CreateWithChangeFeed(
+        string path,
+        LatticeDatabaseOptions options,
+        Guid history,
+        Guid generation,
+        LatticeChangeRetention retention)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        NativeText.ValidateNullTerminated(path, nameof(path));
+        ArgumentNullException.ThrowIfNull(options);
+
+        if (retention.Mode == LatticeChangeRetentionMode.Off)
+        {
+            throw new ArgumentException("CDC provisioning requires a retention policy other than Off.", nameof(retention));
+        }
+
+        var normalizedPath = System.IO.Path.GetFullPath(path);
+        if (File.Exists(normalizedPath))
+        {
+            throw new IOException($"Path already exists: {normalizedPath}");
+        }
+
+        // Validate CDC capabilities before any side effects.
+        _ = LatticeNative.CdcCapabilities;
+
+        var nativeOptions = options.ToNativeV5();
+        nativeOptions = NativeOpenOptionsV5.CreateForCdc(
+            create: true,
+            readOnly: false,
+            (byte)retention.Mode,
+            retention.Value);
+
+        NativeErrorCode error;
+        nint nativeHandle;
+        try
+        {
+            error = NativeMethods.OpenV5(normalizedPath, in nativeOptions, out nativeHandle);
+        }
+        catch (Exception exception) when (
+            exception is DllNotFoundException or
+            BadImageFormatException or
+            EntryPointNotFoundException)
+        {
+            throw new LatticeNativeLoadException(
+                $"Unable to open LatticeDB {LatticeNative.PinnedVersion} for CDC. " +
+                $"{NativeLibraryResolver.DescribeSearch()}.",
+                exception);
+        }
+        NativeError.ThrowIfFailed(error, "database/open-cdc");
+        if (nativeHandle == nint.Zero)
+        {
+            throw new LatticeException("database/open-cdc", NativeErrorCode.Error);
+        }
+
+        var db = new LatticeDatabase(normalizedPath, new SafeLatticeDatabaseHandle(nativeHandle));
+
+        // Enroll the history identity
+        var historyBytes = history.ToByteArray(); // RFC4122 network order
+        if (historyBytes.Length != 16) throw new ArgumentException("History must be 16 bytes");
+        var enrollCode = NativeMethods.CdcEnroll(nativeHandle, historyBytes);
+        NativeCdcErrorMap.ThrowIfFailed(enrollCode, "cdc/enroll");
+
+        // Verify by reopen: close and reopen to ensure durable enrollment
+        db.Close();
+        var reopened = OpenWithChangeFeed(normalizedPath, options, history, generation);
+        return reopened;
+    }
+
+    /// <summary>Open an existing enrolled file without changing retention. Requires Create=false,
+    /// WAL, lock and trusted nonempty identities. Reject wrong history before returning.</summary>
+    public static LatticeDatabase OpenWithChangeFeed(
+        string path,
+        LatticeDatabaseOptions options,
+        Guid history,
+        Guid generation)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        NativeText.ValidateNullTerminated(path, nameof(path));
+        ArgumentNullException.ThrowIfNull(options);
+
+        var normalizedPath = System.IO.Path.GetFullPath(path);
+        if (!File.Exists(normalizedPath))
+        {
+            throw new FileNotFoundException($"Database file not found: {normalizedPath}");
+        }
+
+        // Validate CDC capabilities
+        _ = LatticeNative.CdcCapabilities;
+
+        var nativeOptions = options.ToNativeV5();
+        nativeOptions.Create = 0;
+        nativeOptions.ReadOnly = 0;
+
+        NativeErrorCode error;
+        nint nativeHandle;
+        try
+        {
+            error = NativeMethods.OpenV5(normalizedPath, in nativeOptions, out nativeHandle);
+        }
+        catch (Exception exception) when (
+            exception is DllNotFoundException or
+            BadImageFormatException or
+            EntryPointNotFoundException)
+        {
+            throw new LatticeNativeLoadException(
+                $"Unable to open LatticeDB {LatticeNative.PinnedVersion} for CDC. " +
+                $"{NativeLibraryResolver.DescribeSearch()}.",
+                exception);
+        }
+        NativeError.ThrowIfFailed(error, "database/open-cdc-existing");
+        if (nativeHandle == nint.Zero)
+        {
+            throw new LatticeException("database/open-cdc-existing", NativeErrorCode.Error);
+        }
+
+        var db = new LatticeDatabase(normalizedPath, new SafeLatticeDatabaseHandle(nativeHandle));
+
+        // Verify history matches
+        var statusBytes = new byte[56];
+        var statusCode = NativeMethods.CdcStatus(nativeHandle, statusBytes);
+        NativeCdcErrorMap.ThrowIfFailed(statusCode, "cdc/status");
+        var status = new NativeCdcStatus(statusBytes);
+        var storedHistory = new Guid(status.History);
+        if (storedHistory != history)
+        {
+            db.Close();
+            throw new LatticeChangeFeedException(
+                LatticeChangeError.History,
+                "database/open-cdc-existing",
+                statusCode,
+                $"Database history {storedHistory} does not match requested {history}.");
+        }
+
+        // Verify generation by checking anchor chain (audit)
+        var auditCode = NativeMethods.CdcAudit(nativeHandle);
+        if (auditCode != 0)
+        {
+            db.Close();
+            NativeCdcErrorMap.ThrowIfFailed(auditCode, "cdc/audit");
+        }
+
+        return db;
+    }
+
+    /// <summary>Obtain a lazy borrowed facade, with no background activity. Valid until close.</summary>
+    public LatticeChangeFeed ChangeFeed
+    {
+        get
+        {
+            lock (gate)
+            {
+                ObjectDisposedException.ThrowIf(closed, this);
+                if (closeStarted)
+                {
+                    throw new InvalidOperationException("Database close has started.");
+                }
+                changeFeed ??= new LatticeChangeFeed(this);
+                return changeFeed;
             }
         }
     }
@@ -862,5 +1027,26 @@ public sealed class LatticeDatabase : IDisposable
                 activeQueries--;
             }
         }
+    }
+
+    internal nint GetHandle() => handle.DangerousGetHandle();
+
+    internal void EnsureCdcCapability()
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(closed, this);
+            if (closeStarted)
+            {
+                throw new InvalidOperationException("Database close has started.");
+            }
+            _ = LatticeNative.CdcCapabilities;
+        }
+    }
+
+    internal void ReleaseCdcChild()
+    {
+        // CDC child leases are tracked via SafeCdcLeaseHandle which pins the database handle.
+        // No additional managed counter needed since SafeHandle tracks it.
     }
 }

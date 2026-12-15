@@ -292,3 +292,59 @@ internal sealed class SafeLatticeResultHandle : SafeHandleZeroOrMinusOneIsInvali
         }
     }
 }
+
+/// <summary>CDC child lease handle. Acquired for the duration of a CDC call to pin the database
+/// and track active CDC operations. Does not own a separate native handle.</summary>
+internal sealed class SafeCdcLeaseHandle : SafeHandleZeroOrMinusOneIsInvalid
+{
+    private readonly SafeLatticeDatabaseHandle _databaseHandle;
+    private readonly Action _releaseOwner;
+
+    internal SafeCdcLeaseHandle(
+        nint handle,
+        SafeLatticeDatabaseHandle databaseHandle,
+        Action releaseOwner)
+        : base(ownsHandle: false)
+    {
+        _databaseHandle = databaseHandle;
+        _releaseOwner = releaseOwner;
+
+        var addedReference = false;
+        try
+        {
+            databaseHandle.DangerousAddRef(ref addedReference);
+            if (!addedReference)
+            {
+                throw new ObjectDisposedException(nameof(databaseHandle));
+            }
+            SetHandle(handle);
+        }
+        catch
+        {
+            if (addedReference)
+            {
+                databaseHandle.DangerousRelease();
+            }
+            throw;
+        }
+    }
+
+    protected override bool ReleaseHandle()
+    {
+        try
+        {
+            _databaseHandle.DangerousRelease();
+        }
+        catch
+        {
+        }
+        try
+        {
+            _releaseOwner();
+        }
+        catch
+        {
+        }
+        return true;
+    }
+}

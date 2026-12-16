@@ -8,8 +8,6 @@ Architecture and closure inventory SHA-256 values are 13a86e1eb6d9ee1e8a6bb0e27c
 
 ## Continuation reports
 
-## Continuation reports
-
 ```text
 6a59fcea98d8f1e585d40baaaa50337a467b01842cd0f96d321fa20b7d3911ff  D-P01-AUTHORITY-AND-RECOVERY-CORRECTION.md
 febc3a52dbba1faca654114d12eabb195f2fb847dab2ba127b0d79c836db98e0  D-P02-NATIVE-PROVENANCE-AND-G01-RECONCILIATION.md

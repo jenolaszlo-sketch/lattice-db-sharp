@@ -1,0 +1,173 @@
+name: CDC candidate qualification
+
+on:
+  push:
+    branches:
+      - cdc/v2-managed-interop-s02-clean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cdc-qualification-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ZIG_VERSION: "0.16.0"
+
+jobs:
+  native-ubuntu-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Verify pinned upstream contract
+        shell: pwsh
+        run: ./eng/Verify-UpstreamManifest.ps1 -VerifyRemote
+      - name: Install verified Zig toolchain
+        id: zig
+        shell: pwsh
+        run: |
+          $directory = ./eng/Install-Zig.ps1 -RuntimeIdentifier linux-x64
+          "directory=$directory" >> $env:GITHUB_OUTPUT
+      - name: Build and inspect pinned native library
+        id: native
+        shell: pwsh
+        run: |
+          $library = ./eng/Build-Native.ps1 `
+            -RuntimeIdentifier linux-x64 `
+            -ZigDirectory '${{ steps.zig.outputs.directory }}'
+          "library=$library" >> $env:GITHUB_OUTPUT
+      - name: Run CDC integration tests
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
+          LATTICEDBSHARP_ABI_MANIFEST: ${{ github.workspace }}/native/staging/linux-x64/abi.json
+          LATTICEDBSHARP_NATIVE_TESTS: true
+        run: >-
+          dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
+          --configuration Release
+      - uses: actions/upload-artifact@v6
+        with:
+          name: native-linux-x64-evidence
+          path: native/staging/linux-x64/
+          if-no-files-found: error
+
+  native-windows-x64:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Verify pinned upstream contract
+        shell: pwsh
+        run: ./eng/Verify-UpstreamManifest.ps1 -VerifyRemote
+      - name: Install verified Zig toolchain
+        id: zig
+        shell: pwsh
+        run: |
+          $directory = ./eng/Install-Zig.ps1 -RuntimeIdentifier win-x64
+          "directory=$directory" >> $env:GITHUB_OUTPUT
+      - name: Build and inspect pinned native library
+        id: native
+        shell: pwsh
+        run: |
+          $library = ./eng/Build-Native.ps1 `
+            -RuntimeIdentifier win-x64 `
+            -ZigDirectory '${{ steps.zig.outputs.directory }}'
+          "library=$library" >> $env:GITHUB_OUTPUT
+      - name: Run CDC integration tests
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
+          LATTICEDBSHARP_ABI_MANIFEST: ${{ github.workspace }}/native/staging/win-x64/abi.json
+          LATTICEDBSHARP_NATIVE_TESTS: true
+        run: >-
+          dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
+          --configuration Release
+      - uses: actions/upload-artifact@v6
+        with:
+          name: native-windows-x64-evidence
+          path: native/staging/win-x64/
+          if-no-files-found: error
+
+  native-macos-arm64:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Verify pinned upstream contract
+        shell: pwsh
+        run: ./eng/Verify-UpstreamManifest.ps1 -VerifyRemote
+      - name: Install verified Zig toolchain
+        id: zig
+        shell: pwsh
+        run: |
+          $directory = ./eng/Install-Zig.ps1 -RuntimeIdentifier osx-arm64
+          "directory=$directory" >> $env:GITHUB_OUTPUT
+      - name: Build and inspect pinned native library
+        id: native
+        shell: pwsh
+        run: |
+          $library = ./eng/Build-Native.ps1 `
+            -RuntimeIdentifier osx-arm64 `
+            -ZigDirectory '${{ steps.zig.outputs.directory }}'
+          "library=$library" >> $env:GITHUB_OUTPUT
+      - name: Run CDC integration tests
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
+          LATTICEDBSHARP_ABI_MANIFEST: ${{ github.workspace }}/native/staging/osx-arm64/abi.json
+          LATTICEDBSHARP_NATIVE_TESTS: true
+        run: >-
+          dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
+          --configuration Release
+      - uses: actions/upload-artifact@v6
+        with:
+          name: native-macos-arm64-evidence
+          path: native/staging/osx-arm64/
+          if-no-files-found: error
+
+  cabi-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    needs: native-linux-x64
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - uses: actions/download-artifact@v6
+        with:
+          name: native-linux-x64-evidence
+          path: native/staging/linux-x64
+      - name: Run C ABI tests
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ github.workspace }}/native/staging/linux-x64/liblattice.so
+          LATTICEDBSHARP_ABI_MANIFEST: ${{ github.workspace }}/native/staging/linux-x64/abi.json
+          LATTICEDBSHARP_NATIVE_TESTS: true
+        run: >-
+          dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
+          --configuration Release
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cdc-evidence-cabi
+          path: tests/LatticeDbSharp.IntegrationTests/TestResults/
+          if-no-files-found: error

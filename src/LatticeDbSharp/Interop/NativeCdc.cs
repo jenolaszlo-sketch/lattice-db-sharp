@@ -220,7 +220,9 @@ internal sealed class NativeCdcException : Exception
     {
         Error = error;
         Operation = operation;
-        NativeCode = nativeCode ?? nativeCode.GetValueOrDefault();
+        NativeCode = nativeCode.GetValueOrDefault();
     }
 }
+
+
 

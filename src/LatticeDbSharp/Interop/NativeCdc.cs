@@ -21,7 +21,7 @@ internal enum NativeCdcCapabilities : ulong
 
 /// <summary>CDC status record layout (56 bytes) matching native lattice_cdc_status_v1.</summary>
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
-internal struct NativeCdcStatus
+internal unsafe struct NativeCdcStatus
 {
     internal byte RetentionMode;          // 0
     internal byte TrackingEnabled;        // 1
@@ -35,7 +35,7 @@ internal struct NativeCdcStatus
     internal ulong LogicalFloor;          // 16..23
     internal ulong OldestSequence;        // 24..31
     internal ulong LastSequence;          // 32..39
-    internal byte[] History;
+    internal fixed byte History[16];      // 40..55
 
     internal NativeCdcStatus(byte[] bytes)
     {
@@ -52,7 +52,11 @@ internal struct NativeCdcStatus
         LogicalFloor = BitConverter.ToUInt64(bytes, 16);
         OldestSequence = BitConverter.ToUInt64(bytes, 24);
         LastSequence = BitConverter.ToUInt64(bytes, 32);
-        History = bytes[40..56];
+        fixed (byte* history = History)
+        fixed (byte* src = bytes)
+        {
+            Buffer.MemoryCopy(src + 40, history, 16, 16);
+        }
     }
 }
 

@@ -34,7 +34,7 @@ public static class LatticeNative
     }
 
     /// <summary>Gets whether the loaded native library supports CDC v1.</summary>
-    public static bool IsCdcAvailable
+    internal static bool IsCdcAvailable
     {
         get
         {
@@ -53,7 +53,7 @@ public static class LatticeNative
     /// <summary>Gets the CDC capability bits reported by the loaded native library.</summary>
     /// <exception cref="LatticeNativeLoadException">The native library could not be loaded.</exception>
     /// <exception cref="LatticeNativeCompatibilityException">The library does not support CDC v1 or reports incompatible capabilities.</exception>
-    public static ulong CdcCapabilities
+    internal static ulong CdcCapabilities
     {
         get
         {

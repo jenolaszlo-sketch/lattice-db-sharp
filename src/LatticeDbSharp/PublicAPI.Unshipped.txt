@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 LatticeDbSharp.LatticeDatabase.GetNodesByLabel(string! label) -> System.Collections.Generic.IReadOnlyList<LatticeDbSharp.LatticeNodeId>!
 LatticeDbSharp.LatticeDatabase.Serialize() -> byte[]!
 LatticeDbSharp.LatticeTransaction.GetAllNodes() -> System.Collections.Generic.IReadOnlyList<LatticeDbSharp.LatticeNodeId>!
@@ -84,20 +84,3 @@ LatticeDbSharp.LatticeQuery.ExecuteScalar(LatticeDbSharp.LatticeTransaction! tra
 LatticeDbSharp.LatticeQuery.ExecuteScalar(LatticeDbSharp.LatticeTransaction! transaction, System.Collections.Generic.IReadOnlyDictionary<string!, LatticeDbSharp.LatticeValue>! parameters) -> LatticeDbSharp.LatticeValue
 LatticeDbSharp.LatticeQuery.ExecuteSingle(LatticeDbSharp.LatticeTransaction! transaction) -> LatticeDbSharp.LatticeRow!
 LatticeDbSharp.LatticeQuery.ExecuteSingle(LatticeDbSharp.LatticeTransaction! transaction, System.Collections.Generic.IReadOnlyDictionary<string!, LatticeDbSharp.LatticeValue>! parameters) -> LatticeDbSharp.LatticeRow!
-
-static LatticeDbSharp.LatticeNative.IsCdcAvailable.get -> bool
-static LatticeDbSharp.LatticeNative.CdcCapabilities.get -> ulong
-LatticeDbSharp.LatticeDatabaseOptions.SyncMode.get -> byte
-LatticeDbSharp.LatticeDatabaseOptions.SyncMode.init -> void
-LatticeDbSharp.LatticeDatabaseOptions.FullFsync.get -> byte
-LatticeDbSharp.LatticeDatabaseOptions.FullFsync.init -> void
-LatticeDbSharp.LatticeDatabaseOptions.VectorMetric.get -> byte
-LatticeDbSharp.LatticeDatabaseOptions.VectorMetric.init -> void
-LatticeDbSharp.LatticeDatabaseOptions.VectorM.get -> ushort
-LatticeDbSharp.LatticeDatabaseOptions.VectorM.init -> void
-LatticeDbSharp.LatticeDatabaseOptions.VectorEfConstruction.get -> ushort
-LatticeDbSharp.LatticeDatabaseOptions.VectorEfConstruction.init -> void
-LatticeDbSharp.LatticeDatabaseOptions.ChangefeedRetention.get -> byte
-LatticeDbSharp.LatticeDatabaseOptions.ChangefeedRetention.init -> void
-LatticeDbSharp.LatticeDatabaseOptions.ChangefeedRetentionValue.get -> ulong
-LatticeDbSharp.LatticeDatabaseOptions.ChangefeedRetentionValue.init -> void

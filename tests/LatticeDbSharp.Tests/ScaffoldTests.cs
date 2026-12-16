@@ -219,4 +219,80 @@ public sealed class ScaffoldTests
         Assert.True(row.TryGetOrdinal("second", out var ordinal));
         Assert.Equal(1, ordinal);
     }
+
+    /// <summary>Negative control NC07: database close must reject active CDC leases.</summary>
+#if LATTICEDBSHARP_NATIVE_TESTS
+    [Fact]
+#else
+    [Fact(Skip = "Enabled after the pinned LatticeDB native library is built and staged.")]
+#endif
+    public void Nc07_database_close_rejects_active_cdc_lease()
+    {
+        using var database = LatticeDatabase.Open(":memory:");
+        using var lease = database.AcquireCdcLease();
+
+        var closeException = Assert.Throws<InvalidOperationException>(() => database.Close());
+        Assert.Contains("CDC operation", closeException.Message, StringComparison.OrdinalIgnoreCase);
+
+        // Lease disposal must release the database for close
+        lease.Dispose();
+        database.Close(); // Should not throw
+    }
+
+    /// <summary>Negative control NC07: database close succeeds when no lease is active.</summary>
+#if LATTICEDBSHARP_NATIVE_TESTS
+    [Fact]
+#else
+    [Fact(Skip = "Enabled after the pinned LatticeDB native library is built and staged.")]
+#endif
+    public void Nc07_database_close_succeeds_without_active_lease()
+    {
+        using var database = LatticeDatabase.Open(":memory:");
+        database.Close(); // Should not throw
+    }
+
+    /// <summary>Negative control NC07: acquire/release lease balances counter.</summary>
+#if LATTICEDBSHARP_NATIVE_TESTS
+    [Fact]
+#else
+    [Fact(Skip = "Enabled after the pinned LatticeDB native library is built and staged.")]
+#endif
+    public void Nc07_acquire_release_lease_balances_counter()
+    {
+        using var database = LatticeDatabase.Open(":memory:");
+        using var lease1 = database.AcquireCdcLease();
+        using var lease2 = database.AcquireCdcLease();
+
+        // Two active leases - close should reject
+        var closeException = Assert.Throws<InvalidOperationException>(() => database.Close());
+        Assert.Contains("2 CDC operations", closeException.Message, StringComparison.OrdinalIgnoreCase);
+
+        // Dispose one lease - still one active
+        lease1.Dispose();
+        var closeException2 = Assert.Throws<InvalidOperationException>(() => database.Close());
+        Assert.Contains("1 CDC operation", closeException2.Message, StringComparison.OrdinalIgnoreCase);
+
+        // Dispose second lease - close should succeed
+        lease2.Dispose();
+        database.Close(); // Should not throw
+    }
+
+    /// <summary>Negative control NC07: lease protects during CDC operation.</summary>
+#if LATTICEDBSHARP_NATIVE_TESTS
+    [Fact]
+#else
+    [Fact(Skip = "Enabled after the pinned LatticeDB native library is built and staged.")]
+#endif
+    public void Nc07_lease_protects_during_cdc_operation()
+    {
+        using var database = LatticeDatabase.Open(":memory:");
+        using var lease = database.AcquireCdcLease();
+
+        // While a CDC lease is active, the database cannot be closed
+        Assert.Throws<InvalidOperationException>(() => database.Close());
+
+        // After lease disposal, close works
+        lease.Dispose();
+        database.Close();
+    }
 }

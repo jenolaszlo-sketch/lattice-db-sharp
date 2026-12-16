@@ -10,6 +10,7 @@ public sealed class LatticeDatabase : IDisposable
     private readonly SafeLatticeDatabaseHandle handle;
     private int activeTransactions;
     private int activeQueries;
+    private int activeCdcLeases;
     private bool closeStarted;
     private bool closed;
 
@@ -669,7 +670,7 @@ public sealed class LatticeDatabase : IDisposable
                 throw new InvalidOperationException("Database close is already in progress.");
             }
 
-            if (activeTransactions != 0 || activeQueries != 0)
+            if (activeTransactions != 0 || activeQueries != 0 || activeCdcLeases != 0)
             {
                 var details = new List<string>();
                 if (activeTransactions != 0)
@@ -682,6 +683,13 @@ public sealed class LatticeDatabase : IDisposable
                     details.Add(activeQueries == 1
                         ? "1 prepared query"
                         : $"{activeQueries} prepared queries");
+                }
+
+                if (activeCdcLeases != 0)
+                {
+                    details.Add(activeCdcLeases == 1
+                        ? "1 CDC operation"
+                        : $"{activeCdcLeases} CDC operations");
                 }
 
                 throw new InvalidOperationException(
@@ -732,6 +740,99 @@ public sealed class LatticeDatabase : IDisposable
 
             activeQueries--;
         }
+    }
+
+    /// <summary>Acquires a CDC child lease, pinning the database for the duration
+    /// of a CDC operation. The caller must dispose the returned handle to
+    /// release the lease.</summary>
+    internal SafeCdcLeaseHandle AcquireCdcLease()
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(closed, this);
+            if (closeStarted)
+            {
+                throw new InvalidOperationException("Database close has started.");
+            }
+
+            var nativeHandle = handle.DangerousGetHandle();
+            var lease = new SafeCdcLeaseHandle(nativeHandle, handle, ReleaseCdcChild);
+            activeCdcLeases++;
+            return lease;
+        }
+    }
+
+    internal void ReleaseCdcChild()
+    {
+        lock (gate)
+        {
+            if (activeCdcLeases <= 0)
+            {
+                throw new InvalidOperationException("CDC lease ownership is unbalanced.");
+            }
+
+            activeCdcLeases--;
+        }
+    }
+
+    /// <summary>Gets the CDC capability bits reported by the native library.</summary>
+    internal ulong GetCdcCapabilities()
+    {
+        using var lease = AcquireCdcLease();
+        ulong bits;
+        var buildId = new byte[32];
+        var code = NativeMethods.CdcInfo(out bits, buildId);
+        NativeCdcErrorMap.ThrowIfFailed(code, "cdc/info");
+        return bits;
+    }
+
+    /// <summary>Enrolls this database for CDC with the given history identity.</summary>
+    internal int CdcEnroll(byte[] history)
+    {
+        using var lease = AcquireCdcLease();
+        return NativeMethods.CdcEnroll(handle.DangerousGetHandle(), history);
+    }
+
+    /// <summary>Gets the CDC status for this database.</summary>
+    internal int CdcStatus(byte[] status)
+    {
+        using var lease = AcquireCdcLease();
+        return NativeMethods.CdcStatus(handle.DangerousGetHandle(), status);
+    }
+
+    /// <summary>Gets the CDC anchor at or before the given sequence.</summary>
+    internal int CdcAnchor(ulong atOrBefore, byte[] anchor)
+    {
+        using var lease = AcquireCdcLease();
+        return NativeMethods.CdcAnchor(handle.DangerousGetHandle(), atOrBefore, anchor);
+    }
+
+    /// <summary>Audits the CDC anchor chain.</summary>
+    internal int CdcAudit()
+    {
+        using var lease = AcquireCdcLease();
+        return NativeMethods.CdcAudit(handle.DangerousGetHandle());
+    }
+
+    /// <summary>Verifies a CDC token.</summary>
+    internal int CdcVerify(byte[] token)
+    {
+        using var lease = AcquireCdcLease();
+        return NativeMethods.CdcVerify(handle.DangerousGetHandle(), token);
+    }
+
+    /// <summary>Reads CDC events.</summary>
+    internal int CdcRead(byte[] token, ulong maxEvents, byte[] dst, ulong capacity, out ulong used)
+    {
+        using var lease = AcquireCdcLease();
+        return NativeMethods.CdcRead(handle.DangerousGetHandle(), token, maxEvents, dst, capacity, out used);
+    }
+
+    /// <summary>Trims the CDC change feed.</summary>
+    internal int CdcTrim(out ulong removed)
+    {
+        using var lease = AcquireCdcLease();
+        return NativeMethods.CdcTrim(handle.DangerousGetHandle(), out removed);
     }
 
     private LatticeTransaction BeginTransaction(LatticeTransactionMode mode)

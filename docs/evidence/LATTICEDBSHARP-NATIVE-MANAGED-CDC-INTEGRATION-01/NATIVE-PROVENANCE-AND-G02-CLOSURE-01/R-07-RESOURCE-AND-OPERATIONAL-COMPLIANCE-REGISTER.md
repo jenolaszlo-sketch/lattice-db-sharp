@@ -1,0 +1,7 @@
+# R-07 — Resource and operational compliance
+
+The default sandbox prevented Windows CIM counters. An authorized read-only toolkit Health execution succeeded outside it and returned Restrict. C: and physical memory were below the heavy-work floors. D: and commit headroom were measured. The sample reported no relevant development processes. No process was terminated. No local heavy qualification, restore, mutation campaign or admitted execution proceeded. No new temporary execution workspace was registered and no disposal occurred. Small artifact verification and durable evidence custody were file-only. Actual G01 failures prevented a new formal G02 run.
+
+Canonical managed, native-fork and private authority identities were checked against Git and governance. The managed correction branch isolates preservation from the historical workflow trigger using the canonical checkout. No clone, worktree, canonical-branch integration, upstream modification, release or tag occurred. Working-tree Git and provider network reads used authorized escalation where required. No staged files from other work were present.
+
+Read-only investigations covered native provenance and logs, managed contract/seal recovery, and workflow/provider validation. A fresh-context reviewer independently checked primary evidence and the exact source diff. Private source, raw archives and workstation details remain in owner custody. Historical recovery evidence remains protected and exclusively local in the managed checkout. [Preservation manifest](R-08-EVIDENCE-PRESERVATION-MANIFEST.md).

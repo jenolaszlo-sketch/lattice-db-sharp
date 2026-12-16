@@ -1,0 +1,5 @@
+# D-P06 — Test quality and mutation disposition
+
+**Outstanding.** The sealed test specification requires a green exact baseline, frozen scope and tools, verified mutated binaries and activated injections, intended failure evidence and restored green execution. Use Penghou evidence discipline with an admitted managed runner. The referenced live Stryker.NET adapter lacks demonstrated qualification. Zig/C controls require separate populations with bound patches/fault hooks. Report the behavioral ratio killed/(killed + survived + no coverage) for adjudicated valid cases. Report exclusions, inactive builds, timeouts and infrastructure failures separately. Every named control must fail for its intended reason, with zero unexplained survivors. The historical 60 percent threshold does not govern this commission.
+
+No mutation was executed or credited. Heavy local execution was ineligible. A hosted campaign still depends on a valid baseline, discovery inventory, qualifying runner and corrected native candidate. NC06, NC07, NC08, H2 and the four historic NC07 regressions remain outstanding.

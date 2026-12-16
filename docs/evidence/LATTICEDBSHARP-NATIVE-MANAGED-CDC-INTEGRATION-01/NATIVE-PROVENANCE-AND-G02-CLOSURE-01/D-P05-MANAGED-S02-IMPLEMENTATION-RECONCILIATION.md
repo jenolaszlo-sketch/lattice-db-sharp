@@ -1,0 +1,7 @@
+# D-P05 — Managed S02 implementation reconciliation
+
+The reviewed correction internalizes nine premature public properties and removes 16 unshipped analyzer entries. Both API ledgers match the pre-S02 baseline. The capability assertion now compares unsigned values. Compiling and running the analyzer remain outstanding.
+
+The eight v1 import names and scalar/pointer shapes match the inspected header. Native status is a 56-byte wire buffer with little-endian fields. Its wire offsets, defaults and return behavior need actual C and managed golden-byte evidence. The probe emits only v4. V5 needs sizes, alignment, offsets, field widths and enum values plus a native call witness. The existing managed export test asserts only path existence. The production open path is v4. The v5 internals, bounds on fixed buffers and separate read capacity, token byte order, full anchor digests and operation-specific result mapping remain open.
+
+The earlier SafeHandle change enables the callback that releases the parent reference. Actual release symmetry, failed/duplicate close, finalization and concurrent disposal remain unqualified. Both assemblies already have IVT. Four conditional NC07 scaffolds sit in the unit project without the necessary compile definition and outside the historical workflow target. They never hold a native read across close. Register them and add the sealed held-read witness and activated early-release control. [Traceability register](R-02-REQUIREMENT-AND-WITNESS-TRACEABILITY-REGISTER.md).

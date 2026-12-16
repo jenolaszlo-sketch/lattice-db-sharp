@@ -1,0 +1,5 @@
+# D-P03 — CDC native dependency decision
+
+**Activation withheld until an S01 successor is admitted.** ADR-01 selects the existing native manifest machinery with an explicit qualification lane and immutable legacy inputs. Adapt its verifier, verified Zig installer, build, probe and staging scripts. Bind an explicit existing clean registered source directory to its common directory, remote and exact commit/tree. Refuse the CDC clone fallback. Reconcile legacy patch obligations. Bind archived header, license, ordered patches, verified compiler/archive, flags, profile and RID to the embedded build-input digest. Pin the final binary through the single resolver and capture process-loaded path/hash, build ID and complete export set. Verify H2 storage parity before candidate use. The production pin remains v0.15.0.
+
+A floating ref loses reproducibility. An arbitrary prebuilt library and competing resolver lack the required trust chain. PR #26 is an ancestor and cannot stand in for the successor bridge. Any official replacement requires the same evidence and owner review. No candidate pin was activated. [Authority register](R-01-AUTHORITY-AND-DEPENDENCY-REGISTER.md).

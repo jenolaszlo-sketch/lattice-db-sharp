@@ -1,0 +1,5 @@
+# D-P09 — Corrective closure and re-verification
+
+Implemented and statically verified the undefined job repair, capability assertion operand repair and sealed internal-only API scope. Positive graph and injected invalid-dependency checks executed. Both historical exact blobs served as negative controls. The reviewer accepted the five-file diff for engineering preservation. There was no admitted compiler, analyzer, native qualification or mutation run on the correction.
+
+IR-04 has a corrected graph and open runtime/qualification infrastructure. IR-09 has a corrected source/API ledger and open analyzer execution. No other material review finding was closed. Native source and historical refs were preserved. A native corrective successor must requalify the affected G01 witnesses under strict status propagation. A subsequent managed revision needs full evidence against that successor before independent re-verification. [Corrective action register](R-05-INDEPENDENT-FINDINGS-AND-CORRECTIVE-ACTION-REGISTER.md).

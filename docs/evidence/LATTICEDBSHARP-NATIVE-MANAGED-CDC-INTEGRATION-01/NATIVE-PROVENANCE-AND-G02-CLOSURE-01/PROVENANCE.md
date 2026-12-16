@@ -1,0 +1,3 @@
+# Evidence provenance
+
+These are concise engineering derivatives of the owner mandate, sealed LatticeDbSharp CDC authority in private research custody, and public Git commits and GitHub Actions records linked in the reports. Analysis used the exact native and managed revisions and separate independent review. This checkpoint includes revision identities, evidence hashes, summarized failures and dispositions. It omits confidential source, raw receipts, local filesystem paths, secrets and unrelated workstation data. Restricted artifacts remain in owner custody. Original recovery documents remain byte-identical and are referenced by SHA-256. [Preservation manifest](R-08-EVIDENCE-PRESERVATION-MANIFEST.md).

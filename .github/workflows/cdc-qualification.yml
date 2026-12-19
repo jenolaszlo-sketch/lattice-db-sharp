@@ -170,9 +170,10 @@ jobs:
         run: >-
           dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
           --configuration Release
+          --results-directory ./cabi-test-results
           -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
       - uses: actions/upload-artifact@v6
         with:
           name: cdc-evidence-cabi
-          path: tests/LatticeDbSharp.IntegrationTests/**/TestResults/**
+          path: cabi-test-results/**
           if-no-files-found: error

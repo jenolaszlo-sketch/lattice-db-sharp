@@ -296,6 +296,7 @@ try {
   "recipeSha256": "$((Get-FileHash -LiteralPath $PSScriptRoot\Build-Native.ps1 -Algorithm SHA256).Hash.ToLowerInvariant())"
 }
 "@
+    New-Item -ItemType Directory -Path $stagingDirectory -Force | Out-Null
     [IO.File]::WriteAllText($buildInputPath, $buildInputContent, [Text.UTF8Encoding]::new($false))
     $cdcBuildId = (Get-FileHash -LiteralPath $buildInputPath -Algorithm SHA256).Hash.ToLowerInvariant()
 

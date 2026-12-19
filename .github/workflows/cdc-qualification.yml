@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - cdc/v2-managed-interop-s02-clean
+  workflow_dispatch:
 
 permissions:
   contents: read

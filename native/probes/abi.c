@@ -13,6 +13,13 @@ int main(void) {
         "\"pageSize\":%zu,\"enableVector\":%zu,"
         "\"vectorDimensions\":%zu,\"enableWal\":%zu,"
         "\"enableAdjacencyCache\":%zu,\"lock\":%zu},"
+        "\"openOptionsV5\":{\"size\":%zu,\"structSize\":%zu,"
+        "\"create\":%zu,\"readOnly\":%zu,\"cacheSizeMb\":%zu,"
+        "\"pageSize\":%zu,\"enableVector\":%zu,\"vectorDimensions\":%zu,"
+        "\"enableWal\":%zu,\"enableAdjacencyCache\":%zu,\"lock\":%zu,"
+        "\"syncMode\":%zu,\"fullFsync\":%zu,\"vectorMetric\":%zu,"
+        "\"vectorM\":%zu,\"vectorEfConstruction\":%zu,"
+        "\"changefeedRetention\":%zu,\"changefeedRetentionValue\":%zu},"
         "\"value\":{\"size\":%zu,\"type\":%zu,\"boolean\":%zu,"
         "\"integer\":%zu,\"float\":%zu,\"string\":%zu,\"bytes\":%zu,"
         "\"vector\":%zu,\"list\":%zu,\"map\":%zu},"
@@ -20,7 +27,12 @@ int main(void) {
         "\"vectorValue\":{\"size\":%zu,\"pointer\":%zu,\"dimensions\":%zu},"
         "\"list\":{\"size\":%zu,\"items\":%zu,\"length\":%zu},"
         "\"map\":{\"size\":%zu,\"entries\":%zu,\"length\":%zu},"
-        "\"mapEntry\":{\"size\":%zu,\"key\":%zu,\"keyLength\":%zu,\"value\":%zu}}\n",
+        "\"mapEntry\":{\"size\":%zu,\"key\":%zu,\"keyLength\":%zu,\"value\":%zu},"
+        "\"cdcStatus\":{\"size\":%zu,\"retentionMode\":%zu,\"trackingEnabled\":%zu,"
+        "\"anchorsEnabled\":%zu,\"certifiedWhole\":%zu,\"retentionValue\":%zu,"
+        "\"logicalFloor\":%zu,\"oldestSequence\":%zu,\"lastSequence\":%zu,"
+        "\"history\":%zu},"
+        "\"cdcCapabilities\":{\"size\":%zu},\"cdcTokenSize\":%zu,\"cdcAnchorSize\":%zu}}\n",
         sizeof(void *),
         sizeof(bool),
         sizeof(lattice_error),
@@ -40,6 +52,24 @@ int main(void) {
         offsetof(lattice_open_options_v4, enable_wal),
         offsetof(lattice_open_options_v4, enable_adjacency_cache),
         offsetof(lattice_open_options_v4, lock),
+        sizeof(lattice_open_options_v5),
+        offsetof(lattice_open_options_v5, struct_size),
+        offsetof(lattice_open_options_v5, create),
+        offsetof(lattice_open_options_v5, read_only),
+        offsetof(lattice_open_options_v5, cache_size_mb),
+        offsetof(lattice_open_options_v5, page_size),
+        offsetof(lattice_open_options_v5, enable_vector),
+        offsetof(lattice_open_options_v5, vector_dimensions),
+        offsetof(lattice_open_options_v5, enable_wal),
+        offsetof(lattice_open_options_v5, enable_adjacency_cache),
+        offsetof(lattice_open_options_v5, lock),
+        offsetof(lattice_open_options_v5, sync_mode),
+        offsetof(lattice_open_options_v5, full_fsync),
+        offsetof(lattice_open_options_v5, vector_metric),
+        offsetof(lattice_open_options_v5, vector_m),
+        offsetof(lattice_open_options_v5, vector_ef_construction),
+        offsetof(lattice_open_options_v5, changefeed_retention),
+        offsetof(lattice_open_options_v5, changefeed_retention_value),
         sizeof(lattice_value),
         offsetof(lattice_value, type),
         offsetof(lattice_value, data.bool_val),
@@ -65,6 +95,19 @@ int main(void) {
         sizeof(lattice_map_entry),
         offsetof(lattice_map_entry, key),
         offsetof(lattice_map_entry, key_len),
-        offsetof(lattice_map_entry, value));
+        offsetof(lattice_map_entry, value),
+        sizeof(lattice_cdc_status_v1),
+        offsetof(lattice_cdc_status_v1, retention_mode),
+        offsetof(lattice_cdc_status_v1, tracking_enabled),
+        offsetof(lattice_cdc_status_v1, anchors_enabled),
+        offsetof(lattice_cdc_status_v1, certified_whole),
+        offsetof(lattice_cdc_status_v1, retention_value),
+        offsetof(lattice_cdc_status_v1, logical_floor),
+        offsetof(lattice_cdc_status_v1, oldest_sequence),
+        offsetof(lattice_cdc_status_v1, last_sequence),
+        offsetof(lattice_cdc_status_v1, history),
+        sizeof(uint64_t),
+        16,
+        89);
     return 0;
 }

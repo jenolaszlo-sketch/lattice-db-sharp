@@ -52,6 +52,7 @@ jobs:
         run: >-
           dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
           --configuration Release
+          -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
       - uses: actions/upload-artifact@v6
         with:
           name: native-linux-x64-evidence
@@ -94,6 +95,7 @@ jobs:
         run: >-
           dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
           --configuration Release
+          -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
       - uses: actions/upload-artifact@v6
         with:
           name: native-windows-x64-evidence
@@ -136,6 +138,7 @@ jobs:
         run: >-
           dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
           --configuration Release
+          -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
       - uses: actions/upload-artifact@v6
         with:
           name: native-macos-arm64-evidence
@@ -166,6 +169,7 @@ jobs:
         run: >-
           dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
           --configuration Release
+          -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
       - uses: actions/upload-artifact@v6
         with:
           name: cdc-evidence-cabi

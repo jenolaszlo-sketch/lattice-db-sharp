@@ -20,15 +20,15 @@ public sealed class ScaffoldTests
             .GetCustomAttributes<AssemblyMetadataAttribute>()
             .ToDictionary(attribute => attribute.Key, attribute => attribute.Value);
 
-        Assert.Equal("0.15.0", metadata["LatticeDB.NativeVersion"]);
-        Assert.Equal("9800159e22e200f2b6888c7c6be1810adb695506", metadata["LatticeDB.NativeCommit"]);
+        Assert.Equal("0.19.0", metadata["LatticeDB.NativeVersion"]);
+        Assert.Equal("684fd053c11a349ed283dcec2f459540e1c9cfb7", metadata["LatticeDB.NativeCommit"]);
     }
 
     [Fact]
     public void Native_diagnostics_expose_the_same_pinned_contract()
     {
-        Assert.Equal("0.15.0", LatticeNative.PinnedVersion);
-        Assert.Equal("9800159e22e200f2b6888c7c6be1810adb695506", LatticeNative.PinnedCommit);
+        Assert.Equal("0.19.0", LatticeNative.PinnedVersion);
+        Assert.Equal("684fd053c11a349ed283dcec2f459540e1c9cfb7", LatticeNative.PinnedCommit);
     }
 
     [Fact]

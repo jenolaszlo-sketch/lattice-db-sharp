@@ -36,8 +36,16 @@ function Test-PathWithinRepository {
 
 Assert-Contract ($manifest.schemaVersion -eq 1) 'Unsupported upstream manifest schema.'
 Assert-Contract ($manifest.commit -cmatch '^[0-9a-f]{40}$') 'Upstream commit must be a lowercase 40-character Git identity.'
-Assert-Contract ($manifest.reference -cmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') 'Upstream reference must be a stable version tag.'
-Assert-Contract ($manifest.version -ceq $manifest.reference.Substring(1)) 'Upstream version and reference disagree.'
+# The reference may be either a stable version tag (vX.Y.Z) or a git ref
+# (branch name or commit SHA) pointing at the pinned commit.
+$isVersionTag = $manifest.reference -cmatch '^v[0-9]+\.[0-9]+\.[0-9]+$'
+$isCommitSha = $manifest.reference -cmatch '^[0-9a-f]{40}$'
+Assert-Contract ($isVersionTag -or $isCommitSha -or ($manifest.reference -match '^refs/') -or ($manifest.reference -notmatch '^v')) 'Upstream reference must be a version tag, commit SHA, or git ref.'
+# When the reference is a version tag, version must agree; otherwise version is
+# taken from the archived header (validated below).
+if ($isVersionTag) {
+    Assert-Contract ($manifest.version -ceq $manifest.reference.Substring(1)) 'Upstream version and reference disagree.'
+}
 Assert-Contract ($manifest.license -ceq 'MIT') 'The pinned upstream license must be MIT.'
 
 $licensePath = [IO.Path]::GetFullPath((Join-Path $repositoryRootPath $manifest.licenseFile.path))
@@ -143,22 +151,40 @@ Assert-Contract ($properties.LatticeDbNativeVersion -ceq $manifest.version) 'MSB
 Assert-Contract ($properties.LatticeDbNativeCommit -ceq $manifest.commit) 'MSBuild native commit does not match the manifest.'
 
 if ($VerifyRemote) {
-    $tagReference = "refs/tags/$($manifest.reference)"
-    $peeledReference = "$tagReference^{}"
-    $remoteLines = @(& git ls-remote --tags $manifest.repository $tagReference $peeledReference)
-    Assert-Contract ($LASTEXITCODE -eq 0) 'Unable to verify the upstream Git tag.'
-    $resolvedCommit = $null
-    foreach ($line in $remoteLines) {
-        $parts = $line -split "\s+"
-        if ($parts.Count -ge 2 -and $parts[1] -ceq $peeledReference) {
-            $resolvedCommit = $parts[0]
-            break
+    $isVersionTag = $manifest.reference -cmatch '^v[0-9]+\.[0-9]+\.[0-9]+$'
+    if ($isVersionTag) {
+        $tagReference = "refs/tags/$($manifest.reference)"
+        $peeledReference = "$tagReference^{}"
+        $remoteLines = @(& git ls-remote --tags $manifest.repository $tagReference $peeledReference)
+        Assert-Contract ($LASTEXITCODE -eq 0) 'Unable to verify the upstream Git tag.'
+        $resolvedCommit = $null
+        foreach ($line in $remoteLines) {
+            $parts = $line -split "\s+"
+            if ($parts.Count -ge 2 -and $parts[1] -ceq $peeledReference) {
+                $resolvedCommit = $parts[0]
+                break
+            }
+            if ($parts.Count -ge 2 -and $parts[1] -ceq $tagReference) {
+                $resolvedCommit = $parts[0]
+            }
         }
-        if ($parts.Count -ge 2 -and $parts[1] -ceq $tagReference) {
-            $resolvedCommit = $parts[0]
-        }
+        Assert-Contract ($resolvedCommit -ceq $manifest.commit) 'Upstream tag does not resolve to the pinned commit.'
     }
-    Assert-Contract ($resolvedCommit -ceq $manifest.commit) 'Upstream tag does not resolve to the pinned commit.'
+    else {
+        # Reference is a commit SHA or branch name: verify the commit exists
+        # on the remote and resolves to the pinned identity.
+        $remoteLines = @(& git ls-remote $manifest.repository $manifest.reference)
+        Assert-Contract ($LASTEXITCODE -eq 0) "Unable to verify the upstream reference '$($manifest.reference)'."
+        $resolvedCommit = $null
+        foreach ($line in $remoteLines) {
+            $parts = $line -split "\s+"
+            if ($parts.Count -ge 2 -and $parts[0] -ceq $manifest.commit) {
+                $resolvedCommit = $parts[0]
+                break
+            }
+        }
+        Assert-Contract ($resolvedCommit -ceq $manifest.commit) "Upstream reference '$($manifest.reference)' does not resolve to the pinned commit '$($manifest.commit)'."
+    }
 }
 
 Write-Host "Verified LatticeDB $($manifest.reference) contract at $($manifest.commit)."

@@ -1,12 +1,17 @@
 {
   "schemaVersion": 1,
-  "upstreamVersion": "0.15.0",
-  "upstreamCommit": "9800159e22e200f2b6888c7c6be1810adb695506",
+  "upstreamVersion": "0.19.0",
+  "upstreamCommit": "684fd053c11a349ed283dcec2f459540e1c9cfb7",
   "features": {
     "database.open": {
       "status": "supported",
       "symbol": "lattice_open_v4",
       "notes": "Uses lattice_open_options_v4, including file locking."
+    },
+    "database.openV5": {
+      "status": "supported",
+      "symbol": "lattice_open_v5",
+      "notes": "Versioned open options v5 with CDC retention, sync mode, full fsync, vector metric configuration."
     },
     "database.close": {
       "status": "supported",
@@ -43,74 +48,22 @@
       "status": "supported",
       "symbol": "lattice_nodes_find_by_label_property"
     },
-    "edge.findByTypeProperty": {
-      "status": "supported",
-      "symbol": "lattice_edges_find_by_type_property"
-    },
-    "node.removeProperty": {
-      "status": "unsupported",
-      "missingSymbol": "lattice_node_remove_property",
-      "notes": "May be exposed later through verified parameterized Cypher."
-    },
     "edge.create": {
       "status": "supported",
       "symbol": "lattice_edge_create"
     },
-    "edge.deleteById": {
-      "status": "unsupported",
-      "missingSymbol": "lattice_edge_delete_by_id",
-      "notes": "The C API deletes by source, target, and type."
-    },
     "edge.deleteByEndpointsAndType": {
       "status": "supported",
       "symbol": "lattice_edge_delete"
-    },
-    "embedding.hash": {
-      "status": "supported",
-      "symbol": "lattice_hash_embed",
-      "notes": "Deterministic lexical fingerprints for offline fuzzy matching; not semantic evidence. HTTP embedding clients stay out of scope."
-    },
-    "propertyIndex.node": {
-      "status": "supported",
-      "symbol": "lattice_node_property_index_create",
-      "notes": "Indexed find requires a positive limit; missing indexes fail instead of scanning."
-    },
-    "propertyIndex.edge": {
-      "status": "supported",
-      "symbol": "lattice_edge_property_index_create"
-    },
-    "edge.setProperty": {
-      "status": "supported",
-      "symbol": "lattice_edge_set_property"
-    },
-    "edge.getProperty": {
-      "status": "supported",
-      "symbol": "lattice_edge_get_property"
-    },
-    "edge.removeProperty": {
-      "status": "supported",
-      "symbol": "lattice_edge_remove_property"
     },
     "edge.traverse": {
       "status": "supported",
       "symbol": "lattice_edge_get_outgoing",
       "notes": "Outgoing, incoming, and per-type traversals return detached edge identities."
     },
-    "value.recursiveListMap": {
-      "status": "supported",
-      "symbol": "lattice_value_free"
-    },
     "query.prepared": {
       "status": "supported",
       "symbol": "lattice_query_prepare"
-    },
-    "query.writeClassification": {
-      "status": "supported",
-      "symbol": "lattice_query_writes"
-    },
-    "query.diagnostics": {
-      "status": "supported",
-      "symbol": "lattice_query_last_error_stage"
     },
     "vector.search": {
       "status": "supported",
@@ -120,27 +73,61 @@
       "status": "supported",
       "symbol": "lattice_node_fts_index_create"
     },
-    "fullText.edgePropertyIndex": {
-      "status": "supported",
-      "symbol": "lattice_edge_fts_index_create"
-    },
-    "propertyIndex.node": {
-      "status": "supported",
-      "symbol": "lattice_node_property_index_create",
-      "notes": "Indexed find requires a positive limit; missing indexes fail instead of scanning."
-    },
-    "propertyIndex.edge": {
-      "status": "supported",
-      "symbol": "lattice_edge_property_index_create",
-      "notes": "Indexed find requires a positive limit; missing indexes fail instead of scanning."
-    },
     "streams.durable": {
       "status": "supported",
       "symbol": "lattice_stream_publish"
     },
+    "cdc.info": {
+      "status": "supported",
+      "symbol": "lattice_cdc_info_v1",
+      "notes": "Reports CDC capability bitmask (7 v1 features) and build identity."
+    },
+    "cdc.enroll": {
+      "status": "supported",
+      "symbol": "lattice_cdc_enroll_v1",
+      "notes": "Enrolls database for CDC boundary tracking and durable history identity."
+    },
+    "cdc.status": {
+      "status": "supported",
+      "symbol": "lattice_cdc_status_v1",
+      "notes": "Returns 56-byte CDC status record."
+    },
+    "cdc.anchor": {
+      "status": "supported",
+      "symbol": "lattice_cdc_anchor_v1",
+      "notes": "Returns 89-byte v2 anchor record."
+    },
+    "cdc.audit": {
+      "status": "supported",
+      "symbol": "lattice_cdc_audit_v1",
+      "notes": "Audits retained anchor chain."
+    },
+    "cdc.verify": {
+      "status": "supported",
+      "symbol": "lattice_cdc_verify_v1",
+      "notes": "Verifies caller token against history."
+    },
+    "cdc.read": {
+      "status": "supported",
+      "symbol": "lattice_cdc_read_v1",
+      "notes": "Reads committed transaction after verified boundary."
+    },
+    "cdc.trim": {
+      "status": "supported",
+      "symbol": "lattice_cdc_trim_v1",
+      "notes": "Applies retention policy and reports removed events."
+    },
+    "platform.linuxX64": {
+      "status": "supported",
+      "notes": "Builds and packages as runtimes/linux-x64/native/liblattice.so."
+    },
     "platform.windowsX64": {
       "status": "supported",
-      "notes": "The pinned base plus the declared durable-recovery patch builds and packages as runtimes/win-x64/native/lattice.dll. All 22 expanded native tests pass, including hard-kill recovery, cross-process locking, and Unicode long paths."
+      "notes": "Builds and packages as runtimes/win-x64/native/lattice.dll."
+    },
+    "platform.osxArm64": {
+      "status": "supported",
+      "notes": "Builds and packages as runtimes/osx-arm64/native/liblattice.dylib. Requires ad-hoc code signing."
     }
   }
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "repository": "https://github.com/jeffhajewski/latticedb",
-  "reference": "v0.15.0",
-  "commit": "9800159e22e200f2b6888c7c6be1810adb695506",
-  "version": "0.15.0",
+  "repository": "https://github.com/jenolaszlo-sketch/latticedb",
+  "reference": "cdc/v1-native-bridge-g01-hosted-optimization-01",
+  "commit": "684fd053c11a349ed283dcec2f459540e1c9cfb7",
+  "version": "0.19.0",
   "zigVersion": "0.16.0",
   "zigToolchains": "native/zig-toolchains.json",
   "license": "MIT",
@@ -14,26 +14,17 @@
   },
   "header": {
     "path": "native/include/lattice.h",
-    "length": 36070,
-    "sha256": "07fcb3900435130ab239d01274b4ef714cfb0bda6041bcca0b439fcc768bee5e"
-  },
-  "patchSet": {
-    "schemaVersion": 1,
-    "id": "latticedb-v0.15.0-durable-recovery",
-    "path": "native/patches/latticedb-v0.15.0.json",
-    "sha256": "4aeb76b8be1a525a759ae6c2b40567acff2aa6b8731ecda3086cf27f9e018522"
+    "length": 61384,
+    "sha256": "c26921a3c0a7c73172b12ef60989b9fe5f8971802ca6d84a89f4db424298e1db"
   },
   "capabilities": "native/capabilities.json",
   "supportedRuntimeIdentifiers": [
     "linux-x64",
-    "win-x64"
-  ],
-  "candidateRuntimeIdentifiers": [
-    "linux-arm64",
-    "osx-x64",
+    "win-x64",
     "osx-arm64"
   ],
+  "candidateRuntimeIdentifiers": [],
   "blockedRuntimeIdentifiers": {},
   "buildCommand": "zig build shared -Doptimize=ReleaseFast",
-  "status": "linux-x64-and-win-x64-patched-build-abi-lifecycle-durability-verified"
+  "status": "cdc-native-qualified-at-684fd053"
 }

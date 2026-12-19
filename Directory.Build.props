@@ -14,7 +14,7 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
-    <LatticeDbNativeVersion>0.15.0</LatticeDbNativeVersion>
-    <LatticeDbNativeCommit>9800159e22e200f2b6888c7c6be1810adb695506</LatticeDbNativeCommit>
+    <LatticeDbNativeVersion>0.19.0</LatticeDbNativeVersion>
+    <LatticeDbNativeCommit>684fd053c11a349ed283dcec2f459540e1c9cfb7</LatticeDbNativeCommit>
   </PropertyGroup>
 </Project>

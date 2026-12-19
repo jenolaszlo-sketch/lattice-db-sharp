@@ -170,7 +170,8 @@ jobs:
         run: >-
           dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
           --configuration Release
-          --results-directory ./cabi-test-results
+          --logger "trx;LogFileName=cabi-results.trx"
+          --results-directory "${{ github.workspace }}/cabi-test-results"
           -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
       - uses: actions/upload-artifact@v6
         with:

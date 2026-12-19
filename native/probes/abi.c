@@ -27,12 +27,7 @@ int main(void) {
         "\"vectorValue\":{\"size\":%zu,\"pointer\":%zu,\"dimensions\":%zu},"
         "\"list\":{\"size\":%zu,\"items\":%zu,\"length\":%zu},"
         "\"map\":{\"size\":%zu,\"entries\":%zu,\"length\":%zu},"
-        "\"mapEntry\":{\"size\":%zu,\"key\":%zu,\"keyLength\":%zu,\"value\":%zu},"
-        "\"cdcStatus\":{\"size\":%zu,\"retentionMode\":%zu,\"trackingEnabled\":%zu,"
-        "\"anchorsEnabled\":%zu,\"certifiedWhole\":%zu,\"retentionValue\":%zu,"
-        "\"logicalFloor\":%zu,\"oldestSequence\":%zu,\"lastSequence\":%zu,"
-        "\"history\":%zu},"
-        "\"cdcCapabilities\":{\"size\":%zu},\"cdcTokenSize\":%zu,\"cdcAnchorSize\":%zu}}\n",
+        "\"mapEntry\":{\"size\":%zu,\"key\":%zu,\"keyLength\":%zu,\"value\":%zu}}\n",
         sizeof(void *),
         sizeof(bool),
         sizeof(lattice_error),
@@ -95,19 +90,6 @@ int main(void) {
         sizeof(lattice_map_entry),
         offsetof(lattice_map_entry, key),
         offsetof(lattice_map_entry, key_len),
-        offsetof(lattice_map_entry, value),
-        sizeof(lattice_cdc_status_v1),
-        offsetof(lattice_cdc_status_v1, retention_mode),
-        offsetof(lattice_cdc_status_v1, tracking_enabled),
-        offsetof(lattice_cdc_status_v1, anchors_enabled),
-        offsetof(lattice_cdc_status_v1, certified_whole),
-        offsetof(lattice_cdc_status_v1, retention_value),
-        offsetof(lattice_cdc_status_v1, logical_floor),
-        offsetof(lattice_cdc_status_v1, oldest_sequence),
-        offsetof(lattice_cdc_status_v1, last_sequence),
-        offsetof(lattice_cdc_status_v1, history),
-        sizeof(uint64_t),
-        16,
-        89);
+        offsetof(lattice_map_entry, value));
     return 0;
 }

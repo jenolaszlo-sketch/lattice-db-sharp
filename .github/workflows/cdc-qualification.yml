@@ -174,5 +174,5 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: cdc-evidence-cabi
-          path: tests/LatticeDbSharp.IntegrationTests/TestResults/
+          path: tests/LatticeDbSharp.IntegrationTests/**/TestResults/**
           if-no-files-found: error

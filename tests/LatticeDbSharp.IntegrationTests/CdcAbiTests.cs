@@ -121,6 +121,6 @@ public sealed class CdcAbiTests
     {
         Assert.True(LatticeNative.IsCdcAvailable);
         var caps = LatticeNative.CdcCapabilities;
-        Assert.Equal(NativeCdcCapabilities.RequiredMask, (ulong)caps & NativeCdcCapabilities.RequiredMask);
+        Assert.Equal((ulong)NativeCdcCapabilities.RequiredMask, (ulong)caps & (ulong)NativeCdcCapabilities.RequiredMask);
     }
 }

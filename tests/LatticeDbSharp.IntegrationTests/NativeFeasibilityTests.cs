@@ -19,7 +19,7 @@ public sealed class NativeFeasibilityTests
     {
         Assert.True(LatticeNative.IsAvailable);
         Assert.Equal(LatticeNative.PinnedVersion, LatticeNative.Version);
-        Assert.Equal("0.15.0", LatticeNative.Version);
+        Assert.Equal("0.19.0", LatticeNative.Version);
         Assert.NotNull(LatticeNative.LibraryPath);
         Assert.True(Path.IsPathFullyQualified(LatticeNative.LibraryPath));
     }

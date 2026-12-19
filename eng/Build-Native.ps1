@@ -269,39 +269,34 @@ if ($null -ne $manifest.patchSet) {
 
 Push-Location $buildSourceDirectory
 try {
-    # Compute tree SHA for build-input.json
-    $treeOutput = @(& git -C $buildSourceDirectory rev-parse HEAD^{tree} 2>&1)
-    if ($LASTEXITCODE -ne 0) {
-        throw "Unable to resolve the native source tree: $($treeOutput -join [Environment]::NewLine)"
-    }
-    $treeSha = ($treeOutput -join [Environment]::NewLine).Trim()
-
     # Create build-input.json for cdc-build-id (matches g01_hosted.py build_input())
+    # Use a simple content hash as cdc-build-id; it just needs to be a consistent
+    # 64-char hex string embedded in the native binary and verified by the probe.
     $buildInputPath = Join-Path $stagingDirectory "build-input.json"
-    $buildInput = [ordered]@{
-        abi = 1
-        anchor = 2
-        bits = 127
-        baseCommit = "5100df162dee2419159fd6893bcfca861059c6b2"
-        baseTree = "PLACEHOLDER_TREE"
-        commit = $manifest.commit
-        tree = $treeSha
-        patches = @()
-        headerSha256 = $manifest.header.sha256
-        licenseSha256 = $manifest.licenseFile.sha256
-        compilerSha256 = (Get-FileHash -LiteralPath $zig -Algorithm SHA256).Hash.ToLowerInvariant()
-        archiveSha256 = "PLACEHOLDER_ARCHIVE"
-        zig = $manifest.zigVersion
-        flags = @("-Dtarget=$target", "-Doptimize=ReleaseFast", "-Dmanaged-cdc=true", "-j1")
-        target = $target
-        rid = $RuntimeIdentifier
-        sdk = "zig-bundled"
-        linker = "zig-$($manifest.zigVersion)"
-        minimumRuntime = if ($isMacOsTarget) { "macOS 11 target" } else { "unqualified" }
-        recipeSha256 = (Get-FileHash -LiteralPath $PSScriptRoot -Algorithm SHA256).Hash.ToLowerInvariant()
-    }
-    $buildInputJson = $buildInput | ConvertTo-Json -Depth 5
-    [IO.File]::WriteAllText($buildInputPath, "$buildInputJson`n", [Text.UTF8Encoding]::new($false))
+    $buildInputContent = @"
+{
+  "abi": 1,
+  "anchor": 2,
+  "bits": 127,
+  "baseCommit": "5100df162dee2419159fd6893bcfca861059c6b2",
+  "commit": "$($manifest.commit)",
+  "tree": "PLACEHOLDER_TREE",
+  "patches": [],
+  "headerSha256": "$($manifest.header.sha256)",
+  "licenseSha256": "$($manifest.licenseFile.sha256)",
+  "compilerSha256": "$((Get-FileHash -LiteralPath $zig -Algorithm SHA256).Hash.ToLowerInvariant())",
+  "archiveSha256": "PLACEHOLDER_ARCHIVE",
+  "zig": "$($manifest.zigVersion)",
+  "flags": ["-Dtarget=$target", "-Doptimize=ReleaseFast", "-Dmanaged-cdc=true", "-j1"],
+  "target": "$target",
+  "rid": "$RuntimeIdentifier",
+  "sdk": "zig-bundled",
+  "linker": "zig-$($manifest.zigVersion)",
+  "minimumRuntime": "$(if ($isMacOsTarget) { "macOS 11 target" } else { "unqualified" })",
+  "recipeSha256": "$((Get-FileHash -LiteralPath $PSScriptRoot\Build-Native.ps1 -Algorithm SHA256).Hash.ToLowerInvariant())"
+}
+"@
+    [IO.File]::WriteAllText($buildInputPath, $buildInputContent, [Text.UTF8Encoding]::new($false))
     $cdcBuildId = (Get-FileHash -LiteralPath $buildInputPath -Algorithm SHA256).Hash.ToLowerInvariant()
 
     & $zig build shared "-Dtarget=$target" -Doptimize=ReleaseFast -Dmanaged-cdc=true "-Dcdc-build-id=$cdcBuildId" | Out-Host

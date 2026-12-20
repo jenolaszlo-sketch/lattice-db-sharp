@@ -882,6 +882,9 @@ public sealed class LatticeDatabase : IDisposable
         }
 
         var historyBytes = history.ToByteArray();
+        // Probe the CDC bridge before enrolling, as required by the native contract:
+        // "Probe lattice_cdc_info_v1 before any other call."
+        _ = LatticeNative.CdcCapabilities;
         var code = CdcEnroll(historyBytes);
         if (code != 0)
             NativeCdcErrorMap.ThrowIfFailed(code, "cdc/enroll");

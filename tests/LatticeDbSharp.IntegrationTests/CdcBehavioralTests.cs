@@ -17,7 +17,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void Enroll_cdc_succeeds_on_fresh_database()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         var history = db.EnrollCdc();
         Assert.NotEqual(Guid.Empty, history);
     }
@@ -29,7 +29,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void Enroll_cdc_is_idempotent_for_same_history()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         var history = Guid.NewGuid();
         db.EnrollCdc(history);
         // Re-enrolling with the same history is a no-op (idempotent)
@@ -43,7 +43,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void GetCdcStatus_reports_enrolled_state()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         var history = db.EnrollCdc();
         var status = db.GetCdcStatus();
         Assert.True(status.TrackingEnrolled);
@@ -71,7 +71,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void ReadCdc_returns_empty_at_origin_before_any_writes()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         var history = db.EnrollCdc();
         var token = LatticeDatabase.CreateCdcOriginToken(history);
         var (anchor, events) = db.ReadCdc(token);
@@ -86,7 +86,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void ReadCdc_returns_committed_change_after_node_create()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         var history = db.EnrollCdc();
 
         // Write a committed change
@@ -110,7 +110,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void ReadCdc_excludes_rolled_back_changes()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         var history = db.EnrollCdc();
 
         // Write a committed change
@@ -141,7 +141,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void GetCdcAnchor_returns_latest_anchor()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         db.EnrollCdc();
         using (var txn = db.BeginWriteTransaction())
         {
@@ -161,7 +161,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void GetCdcAnchor_throws_for_no_anchor_on_fresh_database()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         db.EnrollCdc();
         Assert.Throws<LatticeCdcException>(() => db.GetCdcAnchor());
     }
@@ -173,7 +173,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void VerifyCdcToken_accepts_origin_token_for_matching_history()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         var history = db.EnrollCdc();
         var token = LatticeDatabase.CreateCdcOriginToken(history);
         db.VerifyCdcToken(token);
@@ -186,7 +186,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void VerifyCdcToken_rejects_foreign_history()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         db.EnrollCdc();
         var foreignHistory = Guid.NewGuid();
         var token = LatticeDatabase.CreateCdcOriginToken(foreignHistory);
@@ -200,7 +200,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void AuditCdc_passes_for_healthy_chain()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         db.EnrollCdc();
         using (var txn = db.BeginWriteTransaction())
         {
@@ -217,7 +217,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void TrimCdc_returns_zero_when_no_events_to_trim()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         db.EnrollCdc();
         var removed = db.TrimCdc();
         Assert.Equal(0UL, removed);
@@ -230,7 +230,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void Cdc_operations_reject_disposed_database()
     {
-        var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         db.EnrollCdc();
         db.Dispose();
         Assert.Throws<ObjectDisposedException>(() => db.EnrollCdc());
@@ -249,7 +249,7 @@ public sealed class CdcBehavioralTests
         try
         {
             Guid history;
-            using (var db = LatticeDatabase.Open(path, new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue }))
+            using (var db = LatticeDatabase.Open(path, new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 }))
             {
                 history = db.EnrollCdc();
                 using (var txn = db.BeginWriteTransaction())
@@ -259,7 +259,7 @@ public sealed class CdcBehavioralTests
                 }
             }
 
-            using (var db = LatticeDatabase.Open(path, new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue }))
+            using (var db = LatticeDatabase.Open(path, new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 }))
             {
                 var status = db.GetCdcStatus();
                 Assert.True(status.TrackingEnrolled);
@@ -281,7 +281,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void Nc07_database_close_rejects_active_cdc_lease()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         db.EnrollCdc();
         var lease = db.AcquireCdcLease();
         try
@@ -313,7 +313,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void Nc07_acquire_release_lease_balances_counter()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         db.EnrollCdc();
 
         var lease1 = db.AcquireCdcLease();
@@ -334,7 +334,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void Nc07_lease_protects_during_cdc_operation()
     {
-        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue });
+        using var db = LatticeDatabase.OpenMemory(new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
         db.EnrollCdc();
         var lease = db.AcquireCdcLease();
         try
@@ -357,7 +357,7 @@ public sealed class CdcBehavioralTests
 #endif
     public void Open_with_cdc_options_exercises_v5_open_path()
     {
-        var options = new LatticeDatabaseOptions { ChangefeedRetention = 1, ChangefeedRetentionValue = ulong.MaxValue };
+        var options = new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 };
         using var db = LatticeDatabase.OpenMemory(options);
         var history = db.EnrollCdc();
         Assert.NotEqual(Guid.Empty, history);

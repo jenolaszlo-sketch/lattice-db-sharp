@@ -62,6 +62,10 @@ public sealed class LatticeDatabase : IDisposable
 
         if (useV5)
         {
+            // Probe the CDC bridge before any CDC call, as required by the native
+            // contract: "Probe lattice_cdc_info_v1 before any other call."
+            _ = LatticeNative.CdcCapabilities;
+
             var nativeOptionsV5 = effectiveOptions.ToNativeV5();
             try
             {

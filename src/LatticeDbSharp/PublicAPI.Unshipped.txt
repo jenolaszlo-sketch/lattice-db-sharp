@@ -87,6 +87,107 @@ LatticeDbSharp.LatticeQuery.ExecuteSingle(LatticeDbSharp.LatticeTransaction! tra
 
 static LatticeDbSharp.LatticeNative.IsCdcAvailable.get -> bool
 static LatticeDbSharp.LatticeNative.CdcCapabilities.get -> ulong
+LatticeDbSharp.LatticeCdcRetention
+LatticeDbSharp.LatticeCdcRetention.Age = 3 -> LatticeDbSharp.LatticeCdcRetention
+LatticeDbSharp.LatticeCdcRetention.All = 1 -> LatticeDbSharp.LatticeCdcRetention
+LatticeDbSharp.LatticeCdcRetention.Default = 0 -> LatticeDbSharp.LatticeCdcRetention
+LatticeDbSharp.LatticeCdcRetention.Last = 2 -> LatticeDbSharp.LatticeCdcRetention
+LatticeDbSharp.LatticeCdcRetention.Off = 4 -> LatticeDbSharp.LatticeCdcRetention
+LatticeDbSharp.LatticeCdcStatus
+LatticeDbSharp.LatticeCdcStatus.<Clone>$() -> LatticeDbSharp.LatticeCdcStatus!
+LatticeDbSharp.LatticeCdcStatus.RetentionMode.get -> byte
+LatticeDbSharp.LatticeCdcStatus.RetentionMode.init -> void
+LatticeDbSharp.LatticeCdcStatus.TrackingEnrolled.get -> bool
+LatticeDbSharp.LatticeCdcStatus.TrackingEnrolled.init -> void
+LatticeDbSharp.LatticeCdcStatus.AnchorsEnrolled.get -> bool
+LatticeDbSharp.LatticeCdcStatus.AnchorsEnrolled.init -> void
+LatticeDbSharp.LatticeCdcStatus.CertifiedWhole.get -> bool
+LatticeDbSharp.LatticeCdcStatus.CertifiedWhole.init -> void
+LatticeDbSharp.LatticeCdcStatus.RetentionValue.get -> ulong
+LatticeDbSharp.LatticeCdcStatus.RetentionValue.init -> void
+LatticeDbSharp.LatticeCdcStatus.LogicalFloor.get -> ulong
+LatticeDbSharp.LatticeCdcStatus.LogicalFloor.init -> void
+LatticeDbSharp.LatticeCdcStatus.OldestSequence.get -> ulong
+LatticeDbSharp.LatticeCdcStatus.OldestSequence.init -> void
+LatticeDbSharp.LatticeCdcStatus.LastSequence.get -> ulong
+LatticeDbSharp.LatticeCdcStatus.LastSequence.init -> void
+LatticeDbSharp.LatticeCdcStatus.History.get -> System.Guid
+LatticeDbSharp.LatticeCdcStatus.History.init -> void
+static LatticeDbSharp.LatticeCdcStatus.FromBytes(byte[]! bytes) -> LatticeDbSharp.LatticeCdcStatus!
+LatticeDbSharp.LatticeCdcStatus.Equals(LatticeDbSharp.LatticeCdcStatus? other) -> bool
+override LatticeDbSharp.LatticeCdcStatus.Equals(object? obj) -> bool
+override LatticeDbSharp.LatticeCdcStatus.GetHashCode() -> int
+override LatticeDbSharp.LatticeCdcStatus.ToString() -> string!
+static LatticeDbSharp.LatticeCdcStatus.operator !=(LatticeDbSharp.LatticeCdcStatus? left, LatticeDbSharp.LatticeCdcStatus? right) -> bool
+static LatticeDbSharp.LatticeCdcStatus.operator ==(LatticeDbSharp.LatticeCdcStatus? left, LatticeDbSharp.LatticeCdcStatus? right) -> bool
+LatticeDbSharp.LatticeCdcStatus.LatticeCdcStatus() -> void
+LatticeDbSharp.LatticeCdcAnchor
+LatticeDbSharp.LatticeCdcAnchor.<Clone>$() -> LatticeDbSharp.LatticeCdcAnchor!
+LatticeDbSharp.LatticeCdcAnchor.FirstSequence.get -> ulong
+LatticeDbSharp.LatticeCdcAnchor.FirstSequence.init -> void
+LatticeDbSharp.LatticeCdcAnchor.LastSequence.get -> ulong
+LatticeDbSharp.LatticeCdcAnchor.LastSequence.init -> void
+LatticeDbSharp.LatticeCdcAnchor.EventCount.get -> ulong
+LatticeDbSharp.LatticeCdcAnchor.EventCount.init -> void
+LatticeDbSharp.LatticeCdcAnchor.PreviousDigest.get -> System.Guid
+LatticeDbSharp.LatticeCdcAnchor.PreviousDigest.init -> void
+LatticeDbSharp.LatticeCdcAnchor.Digest.get -> System.Guid
+LatticeDbSharp.LatticeCdcAnchor.Digest.init -> void
+static LatticeDbSharp.LatticeCdcAnchor.FromBytes(byte[]! bytes) -> LatticeDbSharp.LatticeCdcAnchor!
+LatticeDbSharp.LatticeCdcAnchor.Equals(LatticeDbSharp.LatticeCdcAnchor? other) -> bool
+override LatticeDbSharp.LatticeCdcAnchor.Equals(object? obj) -> bool
+override LatticeDbSharp.LatticeCdcAnchor.GetHashCode() -> int
+override LatticeDbSharp.LatticeCdcAnchor.ToString() -> string!
+static LatticeDbSharp.LatticeCdcAnchor.operator !=(LatticeDbSharp.LatticeCdcAnchor? left, LatticeDbSharp.LatticeCdcAnchor? right) -> bool
+static LatticeDbSharp.LatticeCdcAnchor.operator ==(LatticeDbSharp.LatticeCdcAnchor? left, LatticeDbSharp.LatticeCdcAnchor? right) -> bool
+LatticeDbSharp.LatticeCdcAnchor.LatticeCdcAnchor() -> void
+LatticeDbSharp.LatticeCdcToken
+LatticeDbSharp.LatticeCdcToken.<Clone>$() -> LatticeDbSharp.LatticeCdcToken!
+LatticeDbSharp.LatticeCdcToken.History.get -> System.Guid
+LatticeDbSharp.LatticeCdcToken.Kind.get -> byte
+LatticeDbSharp.LatticeCdcToken.LatticeCdcToken(byte[]! bytes) -> void
+static LatticeDbSharp.LatticeCdcToken.Origin(System.Guid history) -> LatticeDbSharp.LatticeCdcToken!
+static LatticeDbSharp.LatticeCdcToken.FromAnchor(System.Guid history, LatticeDbSharp.LatticeCdcAnchor! anchor) -> LatticeDbSharp.LatticeCdcToken!
+LatticeDbSharp.LatticeCdcToken.Equals(LatticeDbSharp.LatticeCdcToken? other) -> bool
+override LatticeDbSharp.LatticeCdcToken.Equals(object? obj) -> bool
+override LatticeDbSharp.LatticeCdcToken.GetHashCode() -> int
+override LatticeDbSharp.LatticeCdcToken.ToString() -> string!
+static LatticeDbSharp.LatticeCdcToken.operator !=(LatticeDbSharp.LatticeCdcToken? left, LatticeDbSharp.LatticeCdcToken? right) -> bool
+static LatticeDbSharp.LatticeCdcToken.operator ==(LatticeDbSharp.LatticeCdcToken? left, LatticeDbSharp.LatticeCdcToken? right) -> bool
+LatticeDbSharp.LatticeCdcException
+LatticeDbSharp.LatticeCdcException.Error.get -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcException.Operation.get -> string!
+LatticeDbSharp.LatticeCdcException.NativeCode.get -> int
+LatticeDbSharp.LatticeCdcException.LatticeCdcException(LatticeDbSharp.LatticeCdcError error, string! operation, int nativeCode = 0, string? message = null, System.Exception? inner = null) -> void
+LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Argument = -1 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Busy = -12 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Corrupt = -11 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Disabled = -3 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Empty = 1 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Gap = -5 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.History = -10 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Io = -14 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Memory = -15 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Mismatch = -9 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.MissingAnchor = -8 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.None = 2 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Position = -6 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Protocol = -16 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.ReadOnly = -13 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Size = -7 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Unenrolled = -4 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeCdcError.Unsupported = -2 -> LatticeDbSharp.LatticeCdcError
+LatticeDbSharp.LatticeDatabase.EnrollCdc(System.Guid history) -> void
+LatticeDbSharp.LatticeDatabase.EnrollCdc() -> System.Guid
+LatticeDbSharp.LatticeDatabase.GetCdcStatus() -> LatticeDbSharp.LatticeCdcStatus!
+LatticeDbSharp.LatticeDatabase.GetCdcAnchor(ulong atOrBefore = 18446744073709551615) -> LatticeDbSharp.LatticeCdcAnchor!
+LatticeDbSharp.LatticeDatabase.AuditCdc() -> void
+LatticeDbSharp.LatticeDatabase.VerifyCdcToken(LatticeDbSharp.LatticeCdcToken! token) -> void
+LatticeDbSharp.LatticeDatabase.ReadCdc(LatticeDbSharp.LatticeCdcToken! token, ulong maxEvents = 4096) -> (LatticeDbSharp.LatticeCdcAnchor? Anchor, byte[]! Events)
+LatticeDbSharp.LatticeDatabase.TrimCdc() -> ulong
+static LatticeDbSharp.LatticeDatabase.CreateCdcOriginToken(System.Guid history) -> LatticeDbSharp.LatticeCdcToken!
+static LatticeDbSharp.LatticeDatabase.CreateCdcAnchorToken(System.Guid history, LatticeDbSharp.LatticeCdcAnchor! anchor) -> LatticeDbSharp.LatticeCdcToken!
 LatticeDbSharp.LatticeDatabaseOptions.SyncMode.get -> byte
 LatticeDbSharp.LatticeDatabaseOptions.SyncMode.init -> void
 LatticeDbSharp.LatticeDatabaseOptions.FullFsync.get -> byte

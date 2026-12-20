@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - cdc/v2-managed-interop-s02-clean
+      - cdc/v3-managed-implementation-s03
   workflow_dispatch:
 
 permissions:
@@ -53,11 +54,29 @@ jobs:
         run: >-
           dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
           --configuration Release
+          --logger "trx;LogFileName=integration-results.trx"
+          --results-directory "${{ github.workspace }}/test-results/integration"
+          -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
+      - name: Run managed unit tests (NC07 + SafeHandle)
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
+          LATTICEDBSHARP_NATIVE_TESTS: true
+        run: >-
+          dotnet test tests/LatticeDbSharp.Tests/LatticeDbSharp.Tests.csproj
+          --configuration Release
+          --logger "trx;LogFileName=unit-results.trx"
+          --results-directory "${{ github.workspace }}/test-results/unit"
           -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
       - uses: actions/upload-artifact@v6
         with:
           name: native-linux-x64-evidence
           path: native/staging/linux-x64/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: test-results-linux-x64
+          path: test-results/
           if-no-files-found: error
 
   native-windows-x64:
@@ -96,11 +115,29 @@ jobs:
         run: >-
           dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
           --configuration Release
+          --logger "trx;LogFileName=integration-results.trx"
+          --results-directory "${{ github.workspace }}/test-results/integration"
+          -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
+      - name: Run managed unit tests (NC07 + SafeHandle)
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
+          LATTICEDBSHARP_NATIVE_TESTS: true
+        run: >-
+          dotnet test tests/LatticeDbSharp.Tests/LatticeDbSharp.Tests.csproj
+          --configuration Release
+          --logger "trx;LogFileName=unit-results.trx"
+          --results-directory "${{ github.workspace }}/test-results/unit"
           -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
       - uses: actions/upload-artifact@v6
         with:
           name: native-windows-x64-evidence
           path: native/staging/win-x64/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: test-results-windows-x64
+          path: test-results/
           if-no-files-found: error
 
   native-macos-arm64:
@@ -139,11 +176,29 @@ jobs:
         run: >-
           dotnet test tests/LatticeDbSharp.IntegrationTests/LatticeDbSharp.IntegrationTests.csproj
           --configuration Release
+          --logger "trx;LogFileName=integration-results.trx"
+          --results-directory "${{ github.workspace }}/test-results/integration"
+          -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
+      - name: Run managed unit tests (NC07 + SafeHandle)
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
+          LATTICEDBSHARP_NATIVE_TESTS: true
+        run: >-
+          dotnet test tests/LatticeDbSharp.Tests/LatticeDbSharp.Tests.csproj
+          --configuration Release
+          --logger "trx;LogFileName=unit-results.trx"
+          --results-directory "${{ github.workspace }}/test-results/unit"
           -p:DefineConstants=LATTICEDBSHARP_NATIVE_TESTS
       - uses: actions/upload-artifact@v6
         with:
           name: native-macos-arm64-evidence
           path: native/staging/osx-arm64/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: test-results-macos-arm64
+          path: test-results/
           if-no-files-found: error
 
   cabi-test:

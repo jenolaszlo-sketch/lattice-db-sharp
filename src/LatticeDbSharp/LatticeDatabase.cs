@@ -835,6 +835,236 @@ public sealed class LatticeDatabase : IDisposable
         return NativeMethods.CdcTrim(handle.DangerousGetHandle(), out removed);
     }
 
+    #region Public CDC API (S03)
+
+    /// <summary>
+    /// Enrolls this database for CDC (change data capture) with the given history identity.
+    /// The history is a caller-chosen 16-byte identity that anchors all future CDC tokens.
+    /// </summary>
+    /// <param name="history">The 16-byte history identity.</param>
+    /// <exception cref="LatticeCdcException">Enrollment failed (e.g. already enrolled, gap detected).</exception>
+    /// <exception cref="InvalidOperationException">The database is closed or closing.</exception>
+    public void EnrollCdc(Guid history)
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(closed, this);
+            if (closeStarted)
+                throw new InvalidOperationException("Database close has started.");
+        }
+
+        var historyBytes = history.ToByteArray();
+        var code = CdcEnroll(historyBytes);
+        if (code != 0)
+            NativeCdcErrorMap.ThrowIfFailed(code, "cdc/enroll");
+    }
+
+    /// <summary>
+    /// Enrolls this database for CDC with a new random history identity.
+    /// </summary>
+    /// <returns>The assigned <see cref="Guid"/> history identity.</returns>
+    public Guid EnrollCdc()
+    {
+        var history = Guid.NewGuid();
+        EnrollCdc(history);
+        return history;
+    }
+
+    /// <summary>
+    /// Gets the CDC status for this database, reporting enrollment state,
+    /// retention policy, sequence bounds, and the history identity.
+    /// </summary>
+    /// <returns>A <see cref="LatticeCdcStatus"/> record.</returns>
+    /// <exception cref="LatticeCdcException">The status call failed.</exception>
+    /// <exception cref="InvalidOperationException">The database is closed or closing.</exception>
+    public LatticeCdcStatus GetCdcStatus()
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(closed, this);
+            if (closeStarted)
+                throw new InvalidOperationException("Database close has started.");
+        }
+
+        var statusBytes = new byte[56];
+        var code = CdcStatus(statusBytes);
+        if (code != 0)
+            NativeCdcErrorMap.ThrowIfFailed(code, "cdc/status");
+        return LatticeCdcStatus.FromBytes(statusBytes);
+    }
+
+    /// <summary>
+    /// Gets the greatest CDC anchor at or before the specified sequence number,
+    /// or the latest anchor when <see cref="ulong.MaxValue"/> is supplied.
+    /// </summary>
+    /// <param name="atOrBefore">The maximum sequence to search, or <see cref="ulong.MaxValue"/> for the latest.</param>
+    /// <returns>The matching <see cref="LatticeCdcAnchor"/>.</returns>
+    /// <exception cref="LatticeCdcException">No anchor was found (LatticeCdcError.None) or the position is below the retained floor (LatticeCdcError.Gap).</exception>
+    /// <exception cref="InvalidOperationException">The database is closed or closing.</exception>
+    public LatticeCdcAnchor GetCdcAnchor(ulong atOrBefore = ulong.MaxValue)
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(closed, this);
+            if (closeStarted)
+                throw new InvalidOperationException("Database close has started.");
+        }
+
+        var anchorBytes = new byte[89];
+        var code = CdcAnchor(atOrBefore, anchorBytes);
+        if (code == 2) // NONE
+            throw new LatticeCdcException(LatticeCdcError.None, "cdc/anchor", code, "No anchor found at or before the specified position.");
+        if (code == -5) // GAP
+            throw new LatticeCdcException(LatticeCdcError.Gap, "cdc/anchor", code, "The requested position is below the retained floor.");
+        if (code != 0)
+            NativeCdcErrorMap.ThrowIfFailed(code, "cdc/anchor");
+        return LatticeCdcAnchor.FromBytes(anchorBytes);
+    }
+
+    /// <summary>
+    /// Audits the retained CDC anchor chain: coverage, predecessor links, event
+    /// recomputation, genesis, and any unanchored prefix. Throws on the first
+    /// inconsistency found.
+    /// </summary>
+    /// <exception cref="LatticeCdcException">The audit detected a gap or corruption.</exception>
+    /// <exception cref="InvalidOperationException">The database is closed or closing.</exception>
+    public void AuditCdc()
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(closed, this);
+            if (closeStarted)
+                throw new InvalidOperationException("Database close has started.");
+        }
+
+        var code = CdcAudit();
+        if (code != 0)
+            NativeCdcErrorMap.ThrowIfFailed(code, "cdc/audit");
+    }
+
+    /// <summary>
+    /// Verifies a CDC token against this database's history without reading events.
+    /// Verifies identity, enrollment, retention, and anchor consistency.
+    /// </summary>
+    /// <param name="token">The token to verify.</param>
+    /// <exception cref="LatticeCdcException">Verification failed (mismatch, history, position, etc.).</exception>
+    /// <exception cref="ArgumentNullException">The token is null.</exception>
+    /// <exception cref="InvalidOperationException">The database is closed or closing.</exception>
+    public void VerifyCdcToken(LatticeCdcToken token)
+    {
+        ArgumentNullException.ThrowIfNull(token);
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(closed, this);
+            if (closeStarted)
+                throw new InvalidOperationException("Database close has started.");
+        }
+
+        var code = CdcVerify(token.ToRawBytes());
+        if (code != 0)
+            NativeCdcErrorMap.ThrowIfFailed(code, "cdc/verify");
+    }
+
+    /// <summary>
+    /// Reads one complete committed transaction after the verified boundary.
+    /// Returns the raw event bytes and the anchor that precedes them.
+    /// </summary>
+    /// <param name="token">The verified read boundary token.</param>
+    /// <param name="maxEvents">Maximum events per transaction (1..65536).</param>
+    /// <returns>
+    /// A tuple of the preceding anchor bytes (89) and event bytes.
+    /// Returns <c>null</c> for the anchor and empty events when the tail is reached (EMPTY).
+    /// </returns>
+    /// <exception cref="LatticeCdcException">Read failed (gap, size, mismatch, etc.).</exception>
+    /// <exception cref="ArgumentNullException">The token is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">maxEvents is outside 1..65536.</exception>
+    /// <exception cref="InvalidOperationException">The database is closed or closing.</exception>
+    public (LatticeCdcAnchor? Anchor, byte[] Events) ReadCdc(LatticeCdcToken token, ulong maxEvents = 4096)
+    {
+        ArgumentNullException.ThrowIfNull(token);
+        if (maxEvents is < 1 or > 65536)
+            throw new ArgumentOutOfRangeException(nameof(maxEvents), maxEvents, "maxEvents must be 1..65536.");
+
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(closed, this);
+            if (closeStarted)
+                throw new InvalidOperationException("Database close has started.");
+        }
+
+        // Start with a reasonable buffer; grow if the native code reports SIZE.
+        var capacity = 4096UL;
+        var dst = new byte[capacity];
+        var rawToken = token.ToRawBytes();
+
+        while (true)
+        {
+            var code = CdcRead(rawToken, maxEvents, dst, capacity, out var used);
+            if (code == 0) // OK — transaction read
+            {
+                var anchorBytes = new byte[89];
+                Array.Copy(dst, 0, anchorBytes, 0, 89);
+                var anchor = LatticeCdcAnchor.FromBytes(anchorBytes);
+                var eventLength = (int)(used - 89);
+                var events = new byte[eventLength];
+                Array.Copy(dst, 89, events, 0, eventLength);
+                return (anchor, events);
+            }
+            if (code == 1) // EMPTY — validated tail
+            {
+                return (null, Array.Empty<byte>());
+            }
+            if (code == -7 && capacity < 67108864) // SIZE — buffer too small, grow
+            {
+                capacity = Math.Min(capacity * 4, 67108864UL);
+                dst = new byte[capacity];
+                continue;
+            }
+            NativeCdcErrorMap.ThrowIfFailed(code, "cdc/read");
+            throw new LatticeCdcException(LatticeCdcError.Protocol, "cdc/read", code);
+        }
+    }
+
+    /// <summary>
+    /// Applies the registered CDC retention policy in full now.
+    /// </summary>
+    /// <returns>The number of events removed.</returns>
+    /// <exception cref="LatticeCdcException">Trim failed (e.g. write transaction is open).</exception>
+    /// <exception cref="InvalidOperationException">The database is closed or closing.</exception>
+    public ulong TrimCdc()
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(closed, this);
+            if (closeStarted)
+                throw new InvalidOperationException("Database close has started.");
+        }
+
+        var code = CdcTrim(out var removed);
+        if (code != 0)
+            NativeCdcErrorMap.ThrowIfFailed(code, "cdc/trim");
+        return removed;
+    }
+
+    /// <summary>
+    /// Creates a CDC origin token for the given history. This is the starting
+    /// position for reading all committed changes from the beginning.
+    /// </summary>
+    /// <param name="history">The 16-byte history identity (must match the enrolled history).</param>
+    /// <returns>A <see cref="LatticeCdcToken"/> at the origin position.</returns>
+    public static LatticeCdcToken CreateCdcOriginToken(Guid history) => LatticeCdcToken.Origin(history);
+
+    /// <summary>
+    /// Creates a CDC anchor token from a previously retrieved anchor.
+    /// </summary>
+    /// <param name="history">The 16-byte history identity.</param>
+    /// <param name="anchor">The anchor to build the token from.</param>
+    /// <returns>A <see cref="LatticeCdcToken"/> at the anchor position.</returns>
+    public static LatticeCdcToken CreateCdcAnchorToken(Guid history, LatticeCdcAnchor anchor) =>
+        LatticeCdcToken.FromAnchor(history, anchor);
+
+    #endregion
+
     private LatticeTransaction BeginTransaction(LatticeTransactionMode mode)
     {
         lock (gate)

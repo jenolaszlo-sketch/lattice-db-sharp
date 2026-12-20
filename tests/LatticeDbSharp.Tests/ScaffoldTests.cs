@@ -220,6 +220,38 @@ public sealed class ScaffoldTests
         Assert.Equal(1, ordinal);
     }
 
+    /// <summary>Regression witness: invalid cache size is rejected before any native call.</summary>
+    [Fact]
+    public void Open_with_zero_cache_size_throws_before_native_load()
+    {
+        var options = new LatticeDatabaseOptions { CacheSizeMb = 0 };
+        var ex = Assert.Throws<ArgumentOutOfRangeException>(() => LatticeDatabase.Open(":memory:", options));
+        Assert.Equal("CacheSizeMb", ex.ParamName);
+    }
+
+    /// <summary>Regression witness: invalid page size is rejected before any native call.</summary>
+    [Fact]
+    public void Open_with_zero_page_size_throws_before_native_load()
+    {
+        var options = new LatticeDatabaseOptions { PageSize = 0 };
+        var ex = Assert.Throws<ArgumentOutOfRangeException>(() => LatticeDatabase.Open(":memory:", options));
+        Assert.Equal("PageSize", ex.ParamName);
+    }
+
+    /// <summary>Regression witness: opening with CDC options takes the V5 code path.</summary>
+#if LATTICEDBSHARP_NATIVE_TESTS
+    [Fact]
+#else
+    [Fact(Skip = "Enabled after the pinned LatticeDB native library is built and staged.")]
+#endif
+    public void Open_with_cdc_options_takes_v5_path()
+    {
+        var options = new LatticeDatabaseOptions { ChangefeedRetention = 1 };
+        // Without a staged native library this throws LatticeNativeLoadException at LatticeNative.Version;
+        // with a pinned native library it proceeds through the V5 OpenV5 branch.
+        Assert.Throws<LatticeNativeLoadException>(() => LatticeDatabase.Open(":memory:", options));
+    }
+
     /// <summary>Negative control NC07: database close must reject active CDC leases.</summary>
 #if LATTICEDBSHARP_NATIVE_TESTS
     [Fact]

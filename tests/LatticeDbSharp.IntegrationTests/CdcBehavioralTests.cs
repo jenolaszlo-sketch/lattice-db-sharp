@@ -349,4 +349,20 @@ public sealed class CdcBehavioralTests
             lease.Dispose();
         }
     }
+
+    /// <summary>Regression witness: opening with CDC options exercises the V5 open path.</summary>
+#if LATTICEDBSHARP_NATIVE_TESTS
+    [Fact]
+#else
+    [Fact(Skip = "Enabled after the pinned LatticeDB native library is built and staged.")]
+#endif
+    public void Open_with_cdc_options_exercises_v5_open_path()
+    {
+        var options = new LatticeDatabaseOptions { ChangefeedRetention = 1 };
+        using var db = LatticeDatabase.OpenMemory(options);
+        var history = db.EnrollCdc();
+        Assert.NotEqual(Guid.Empty, history);
+        var status = db.GetCdcStatus();
+        Assert.True(status.TrackingEnrolled);
+    }
 }

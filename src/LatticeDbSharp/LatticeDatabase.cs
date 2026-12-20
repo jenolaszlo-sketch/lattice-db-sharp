@@ -54,20 +54,48 @@ public sealed class LatticeDatabase : IDisposable
         _ = LatticeNative.Version;
         NativeErrorCode error;
         nint nativeHandle;
-        try
+
+        // Use OpenV5 when CDC options are specified; otherwise OpenV4 is sufficient.
+        var useV5 = effectiveOptions.ChangefeedRetention != 0 || effectiveOptions.SyncMode != 0
+            || effectiveOptions.FullFsync != 0 || effectiveOptions.VectorMetric != 0
+            || effectiveOptions.VectorM != 0 || effectiveOptions.VectorEfConstruction != 0;
+
+        if (useV5)
         {
-            error = NativeMethods.OpenV4(normalizedPath, in nativeOptions, out nativeHandle);
+            var nativeOptionsV5 = effectiveOptions.ToNativeV5();
+            try
+            {
+                error = NativeMethods.OpenV5(normalizedPath, in nativeOptionsV5, out nativeHandle);
+            }
+            catch (Exception exception) when (
+                exception is DllNotFoundException or
+                BadImageFormatException or
+                EntryPointNotFoundException)
+            {
+                throw new LatticeNativeLoadException(
+                    $"Unable to open LatticeDB {LatticeNative.PinnedVersion}. " +
+                    $"{NativeLibraryResolver.DescribeSearch()}.",
+                    exception);
+            }
         }
-        catch (Exception exception) when (
-            exception is DllNotFoundException or
-            BadImageFormatException or
-            EntryPointNotFoundException)
+        else
         {
-            throw new LatticeNativeLoadException(
-                $"Unable to open LatticeDB {LatticeNative.PinnedVersion}. " +
-                $"{NativeLibraryResolver.DescribeSearch()}.",
-                exception);
+            try
+            {
+                error = NativeMethods.OpenV4(normalizedPath, in nativeOptions, out nativeHandle);
+            }
+            catch (Exception exception) when (
+                exception is DllNotFoundException or
+                BadImageFormatException or
+                EntryPointNotFoundException)
+            {
+                throw new LatticeNativeLoadException(
+                    $"Unable to open LatticeDB {LatticeNative.PinnedVersion}. " +
+                    $"{NativeLibraryResolver.DescribeSearch()}.",
+                    exception);
+            }
         }
+
         NativeError.ThrowIfFailed(error, "database/open");
         if (nativeHandle == nint.Zero)
         {

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    LATTICEDBSHARP-CDC-S03-G03-NATIVE-BOUNDARY-ROOT-CAUSE-INVESTIGATION-01
+    Deliverable D12 host project. Diagnostic instrumentation only: this
+    project is NOT part of the product, is excluded from qualification, and
+    exists solely to execute the managed/native differential witness against
+    a staged native library identified by LATTICEDBSHARP_NATIVE_LIBRARY.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/LatticeDbSharp/LatticeDbSharp.csproj" />
+  </ItemGroup>
+</Project>

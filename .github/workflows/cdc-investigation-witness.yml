@@ -1,0 +1,199 @@
+name: CDC enrollment boundary investigation witness
+
+# LATTICEDBSHARP-CDC-S03-G03-NATIVE-BOUNDARY-ROOT-CAUSE-INVESTIGATION-01
+#
+# Bounded hosted confirmation (Phase G): runs the standalone public C ABI
+# witness (D09) and the managed/native differential witness (D12) against the
+# pinned native dependency on the registered platform matrix.
+#
+# This is an INVESTIGATION workflow. It produces diagnostic evidence only;
+# it is not a qualification workflow and its results are not G03 evidence
+# for the governing S03 binaries. No artifact from this workflow is admitted
+# as qualification evidence.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - commission/latticedbsharp-cdc-s03-g03-native-boundary-root-cause-investigation-01
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cdc-investigation-witness-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  WITNESS_DIR: docs/evidence/LATTICEDBSHARP-CDC-S03-G03-NATIVE-BOUNDARY-ROOT-CAUSE-INVESTIGATION-01/witness
+
+jobs:
+  witness-linux-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Verify pinned upstream contract
+        shell: pwsh
+        run: ./eng/Verify-UpstreamManifest.ps1 -VerifyRemote
+      - name: Install verified Zig toolchain
+        id: zig
+        shell: pwsh
+        run: |
+          $directory = ./eng/Install-Zig.ps1 -RuntimeIdentifier linux-x64
+          "directory=$directory" >> $env:GITHUB_OUTPUT
+      - name: Build pinned native library (managed-cdc profile)
+        id: native
+        shell: pwsh
+        run: |
+          $library = ./eng/Build-Native.ps1 -RuntimeIdentifier linux-x64 -ZigDirectory '${{ steps.zig.outputs.directory }}'
+          "library=$library" >> $env:GITHUB_OUTPUT
+      - name: Compile C ABI witness
+        shell: pwsh
+        run: |
+          & '${{ steps.zig.outputs.directory }}/zig' cc -target x86_64-linux-gnu `
+            -I native/include `
+            '$env:WITNESS_DIR/cdc_abi_witness.c' `
+            -o cdc_abi_witness-linux-x64
+          if ($LASTEXITCODE -ne 0) { throw 'C ABI witness failed to compile (linux-x64).' }
+      - name: Run C ABI witness
+        shell: pwsh
+        env:
+          LD_LIBRARY_PATH: ${{ github.workspace }}/native/staging/linux-x64
+        run: |
+          ./cdc_abi_witness-linux-x64 '${{ steps.native.outputs.library }}' | Tee-Object cdc-witness-linux-x64.log
+          if ($LASTEXITCODE -ne 0) { throw 'C ABI witness reported failed expectations (linux-x64).' }
+          $log = Get-Content cdc-witness-linux-x64.log -Raw
+          if ($log -notmatch 'observed in-memory enrollment code: -16') {
+            throw 'F-01 signature (-16 on in-memory enrollment) not reproduced (linux-x64).'
+          }
+      - name: Run managed differential witness
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
+        run: |
+          dotnet run --project '$env:WITNESS_DIR/managed-differential.csproj' -c Release | Tee-Object managed-witness-linux-x64.log
+          if ($LASTEXITCODE -ne 0) { throw 'Managed differential witness reported failed expectations (linux-x64).' }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cdc-investigation-witness-linux-x64
+          path: |
+            cdc-witness-linux-x64.log
+            managed-witness-linux-x64.log
+          if-no-files-found: error
+
+  witness-windows-x64:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Verify pinned upstream contract
+        shell: pwsh
+        run: ./eng/Verify-UpstreamManifest.ps1 -VerifyRemote
+      - name: Install verified Zig toolchain
+        id: zig
+        shell: pwsh
+        run: |
+          $directory = ./eng/Install-Zig.ps1 -RuntimeIdentifier win-x64
+          "directory=$directory" >> $env:GITHUB_OUTPUT
+      - name: Build pinned native library (managed-cdc profile)
+        id: native
+        shell: pwsh
+        run: |
+          $library = ./eng/Build-Native.ps1 -RuntimeIdentifier win-x64 -ZigDirectory '${{ steps.zig.outputs.directory }}'
+          "library=$library" >> $env:GITHUB_OUTPUT
+      - name: Compile C ABI witness
+        shell: pwsh
+        run: |
+          & '${{ steps.zig.outputs.directory }}/zig' cc -target x86_64-windows-gnu `
+            -I native/include `
+            '$env:WITNESS_DIR/cdc_abi_witness.c' `
+            -o cdc_abi_witness-win-x64.exe
+          if ($LASTEXITCODE -ne 0) { throw 'C ABI witness failed to compile (win-x64).' }
+      - name: Run C ABI witness
+        shell: pwsh
+        run: |
+          ./cdc_abi_witness-win-x64.exe '${{ steps.native.outputs.library }}' | Tee-Object cdc-witness-win-x64.log
+          if ($LASTEXITCODE -ne 0) { throw 'C ABI witness reported failed expectations (win-x64).' }
+          $log = Get-Content cdc-witness-win-x64.log -Raw
+          if ($log -notmatch 'observed in-memory enrollment code: -16') {
+            throw 'F-01 signature (-16 on in-memory enrollment) not reproduced (win-x64).'
+          }
+      - name: Run managed differential witness
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
+        run: |
+          dotnet run --project '$env:WITNESS_DIR/managed-differential.csproj' -c Release | Tee-Object managed-witness-win-x64.log
+          if ($LASTEXITCODE -ne 0) { throw 'Managed differential witness reported failed expectations (win-x64).' }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cdc-investigation-witness-win-x64
+          path: |
+            cdc-witness-win-x64.log
+            managed-witness-win-x64.log
+          if-no-files-found: error
+
+  witness-macos-arm64:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Verify pinned upstream contract
+        shell: pwsh
+        run: ./eng/Verify-UpstreamManifest.ps1 -VerifyRemote
+      - name: Install verified Zig toolchain
+        id: zig
+        shell: pwsh
+        run: |
+          $directory = ./eng/Install-Zig.ps1 -RuntimeIdentifier osx-arm64
+          "directory=$directory" >> $env:GITHUB_OUTPUT
+      - name: Build pinned native library (managed-cdc profile)
+        id: native
+        shell: pwsh
+        run: |
+          $library = ./eng/Build-Native.ps1 -RuntimeIdentifier osx-arm64 -ZigDirectory '${{ steps.zig.outputs.directory }}'
+          "library=$library" >> $env:GITHUB_OUTPUT
+      - name: Compile C ABI witness
+        shell: pwsh
+        run: |
+          & '${{ steps.zig.outputs.directory }}/zig' cc -target aarch64-macos `
+            -I native/include `
+            '$env:WITNESS_DIR/cdc_abi_witness.c' `
+            -o cdc_abi_witness-osx-arm64
+          if ($LASTEXITCODE -ne 0) { throw 'C ABI witness failed to compile (osx-arm64).' }
+          codesign --sign - --force --timestamp=none cdc_abi_witness-osx-arm64
+      - name: Run C ABI witness
+        shell: pwsh
+        env:
+          DYLD_LIBRARY_PATH: ${{ github.workspace }}/native/staging/osx-arm64
+        run: |
+          ./cdc_abi_witness-osx-arm64 '${{ steps.native.outputs.library }}' | Tee-Object cdc-witness-osx-arm64.log
+          if ($LASTEXITCODE -ne 0) { throw 'C ABI witness reported failed expectations (osx-arm64).' }
+          $log = Get-Content cdc-witness-osx-arm64.log -Raw
+          if ($log -notmatch 'observed in-memory enrollment code: -16') {
+            throw 'F-01 signature (-16 on in-memory enrollment) not reproduced (osx-arm64).'
+          }
+      - name: Run managed differential witness
+        shell: pwsh
+        env:
+          LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
+        run: |
+          dotnet run --project '$env:WITNESS_DIR/managed-differential.csproj' -c Release | Tee-Object managed-witness-osx-arm64.log
+          if ($LASTEXITCODE -ne 0) { throw 'Managed differential witness reported failed expectations (osx-arm64).' }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cdc-investigation-witness-osx-arm64
+          path: |
+            cdc-witness-osx-arm64.log
+            managed-witness-osx-arm64.log
+          if-no-files-found: error

@@ -246,7 +246,7 @@ public sealed class ScaffoldTests
 #endif
     public void Open_with_cdc_options_takes_v5_path()
     {
-        var options = new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 };
+        var options = new LatticeDatabaseOptions { ChangefeedRetention = 1 };
         // Without a staged native library this throws LatticeNativeLoadException at LatticeNative.Version;
         // with a pinned native library it proceeds through the V5 OpenV5 branch.
         Assert.Throws<LatticeNativeLoadException>(() => LatticeDatabase.Open(":memory:", options));
@@ -260,7 +260,7 @@ public sealed class ScaffoldTests
 #endif
     public void Nc07_database_close_rejects_active_cdc_lease()
     {
-        using var database = LatticeDatabase.Open(":memory:", new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
+        using var database = LatticeDatabase.Open(":memory:", new LatticeDatabaseOptions { ChangefeedRetention = 1 });
         using var lease = database.AcquireCdcLease();
 
         var closeException = Assert.Throws<InvalidOperationException>(() => database.Close());
@@ -291,7 +291,7 @@ public sealed class ScaffoldTests
 #endif
     public void Nc07_acquire_release_lease_balances_counter()
     {
-        using var database = LatticeDatabase.Open(":memory:", new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
+        using var database = LatticeDatabase.Open(":memory:", new LatticeDatabaseOptions { ChangefeedRetention = 1 });
         using var lease1 = database.AcquireCdcLease();
         using var lease2 = database.AcquireCdcLease();
 
@@ -317,7 +317,7 @@ public sealed class ScaffoldTests
 #endif
     public void Nc07_lease_protects_during_cdc_operation()
     {
-        using var database = LatticeDatabase.Open(":memory:", new LatticeDatabaseOptions { ChangefeedRetention = 0, SyncMode = 1 });
+        using var database = LatticeDatabase.Open(":memory:", new LatticeDatabaseOptions { ChangefeedRetention = 1 });
         using var lease = database.AcquireCdcLease();
 
         // While a CDC lease is active, the database cannot be closed

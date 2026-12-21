@@ -31,7 +31,11 @@ public sealed class ScaffoldTests
         Assert.Equal("684fd053c11a349ed283dcec2f459540e1c9cfb7", LatticeNative.PinnedCommit);
     }
 
+#if LATTICEDBSHARP_NATIVE_TESTS
+    [Fact(Skip = "Resolver is pre-initialized in native-enabled runs; missing-library diagnostics are only testable in isolation.")]
+#else
     [Fact]
+#endif
     public void Missing_explicit_native_library_has_actionable_diagnostics()
     {
         const string variable = "LATTICEDBSHARP_NATIVE_LIBRARY";

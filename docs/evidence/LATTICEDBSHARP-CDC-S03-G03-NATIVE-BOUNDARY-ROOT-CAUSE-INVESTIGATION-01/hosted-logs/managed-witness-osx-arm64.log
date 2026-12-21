@@ -1,0 +1,19 @@
+native library: /Users/runner/work/lattice-db-sharp/lattice-db-sharp/native/staging/osx-arm64/liblattice.dylib
+LatticeNative.PinnedCommit = 684fd053c11a349ed283dcec2f459540e1c9cfb7
+PASS M0 native library available
+PASS M0 CDC capabilities available
+M1 EnrollCdc(file) succeeded
+PASS M1 file-backed enrollment succeeds
+M1 status retention=1 tracking=True anchors=True lastSeq=2
+PASS M1 status reports tracking enrolled
+PASS M1 status reports anchors enrolled
+PASS M1 status reports last_sequence > 0
+PASS M1 status history matches enrolled identity
+M2 EnrollCdc(:memory:) threw NativeCdcException: cdc/enroll: Protocol
+PASS M2 in-memory enrollment fails
+PASS M2 failure is PROTOCOL (-16) (message 'cdc/enroll: Protocol')
+PASS F-02 public API leaks internal NativeCdcException (not LatticeCdcException)
+M3 EnrollCdc(:memory:, default retention) threw NativeCdcException: cdc/enroll: Disabled
+PASS M3 retention-off enrollment is DISABLED (-3)
+
+=== managed differential witness summary: 0 failure(s) ===

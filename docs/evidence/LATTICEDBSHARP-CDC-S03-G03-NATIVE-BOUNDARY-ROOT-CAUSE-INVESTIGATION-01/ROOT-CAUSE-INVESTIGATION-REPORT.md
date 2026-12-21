@@ -305,4 +305,24 @@ Confidence: **high** — reproducible locally (two independent witnesses), consi
 
 ## Run register addendum (Phase G execution)
 
-To be completed from the hosted witness campaign on this branch (run IDs, per-platform witness logs, artifact hashes). See `WITNESS-RUN-REGISTER.md` when present.
+**Hosted witness campaign — COMPLETED, all cells admitted:**
+
+| Run | Head SHA | linux-x64 | win-x64 | macos-arm64 |
+|---|---|---|---|---|
+| `50695809755` | `a8852be` | infra failure (workflow env-expansion defect) | infra failure | infra failure |
+| `50702737089` | `a912b6b` | C ABI witness PASS; managed step infra failure (csproj path) | C ABI witness PASS; managed step infra failure | C ABI witness PASS; managed step infra failure |
+| **`50706661225`** | **`a69bf07`** | **C ABI witness PASS + managed differential PASS** | **C ABI witness PASS + managed differential PASS** | **C ABI witness PASS + managed differential PASS** |
+
+Run `50706661225` (workflow `cdc-investigation-witness.yml`): all 3 jobs `success`.
+
+Per-platform witness results (sealed logs in `hosted-logs/`):
+
+| Platform | C ABI: file-backed enroll | C ABI: in-memory enroll (F-01 signature) | Managed: file-backed enroll | Managed: in-memory enroll | F-02 observed |
+|---|---|---|---|---|---|
+| linux-x64 | **rc=0 SUCCESS** | **rc=-16 reproduced** | SUCCESS | `cdc/enroll: Protocol` | yes |
+| win-x64 | **rc=0 SUCCESS** | **rc=-16 reproduced** | SUCCESS | `cdc/enroll: Protocol` | yes |
+| osx-arm64 | **rc=0 SUCCESS** | **rc=-16 reproduced** | SUCCESS | `cdc/enroll: Protocol` | yes |
+
+Every mandatory Phase G cell executed against the pinned artifact `684fd053…` (provenance pipeline verified per job). Infrastructure failures in runs `50695809755`/`50702737089` are classified as investigation-workflow defects (env expansion, csproj path), corrected in-commit; they are distinguished from behavioral outcomes and do not affect the terminal disposition.
+
+**D17 complete: the differential result is uniform across the registered platform matrix — native and managed behave identically; placement (in-memory vs file-backed) is the sole discriminator.**

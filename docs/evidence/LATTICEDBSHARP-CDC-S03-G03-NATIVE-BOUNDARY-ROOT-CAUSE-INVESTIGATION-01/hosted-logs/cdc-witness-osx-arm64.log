@@ -1,0 +1,29 @@
+W0 cdc_info rc=0 bits=0x7f
+PASS W0 cdc_info returns OK
+PASS W0 all 7 capability bits reported
+W1 open_v5(file) rc=0 (ok)
+PASS W1 file-backed V5 open succeeds
+W1 cdc_enroll(file) rc=0
+PASS W1 file-backed enrollment succeeds (rc==0)
+W4 cdc_enroll(file, foreign) rc=-11
+PASS W4 foreign identity refused (rc!=0)
+PASS W5 begin succeeds
+PASS W5 node_create succeeds
+PASS W5 commit succeeds
+W5 cdc_status rc=0 retention_mode=1 tracking=1 anchors=1 last_seq=2
+PASS W5 cdc_status returns OK
+PASS W5 status reports tracking enrolled
+PASS W5 status reports anchors enrolled
+PASS W5 status reports last_sequence > 0
+W1 lattice_close rc=0
+PASS W1 close succeeds
+W2 open_v5(:memory:) rc=0
+PASS W2 in-memory V5 open succeeds
+W2 cdc_enroll(:memory:) rc=-16  <-- F-01 observation
+PASS W2 in-memory enrollment fails (rc!=0)
+W2 observed in-memory enrollment code: -16
+PASS W3 in-memory V5 open (default retention) succeeds
+W3 cdc_enroll(:memory:, retention=default) rc=-3
+PASS W3 retention-off enrollment is DISABLED (-3)
+
+=== witness summary: 0 failure(s) ===

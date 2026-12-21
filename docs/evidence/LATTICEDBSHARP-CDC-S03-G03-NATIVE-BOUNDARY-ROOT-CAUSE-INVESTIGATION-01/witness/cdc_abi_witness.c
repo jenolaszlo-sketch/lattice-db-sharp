@@ -13,18 +13,33 @@
  *   W4: file-backed re-enroll with a foreign history          => expect refusal.
  *   W5: on W1's enrolled database: create node, commit, status, anchor.
  *
- * Loads the qualified native library at runtime (LoadLibraryA/GetProcAddress),
- * mirroring the managed P/Invoke path: no import library, no build-time link.
+ * Loads the qualified native library at runtime (LoadLibraryA/GetProcAddress
+ * on Windows, dlopen/dlsym elsewhere), mirroring the managed P/Invoke path:
+ * no import library, no build-time link. Portable across the registered
+ * matrix (linux-x64, win-x64, osx-arm64).
  *
  * Exit code 0 = every expectation held; 1 = expectation violated.
- * Windows only in this form (LoadLibrary); the hosted matrix runs the
- * dlopen variant per platform.
  */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#ifdef _WIN32
 #include <windows.h>
+static void* portable_open(const char* path) { return (void*)LoadLibraryA(path); }
+static void* portable_sym(void* lib, const char* name) {
+    return (void*)GetProcAddress((HMODULE)lib, name);
+}
+static void portable_close_lib(void* lib) { (void)lib; }
+static unsigned long portable_last_error(void) { return GetLastError(); }
+#else
+#include <dlfcn.h>
+static void* portable_open(const char* path) { return dlopen(path, RTLD_NOW | RTLD_LOCAL); }
+static void* portable_sym(void* lib, const char* name) { return dlsym(lib, name); }
+static void portable_close_lib(void* lib) { if (lib) dlclose(lib); }
+static unsigned long portable_last_error(void) { return 0; }
+#endif
 
 typedef int (*cdc_info_fn)(unsigned long long* bits, unsigned char* build_id);
 typedef int (*cdc_enroll_fn)(void* db, const unsigned char* history);
@@ -52,7 +67,7 @@ static error_message_fn error_message;
 static int failures = 0;
 
 static void* must_proc(const char* name) {
-    void* p = (void*)GetProcAddress((HMODULE)g_lib, name);
+    void* p = portable_sym(g_lib, name);
     if (!p) {
         printf("FATAL: export missing: %s\n", name);
         exit(2);
@@ -61,9 +76,9 @@ static void* must_proc(const char* name) {
 }
 
 static void load_library(const char* path) {
-    g_lib = LoadLibraryA(path);
+    g_lib = portable_open(path);
     if (!g_lib) {
-        printf("FATAL: cannot load %s (GetLastError=%lu)\n", path, GetLastError());
+        printf("FATAL: cannot load %s (last-error=%lu)\n", path, portable_last_error());
         exit(2);
     }
     cdc_info = (cdc_info_fn)must_proc("lattice_cdc_info_v1");
@@ -146,9 +161,15 @@ static void expect(const char* label, int condition) {
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        printf("usage: cdc_abi_witness <path-to-lattice.dll>\n");
+        printf("usage: cdc_abi_witness <path-to-native-library>\n");
         return 2;
     }
+    /* Defensive cleanup so a reused machine cannot inject a pre-enrolled
+     * database with a foreign history (enrollment would then fail with
+     * corrupt -11 instead of exercising the intended scenarios). */
+    remove("witness_file.ltdb");
+    remove("witness_file.ltdb-wal");
+    remove("witness_file.ltdb-journal");
     load_library(argv[1]);
 
     /* --- Capability discovery (documented step 1) --- */

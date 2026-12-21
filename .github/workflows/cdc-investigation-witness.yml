@@ -56,7 +56,7 @@ jobs:
         run: |
           & '${{ steps.zig.outputs.directory }}/zig' cc -target x86_64-linux-gnu `
             -I native/include `
-            '$env:WITNESS_DIR/cdc_abi_witness.c' `
+            "$env:WITNESS_DIR/cdc_abi_witness.c" `
             -o cdc_abi_witness-linux-x64
           if ($LASTEXITCODE -ne 0) { throw 'C ABI witness failed to compile (linux-x64).' }
       - name: Run C ABI witness
@@ -75,7 +75,7 @@ jobs:
         env:
           LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
         run: |
-          dotnet run --project '$env:WITNESS_DIR/managed-differential.csproj' -c Release | Tee-Object managed-witness-linux-x64.log
+          dotnet run --project "$env:WITNESS_DIR/managed-differential.csproj" -c Release | Tee-Object managed-witness-linux-x64.log
           if ($LASTEXITCODE -ne 0) { throw 'Managed differential witness reported failed expectations (linux-x64).' }
       - uses: actions/upload-artifact@v6
         with:
@@ -113,7 +113,7 @@ jobs:
         run: |
           & '${{ steps.zig.outputs.directory }}/zig' cc -target x86_64-windows-gnu `
             -I native/include `
-            '$env:WITNESS_DIR/cdc_abi_witness.c' `
+            "$env:WITNESS_DIR/cdc_abi_witness.c" `
             -o cdc_abi_witness-win-x64.exe
           if ($LASTEXITCODE -ne 0) { throw 'C ABI witness failed to compile (win-x64).' }
       - name: Run C ABI witness
@@ -130,7 +130,7 @@ jobs:
         env:
           LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
         run: |
-          dotnet run --project '$env:WITNESS_DIR/managed-differential.csproj' -c Release | Tee-Object managed-witness-win-x64.log
+          dotnet run --project "$env:WITNESS_DIR/managed-differential.csproj" -c Release | Tee-Object managed-witness-win-x64.log
           if ($LASTEXITCODE -ne 0) { throw 'Managed differential witness reported failed expectations (win-x64).' }
       - uses: actions/upload-artifact@v6
         with:
@@ -168,7 +168,7 @@ jobs:
         run: |
           & '${{ steps.zig.outputs.directory }}/zig' cc -target aarch64-macos `
             -I native/include `
-            '$env:WITNESS_DIR/cdc_abi_witness.c' `
+            "$env:WITNESS_DIR/cdc_abi_witness.c" `
             -o cdc_abi_witness-osx-arm64
           if ($LASTEXITCODE -ne 0) { throw 'C ABI witness failed to compile (osx-arm64).' }
           codesign --sign - --force --timestamp=none cdc_abi_witness-osx-arm64
@@ -188,7 +188,7 @@ jobs:
         env:
           LATTICEDBSHARP_NATIVE_LIBRARY: ${{ steps.native.outputs.library }}
         run: |
-          dotnet run --project '$env:WITNESS_DIR/managed-differential.csproj' -c Release | Tee-Object managed-witness-osx-arm64.log
+          dotnet run --project "$env:WITNESS_DIR/managed-differential.csproj" -c Release | Tee-Object managed-witness-osx-arm64.log
           if ($LASTEXITCODE -ne 0) { throw 'Managed differential witness reported failed expectations (osx-arm64).' }
       - uses: actions/upload-artifact@v6
         with:

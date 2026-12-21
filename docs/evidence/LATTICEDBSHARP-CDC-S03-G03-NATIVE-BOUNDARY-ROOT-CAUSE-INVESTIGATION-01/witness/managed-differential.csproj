@@ -14,6 +14,6 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../src/LatticeDbSharp/LatticeDbSharp.csproj" />
+    <ProjectReference Include="../../../../src/LatticeDbSharp/LatticeDbSharp.csproj" />
   </ItemGroup>
 </Project>

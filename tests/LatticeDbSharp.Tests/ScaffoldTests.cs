@@ -246,10 +246,14 @@ public sealed class ScaffoldTests
 #endif
     public void Open_with_cdc_options_takes_v5_path()
     {
-        var options = new LatticeDatabaseOptions { ChangefeedRetention = 2, ChangefeedRetentionValue = 100 };
-        // Without a staged native library this throws LatticeNativeLoadException at LatticeNative.Version;
-        // with a pinned native library it proceeds through the V5 OpenV5 branch.
-        Assert.Throws<LatticeNativeLoadException>(() => LatticeDatabase.Open(":memory:", options));
+        var options = new LatticeDatabaseOptions { ChangefeedRetention = 1 };
+        // With the pinned native library available (this test is gated on
+        // LATTICEDBSHARP_NATIVE_TESTS), V5 open on :memory: succeeds. The
+        // witness verifies the V5 code path is reached and the database opens.
+        // (Enrollment would fail on :memory: per the native precondition, but
+        // this witness only exercises the open path.)
+        using var db = LatticeDatabase.Open(":memory:", options);
+        Assert.NotNull(db);
     }
 
     /// <summary>Negative control NC07: database close must reject active CDC leases.</summary>

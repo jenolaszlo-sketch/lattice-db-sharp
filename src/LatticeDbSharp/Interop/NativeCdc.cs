@@ -203,30 +203,19 @@ internal static class NativeCdcErrorMap
         };
     }
 
+    /// <summary>
+    /// Throws the public <see cref="LatticeCdcException"/> when <paramref name="code"/> is a CDC error.
+    /// The native error code and operation identity are preserved in the public exception.
+    /// </summary>
     internal static void ThrowIfFailed(int code, string operation)
     {
         if (code == 0) return; // OK
-        if (code == 1) throw new NativeCdcException(NativeCdcError.Empty, operation, code, "Read reached validated tail (EMPTY).");
-        if (code == 2) throw new NativeCdcException(NativeCdcError.None, operation, code, "Anchor not found (NONE).");
-        throw new NativeCdcException(Map(code), operation, code);
+        if (code == 1) throw new LatticeCdcException(LatticeCdcError.Empty, operation, code, "Read reached validated tail (EMPTY).");
+        if (code == 2) throw new LatticeCdcException(LatticeCdcError.None, operation, code, "Anchor not found (NONE).");
+        // NativeCdcError and LatticeCdcError share identical numeric values (verified against
+        // the native CDC result-code domain). The cast preserves the native error classification.
+        throw new LatticeCdcException((LatticeCdcError)Map(code), operation, code);
     }
 }
-
-/// <summary>Exception for native CDC interop failures.</summary>
-internal sealed class NativeCdcException : Exception
-{
-    internal NativeCdcError Error { get; }
-    internal string Operation { get; }
-    internal int NativeCode { get; }
-
-    internal NativeCdcException(NativeCdcError error, string operation, int? nativeCode, string? message = null, Exception? inner = null)
-        : base(message ?? $"{operation}: {error}", inner)
-    {
-        Error = error;
-        Operation = operation;
-        NativeCode = nativeCode.GetValueOrDefault();
-    }
-}
-
 
 

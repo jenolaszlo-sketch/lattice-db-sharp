@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    LATTICEDBSHARP-CDC-S03-G03-MANAGED-BOUNDARY-INDEPENDENT-ASSURANCE-01
+    Independent assurance witness. Diagnostic/evidence code ONLY.
+    Not part of the qualified test suite. References the public LatticeDbSharp
+    API from an external-consumer perspective.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>IndependentWitness</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="C:\Users\Laszlos\source\repos\LatticeDBSharp\src\LatticeDbSharp\LatticeDbSharp.csproj" />
+  </ItemGroup>
+</Project>

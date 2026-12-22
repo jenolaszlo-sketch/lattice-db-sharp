@@ -169,6 +169,92 @@ LatticeDbSharp does not enlist in `System.Transactions.Transaction.Current`. The
 pinned engine exposes no prepare or two-phase-commit contract, so ambient
 enlistment would imply guarantees the binding cannot make.
 
+## Change data capture (CDC)
+
+LatticeDbSharp exposes the pinned LatticeDB change-data-capture (CDC) bridge:
+enroll a database with a durable history identity, then read complete committed
+transactions behind independently verifiable anchors.
+
+### Configuration boundary
+
+CDC enrollment requires a **file-backed** database under the pinned native
+revision. The native bridge persists the enrollment identity and anchors in the
+database write-ahead log, so an in-memory database cannot hold them.
+
+- In-memory databases remain **fully supported** for queries, transactions,
+  vectors, and full-text search. Only CDC *enrollment* is unsupported against an
+  in-memory database.
+- Calling `EnrollCdc` on an in-memory database is rejected by the native bridge.
+  Under the current pinned native revision this surfaces as a
+  `LatticeCdcException` with `Error == LatticeCdcError.Protocol` and
+  `NativeCode == -16`. A more precise native diagnostic is under upstream
+  reconciliation, so treat the raw number as subject to change and branch on
+  `LatticeCdcError` rather than the code.
+
+### Creating and reopening
+
+Create a new file-backed database with `Create = true`, then enroll:
+
+```csharp
+using LatticeDbSharp;
+
+using var db = LatticeDatabase.Open(
+    "changes.ltdb",
+    new LatticeDatabaseOptions
+    {
+        Create = true,
+        ChangefeedRetention = (byte)LatticeCdcRetention.All,
+    });
+
+Guid history = db.EnrollCdc();
+LatticeCdcStatus status = db.GetCdcStatus();
+// status.TrackingEnrolled == true; status.History == history
+```
+
+Reopen an existing database **without** `Create`, so an existing file is never
+silently recreated and the enrolled history and anchors persist:
+
+```csharp
+using var db = LatticeDatabase.Open(
+    "changes.ltdb",
+    new LatticeDatabaseOptions
+    {
+        ChangefeedRetention = (byte)LatticeCdcRetention.All,
+    });
+
+LatticeCdcStatus status = db.GetCdcStatus();
+// status.TrackingEnrolled == true; status.History matches the enrolled identity
+```
+
+### Exception contract
+
+Failed managed CDC operations surface through the public `LatticeCdcException`,
+which carries the managed classification (`Error`), the originating operation
+(`Operation`), and the raw native code (`NativeCode`):
+
+```csharp
+using var db = LatticeDatabase.OpenMemory(
+    new LatticeDatabaseOptions { ChangefeedRetention = (byte)LatticeCdcRetention.All });
+
+try
+{
+    db.EnrollCdc(); // unsupported against an in-memory database
+}
+catch (LatticeCdcException ex)
+{
+    // ex.Error       -> LatticeCdcError (e.g. Protocol under the current native revision)
+    // ex.Operation   -> originating operation, e.g. "cdc/enroll"
+    // ex.NativeCode  -> raw native code (-16 under the current native revision)
+}
+```
+
+### Persistence scope
+
+CDC enrollment and committed change activity survive database close and reopen
+across process boundaries. LatticeDbSharp does not claim power-loss durability,
+checkpoint recovery, or arbitrary crash recovery for CDC state beyond the
+qualified process-interruption scope.
+
 ## Durability and recovery
 
 Ordinary process-interruption recovery is qualified. Subsequent investigation

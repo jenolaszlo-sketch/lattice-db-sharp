@@ -873,6 +873,15 @@ public sealed class LatticeDatabase : IDisposable
     /// Enrolls this database for CDC (change data capture) with the given history identity.
     /// The history is a caller-chosen 16-byte identity that anchors all future CDC tokens.
     /// </summary>
+    /// <remarks>
+    /// Enrollment requires a file-backed database under the pinned native revision: the enrollment
+    /// identity and anchors are persisted in the database write-ahead log. Enrolling an in-memory
+    /// database is unsupported and is rejected by the native bridge; under the current native
+    /// revision this surfaces as <see cref="LatticeCdcError.Protocol"/> (native code -16), which is
+    /// subject to upstream reconciliation. In-memory databases remain supported for all other
+    /// operations. Create a new file-backed database with <c>Create = true</c>; reopen an existing
+    /// one without <c>Create</c> so it is never silently recreated.
+    /// </remarks>
     /// <param name="history">The 16-byte history identity.</param>
     /// <exception cref="LatticeCdcException">Enrollment failed (e.g. already enrolled, gap detected).</exception>
     /// <exception cref="InvalidOperationException">The database is closed or closing.</exception>

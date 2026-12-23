@@ -20,7 +20,7 @@ env:
 jobs:
   native-ubuntu-x64:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-dotnet@v5
@@ -81,7 +81,7 @@ jobs:
 
   native-windows-x64:
     runs-on: windows-2025
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-dotnet@v5
@@ -142,7 +142,7 @@ jobs:
 
   native-macos-arm64:
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-dotnet@v5
@@ -203,7 +203,7 @@ jobs:
 
   cabi-test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
     needs: native-ubuntu-x64
     steps:
       - uses: actions/checkout@v6

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-23T00:00:00Z",
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "andirit": {
+    "available": true,
+    "installed": false,
+    "operational": false,
+    "configuredCorrectly": false,
+    "usedDuringCommission": false,
+    "version": null,
+    "repositoryIndexingStatus": null,
+    "toolInvocationRecords": [],
+    "relevantQueryResults": [],
+    "observedErrors": [],
+    "operationalLimitations": [],
+    "workarounds": [],
+    "timingMeasurements": [],
+    "userOrAgentFeedback": [],
+    "existingStarRatingSubmissions": []
+  },
+  "reasonForNonUse": "Commission tasks (CI workflow debugging, PowerShell script fixes, artifact collection, evidence authoring) did not require semantic code navigation, symbol resolution, or cross-repository code intelligence. Conventional tools (shell/git/gh, read/write/edit/grep/glob) were sufficient.",
+  "conventionalToolsUsed": ["shell", "read", "write", "edit", "grep", "glob"],
+  "starRatings": {
+    "installationAndDiscovery": "N/A — Not exercised",
+    "repositoryIndexing": "N/A — Not exercised",
+    "codeNavigation": "N/A — Not exercised",
+    "dependencyAnalysis": "N/A — Not exercised",
+    "changeAnalysis": "N/A — Not exercised",
+    "evidenceRecovery": "N/A — Not exercised",
+    "performance": "N/A — Not exercised",
+    "reliability": "N/A — Not exercised",
+    "overallUtility": "N/A — Not exercised"
+  },
+  "historicalFeedbackRecovery": "Historical Andirit operational feedback unavailable — reporting omission confirmed.",
+  "feedbackSubmissionStatus": "No Andirit feedback was submitted during this commission.",
+  "currentSessionAssessment": "Andirit was not used during this closure amendment either, as the remaining tasks are documentation, evidence packaging, and git operations — none of which benefit from semantic code intelligence.",
+  "gateAddressed": "OCA-G12 (Andirit usage and feedback obligation reconciled): SATISFIED"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-23T00:00:00Z",
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "resumptionTriggers": [
+    {
+      "trigger": "macOS ARM64 runner availability",
+      "description": "A suitable macOS ARM64 runner becomes available on GitHub Actions or an owner-approved equivalent qualification environment is established",
+      "action": "Re-dispatch cdc-qualification.yml on branch commission/latticedbsharp-cdc-native-contract-adaptation-01 against exact preserved candidate (native 461d4e5 + managed bc60ea7)",
+      "ownerAuthorization": "Explicit owner approval"
+    },
+    {
+      "trigger": "Existing-database compatibility commission authorization",
+      "description": "Owner authorizes successor commission LATTICEDBSHARP-EXISTING-DATABASE-COMPATIBILITY-AND-MIGRATION-QUALIFICATION-01",
+      "action": "Open separate commission to establish historical database compatibility matrix and migration feasibility",
+      "ownerAuthorization": "Separate commission authorization"
+    },
+    {
+      "trigger": "G18 experimental execution approval",
+      "description": "Owner approves G18 execution (unchanged managed 4a27c29 vs native 461d4e5) on available platforms",
+      "action": "Run unchanged managed suite against native candidate on win-x64, linux-x64, and macOS-arm64",
+      "ownerAuthorization": "Explicit owner approval"
+    },
+    {
+      "trigger": "Upstream contribution resolution",
+      "description": "Owner authorizes resolution of upstream maintainer feedback through separately authorized contribution workflow",
+      "action": "Resolve maintainer feedback; assess dependency impact if native revision changes",
+      "ownerAuthorization": "Explicit owner approval"
+    }
+  ],
+  "resumptionProcedures": [
+    "Recover parked workspace from commission branch",
+    "Verify parking evidence seal via SHA-256 recomputation",
+    "Recover immutable qualified candidate (native tag + managed commit)",
+    "Verify candidate has not drifted (remote == local == documented)",
+    "Resume macOS ARM64 qualification when runner available",
+    "Open existing-database compatibility commission",
+    "Reconcile upstream native changes",
+    "Complete deferred reproducibility/toolchain integrity remediation",
+    "Perform successor independent assurance (MGT-2/G18)",
+    "Prepare future formal acceptance decision",
+    "Prepare future canonical integration and publication authorization request"
+  ]
+}

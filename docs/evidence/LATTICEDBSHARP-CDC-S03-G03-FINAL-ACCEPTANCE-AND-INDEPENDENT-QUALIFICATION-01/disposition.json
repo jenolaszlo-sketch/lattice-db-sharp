@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-23T00:00:00Z",
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "technicalDisposition": "B",
+  "dispositionName": "Partial Independent Qualification",
+  "administrativeDisposition": "P1",
+  "dispositionName": "Controlled Parking Authorized",
+  "justification": "Substantial independent qualification established on Windows and Linux (zero failures across 160+ test executions); macOS ARM64 infrastructure-blocked; G18 not executed; existing-database compatibility not established",
+  "platformResults": {
+    "ubuntu-x64": "PASS — 69 integration + 22 unit, 0 failed",
+    "windows-x64": "PASS — 69 integration + 22 unit, 0 failed",
+    "macos-arm64": "BLOCKED — Runner never allocated",
+    "cabi-test": "PASS — 69 tests, 0 failed"
+  },
+  "nativeCandidate": "461d4e5b1b2f4ffe40026e836589932d6994a627",
+  "managedCandidate": "bc60ea7e10d16a4df6efce0803b52b8cbefb2d8b",
+  "formalAcceptance": {
+    "s03": "Withheld",
+    "g03": "Withheld",
+    "reason": "MGT-2/G18 not established"
+  },
+  "canonicalIntegration": {
+    "authorized": false,
+    "reason": "MGT-2/G18 not established; NOT AUTHORIZED"
+  },
+  "publication": {
+    "authorized": false,
+    "reason": "NOT AUTHORIZED"
+  },
+  "outstandingObligationsCount": 10,
+  "safeToPark": true
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-23T00:00:00Z",
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "parkingDisposition": "P1",
+  "parkingReason": "Controlled Parking Authorized — all closure obligations satisfied, evidence preserved, commission independently resumable",
+  "parkingSafety": {
+    "dependsOnActiveSession": false,
+    "dependsOnUncommittedChanges": false,
+    "dependsOnUndocumentedDirectory": false,
+    "dependsOnTemporaryBuild": false,
+    "dependsOnUnpushedCommit": false,
+    "dependsOnUnrecordedEnvVar": false,
+    "dependsOnExpiringArtifact": false,
+    "dependsOnConversationAvailability": false
+  },
+  "candidatePreserved": {
+    "nativeRevision": "461d4e5b1b2f4ffe40026e836589932d6994a627",
+    "managedRevision": "bc60ea7e10d16a4df6efce0803b52b8cbefb2d8b",
+    "remoteVerifiedIdentical": true,
+    "remoteRevision": "029d6d54a415cfd981e42c2ea4521238f1b8fc9b"
+  },
+  "evidencePreserved": {
+    "ocaDocuments": 18,
+    "machineReadableRecords": 10,
+    "hostedRunArtifacts": 2,
+    "testResultFiles": 5
+  },
+  "outstandingObligationsCount": 10,
+  "resumptionTriggers": [
+    "macOS ARM64 runner availability on GitHub Actions",
+    "Separate commission authorization for existing-database compatibility",
+    "Owner approval for G18 experimental execution"
+  ],
+  "safeToCloseSession": true,
+  "activeExecutionDependentOnSession": false
+}

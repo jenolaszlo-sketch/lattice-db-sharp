@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-23T00:00:00Z",
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "technicalDisposition": "B",
+  "dispositionReason": "Partial Independent Qualification — substantial qualification established on Windows and Linux; macOS ARM64 infrastructure-blocked; G18 not executed; existing-database compatibility not established",
+  "administrativeDisposition": "P1",
+  "administrativeReason": "Controlled Parking Authorized — all closure obligations satisfied, evidence preserved, commission independently resumable",
+  "dimensions": {
+    "nativeIndependentQualification": "A — Preserved",
+    "nativeF03": "CLOSED",
+    "managedMGT1Adaptation": "ESTABLISHED",
+    "managedMGT3ProductionBoundary": "PRESERVED",
+    "windowsX64Qualification": "PASS",
+    "linuxX64Qualification": "PASS",
+    "macosArm64Qualification": "BLOCKED",
+    "cabiQualification": "PASS",
+    "nativeManagedPairing": "Verified within demonstrated scope",
+    "nativeReferenceReproducibility": "Evidence-derived",
+    "zigToolchainIntegrity": "Evidence-derived",
+    "mgt2G18FullQualification": "PENDING",
+    "existingDatabaseCompatibility": "NOT ESTABLISHED",
+    "migrationQualification": "NOT ESTABLISHED",
+    "reverseMigrationFeasibility": "NOT ESTABLISHED",
+    "upstreamAcceptance": "Evidence-derived",
+    "formalS03Acceptance": "Withheld",
+    "formalG03Acceptance": "Withheld",
+    "canonicalIntegrationEligibility": "Not established",
+    "canonicalIntegrationAuthorization": "NOT AUTHORIZED",
+    "publicationReadiness": "NOT ESTABLISHED"
+  },
+  "testSummary": {
+    "ubuntuX64": { "integration": { "passed": 69, "failed": 0 }, "unit": { "passed": 22, "failed": 0 } },
+    "windowsX64": { "integration": { "passed": 69, "failed": 0 }, "unit": { "passed": 22, "failed": 0 } },
+    "cabiTest": { "passed": 69, "failed": 0 },
+    "macosArm64": { "integration": null, "unit": null, "cabi": null, "reason": "Runner never allocated" }
+  },
+  "formalAcceptance": {
+    "s03Acceptance": "Withheld",
+    "g03Acceptance": "Withheld",
+    "reason": "MGT-2/G18 not established"
+  },
+  "canonicalIntegration": {
+    "eligibility": "Not established",
+    "authorization": "NOT AUTHORIZED"
+  },
+  "publication": {
+    "readiness": "NOT ESTABLISHED",
+    "authorization": "NOT AUTHORIZED"
+  }
+}

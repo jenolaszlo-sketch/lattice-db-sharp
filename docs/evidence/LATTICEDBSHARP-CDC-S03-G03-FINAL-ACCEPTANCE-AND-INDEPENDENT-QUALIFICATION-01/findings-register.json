@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-23T00:00:00Z",
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "findings": [
+    {
+      "id": "OCA-F-01",
+      "type": "Infrastructure blocker",
+      "severity": "Medium",
+      "description": "macOS ARM64 hosted runner never allocated across 8+ workflow dispatches",
+      "affectedCandidate": "Native 461d4e5 + Managed bc60ea7",
+      "affectedPlatform": "osx-arm64",
+      "closureStatus": "OPEN"
+    },
+    {
+      "id": "OCA-F-02",
+      "type": "Qualification coverage gap",
+      "severity": "Medium",
+      "description": "G18 experimental execution not performed (unchanged managed 4a27c29 vs native 461d4e5)",
+      "affectedCandidate": "Managed 4a27c29 + Native 461d4e5",
+      "affectedPlatform": "All platforms",
+      "closureStatus": "OPEN"
+    },
+    {
+      "id": "OCA-F-03",
+      "type": "Qualification coverage gap",
+      "severity": "Medium",
+      "description": "Linux x64 and macOS arm64 runtime artifact identity not independently verified locally",
+      "affectedCandidate": "Native 461d4e5 + Managed bc60ea7",
+      "affectedPlatform": "linux-x64, osx-arm64",
+      "closureStatus": "OPEN"
+    },
+    {
+      "id": "OCA-F-04",
+      "type": "Tooling integrity finding",
+      "severity": "Informational",
+      "description": "Zig download integrity confirmed via pinned SHA-256 verification before extraction",
+      "affectedCandidate": "Native toolchain",
+      "affectedPlatform": "All platforms",
+      "closureStatus": "DOCUMENTED"
+    },
+    {
+      "id": "OCA-F-05",
+      "type": "Binary non-reproducibility",
+      "severity": "Low",
+      "description": "Local win-x64 build hash differs from hosted artifact (same inputs, different host)",
+      "affectedCandidate": "Native 461d4e5",
+      "affectedPlatform": "win-x64",
+      "closureStatus": "DOCUMENTED"
+    },
+    {
+      "id": "OCA-F-06",
+      "type": "Native-dependent unit tests skipped",
+      "severity": "Low",
+      "description": "5 unit tests require native library staging",
+      "affectedCandidate": "Native 461d4e5 + Managed bc60ea7",
+      "affectedPlatform": "win-x64",
+      "closureStatus": "DOCUMENTED"
+    }
+  ],
+  "classificationSummary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 3,
+    "low": 2,
+    "informational": 1
+  },
+  "acceptanceBlockingFindings": ["OCA-F-01", "OCA-F-02", "OCA-F-03"],
+  "nonBlockingObservations": ["OCA-F-04", "OCA-F-05", "OCA-F-06"]
+}

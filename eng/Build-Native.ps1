@@ -113,7 +113,11 @@ if (-not (Test-Path -LiteralPath (Join-Path $sourceDirectory '.git'))) {
     }
 
     New-Item -ItemType Directory -Path (Split-Path -Parent $sourceDirectory) -Force | Out-Null
-    & git clone --branch $manifest.reference --depth 1 $manifest.repository $sourceDirectory | Out-Host
+    $cloneRef = $manifest.reference
+    if ($cloneRef -match '^refs/tags/(.+)$') {
+        $cloneRef = $matches[1]
+    }
+    & git clone --branch $cloneRef --depth 1 $manifest.repository $sourceDirectory | Out-Host
     if ($LASTEXITCODE -ne 0) {
         throw 'Unable to clone the pinned LatticeDB source.'
     }

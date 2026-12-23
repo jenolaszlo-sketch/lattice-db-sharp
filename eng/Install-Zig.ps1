@@ -36,8 +36,8 @@ try {
     Write-Host "Downloading Zig $($manifest.version) for $RuntimeIdentifier..."
     $curlName = if ($IsWindows) { 'curl.exe' } else { 'curl' }
     $curl = (Get-Command $curlName -ErrorAction Stop).Source
-    & $curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 --max-time 600 `
-        --show-error --silent --output $archivePath $platform.url
+    & $curl --fail --location --retry 15 --retry-all-errors --retry-delay 10 --connect-timeout 30 --max-time 180 `
+        --continue-at - --show-error --silent --output $archivePath $platform.url
     if ($LASTEXITCODE -ne 0) {
         throw "Unable to download Zig from '$($platform.url)'."
     }

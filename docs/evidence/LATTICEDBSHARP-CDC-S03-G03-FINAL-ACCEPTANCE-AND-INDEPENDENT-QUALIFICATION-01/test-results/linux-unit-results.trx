@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9ddf5ccb-5a93-421e-973f-c8939342f804" name="@ip-10-0-138-248 2026-12-23 22:22:15" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-23T22:22:15.7709954+00:00" queuing="2026-12-23T22:22:15.7709955+00:00" start="2026-12-23T22:22:15.3028633+00:00" finish="2026-12-23T22:22:15.8157722+00:00" />
+  <TestSettings name="default" id="eee6ef47-0ea3-43a8-91fa-e20f7564b84b">
+    <Deployment runDeploymentRoot="_ip-10-0-138-248_2026-12-23_22_22_15" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4247a8ef-f4e1-4a1f-907f-c7937a3f2494" testId="70ba85da-82bd-ab3e-ca68-3ef0bee8cc75" testName="LatticeDbSharp.Tests.ScaffoldTests.Native_recursive_pointer_overflow_is_reported_as_invalid_data" computerName="ip-10-0-138-248" duration="00:00:00.0034097" startTime="2026-12-23T22:22:15.6980745+00:00" endTime="2026-12-23T22:22:15.6980879+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4247a8ef-f4e1-4a1f-907f-c7937a3f2494" />
+    <UnitTestResult executionId="44eba06b-feae-4c69-a3c1-88ef820f72fd" testId="4bd45da3-dd1f-6898-62bb-7844cacd67d9" testName="SafeHandleOwnershipTests.SafeHandle_OwnsHandleTrue_Dispose_Calls_ReleaseHandle" computerName="ip-10-0-138-248" duration="00:00:00.0002294" startTime="2026-12-23T22:22:15.7012276+00:00" endTime="2026-12-23T22:22:15.7012277+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44eba06b-feae-4c69-a3c1-88ef820f72fd" />
+    <UnitTestResult executionId="4ca8d118-a4e0-4dcb-af8a-81a421810fe3" testId="f699824a-a2c4-7186-1f5a-4b4796e3d5e0" testName="SafeHandleOwnershipTests.SafeHandle_OwnsHandleFalse_Dispose_DoesNotCall_ReleaseHandle" computerName="ip-10-0-138-248" duration="00:00:00.0049346" startTime="2026-12-23T22:22:15.7002779+00:00" endTime="2026-12-23T22:22:15.7002781+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4ca8d118-a4e0-4dcb-af8a-81a421810fe3" />
+    <UnitTestResult executionId="d2327837-de51-4cd3-a6b5-640440508aa3" testId="d07b6373-1cca-9d3a-fb6c-95876c5db72f" testName="LatticeDbSharp.Tests.ScaffoldTests.Rows_support_ordinal_access_without_losing_name_lookup" computerName="ip-10-0-138-248" duration="00:00:00.0021418" startTime="2026-12-23T22:22:15.7672134+00:00" endTime="2026-12-23T22:22:15.7672135+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2327837-de51-4cd3-a6b5-640440508aa3" />
+    <UnitTestResult executionId="01b3ccf9-3225-4267-9335-c6443e6f1203" testId="c506a894-b83f-0d83-f432-19442350d687" testName="LatticeDbSharp.Tests.ScaffoldTests.Nc07_lease_protects_during_cdc_operation" computerName="ip-10-0-138-248" duration="00:00:00.0003912" startTime="2026-12-23T22:22:15.7484483+00:00" endTime="2026-12-23T22:22:15.7484484+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01b3ccf9-3225-4267-9335-c6443e6f1203" />
+    <UnitTestResult executionId="94aaa5b3-297d-44ba-b74d-dc0bb8765b0a" testId="4f8127b3-8250-750c-b2a4-1e8833cdb652" testName="LatticeDbSharp.Tests.ScaffoldTests.Native_diagnostics_expose_the_same_pinned_contract" computerName="ip-10-0-138-248" duration="00:00:00.0000820" startTime="2026-12-23T22:22:15.7701221+00:00" endTime="2026-12-23T22:22:15.7701222+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94aaa5b3-297d-44ba-b74d-dc0bb8765b0a" />
+    <UnitTestResult executionId="f322c356-2b60-4efb-bd29-c5b8b7110801" testId="923a6ee6-3fdf-5df2-da78-57cb8c3370cb" testName="LatticeDbSharp.Tests.ScaffoldTests.Values_define_equality_for_every_shape_and_ordered_collections" computerName="ip-10-0-138-248" duration="00:00:00.0006502" startTime="2026-12-23T22:22:15.7685650+00:00" endTime="2026-12-23T22:22:15.7685651+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f322c356-2b60-4efb-bd29-c5b8b7110801" />
+    <UnitTestResult executionId="d46fd357-0b50-4181-9f90-3b913d50c656" testId="14cb0bd0-36d9-4734-b0f3-8f6975a9c507" testName="LatticeDbSharp.Tests.ScaffoldTests.Nc07_acquire_release_lease_balances_counter" computerName="ip-10-0-138-248" duration="00:00:00.0072456" startTime="2026-12-23T22:22:15.7065154+00:00" endTime="2026-12-23T22:22:15.7065154+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d46fd357-0b50-4181-9f90-3b913d50c656" />
+    <UnitTestResult executionId="fc255b02-dab4-4a92-b917-1457f76f7f81" testId="9dbe7063-c86c-165f-86f2-1812873ae1e8" testName="LatticeDbSharp.Tests.ScaffoldTests.Recursive_value_decoder_rejects_oversized_native_lengths_before_dereferencing" computerName="ip-10-0-138-248" duration="00:00:00.0024732" startTime="2026-12-23T22:22:15.7472503+00:00" endTime="2026-12-23T22:22:15.7472506+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fc255b02-dab4-4a92-b917-1457f76f7f81" />
+    <UnitTestResult executionId="fb33815b-7235-4aaf-8c8e-73b34a0deb99" testId="2d0585dd-c057-4f80-754a-83f0047efaad" testName="LatticeDbSharp.Tests.ScaffoldTests.Open_with_zero_cache_size_throws_before_native_load" computerName="ip-10-0-138-248" duration="00:00:00.0001983" startTime="2026-12-23T22:22:15.7646471+00:00" endTime="2026-12-23T22:22:15.7646472+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb33815b-7235-4aaf-8c8e-73b34a0deb99" />
+    <UnitTestResult executionId="a128b859-15ec-4e03-9d57-aa2d7482d5da" testId="4fad941b-d256-f950-17cf-c9b228bd9192" testName="SafeHandleOwnershipTests.SafeHandle_OwnsHandleTrue_Dispose_Twice_Calls_ReleaseHandle_Once" computerName="ip-10-0-138-248" duration="00:00:00.0001256" startTime="2026-12-23T22:22:15.7013857+00:00" endTime="2026-12-23T22:22:15.7013857+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a128b859-15ec-4e03-9d57-aa2d7482d5da" />
+    <UnitTestResult executionId="cb48e1a5-e801-45b4-9c88-32bcaabb8222" testId="1d154fd3-ea4f-d014-5ea5-7ccad8b903e1" testName="LatticeDbSharp.Tests.ScaffoldTests.Managed_binding_assembly_has_the_expected_identity" computerName="ip-10-0-138-248" duration="00:00:00.0006901" startTime="2026-12-23T22:22:15.7013987+00:00" endTime="2026-12-23T22:22:15.7013988+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb48e1a5-e801-45b4-9c88-32bcaabb8222" />
+    <UnitTestResult executionId="25fbf96f-3ee0-4981-808f-81c4d671bc8f" testId="04d23dbd-2757-b719-080e-2a2b3aa77e76" testName="LatticeDbSharp.Tests.ScaffoldTests.Nc07_database_close_rejects_active_cdc_lease" computerName="ip-10-0-138-248" duration="00:00:00.0004962" startTime="2026-12-23T22:22:15.7160490+00:00" endTime="2026-12-23T22:22:15.7160491+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="25fbf96f-3ee0-4981-808f-81c4d671bc8f" />
+    <UnitTestResult executionId="79f793b8-38a0-408e-973e-ba88e6396a9c" testId="d6f1c419-651c-259d-5f87-3fb369b71f96" testName="LatticeDbSharp.Tests.ScaffoldTests.Values_use_structural_equality_for_nested_data_and_order_independent_maps" computerName="ip-10-0-138-248" duration="00:00:00.0082891" startTime="2026-12-23T22:22:15.7154962+00:00" endTime="2026-12-23T22:22:15.7154963+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79f793b8-38a0-408e-973e-ba88e6396a9c" />
+    <UnitTestResult executionId="89dfc3ec-017e-4b7c-8578-8f9bca8002ab" testId="8bd95296-5f4b-fec1-3dcc-5130be094847" testName="LatticeDbSharp.Tests.ScaffoldTests.Recursive_value_builder_enforces_depth_and_allocation_limits" computerName="ip-10-0-138-248" duration="00:00:00.0421706" startTime="2026-12-23T22:22:15.7643713+00:00" endTime="2026-12-23T22:22:15.7643715+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="89dfc3ec-017e-4b7c-8578-8f9bca8002ab" />
+    <UnitTestResult executionId="ff3b340a-7ec1-4abc-b44e-fe256dd7f1f9" testId="a78ba1d2-8b66-a586-50ce-bcbee19a9079" testName="LatticeDbSharp.Tests.ScaffoldTests.Nc07_database_close_succeeds_without_active_lease" computerName="ip-10-0-138-248" duration="00:00:00.0004320" startTime="2026-12-23T22:22:15.7474225+00:00" endTime="2026-12-23T22:22:15.7474226+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff3b340a-7ec1-4abc-b44e-fe256dd7f1f9" />
+    <UnitTestResult executionId="ce1a643c-5dfc-4076-958a-054e0f18c0c3" testId="21c27d88-849b-4adc-cc34-86ca8a8fa8d5" testName="LatticeDbSharp.Tests.ScaffoldTests.Native_label_decoder_rejects_a_successful_null_output" computerName="ip-10-0-138-248" duration="00:00:00.0003370" startTime="2026-12-23T22:22:15.7700343+00:00" endTime="2026-12-23T22:22:15.7700345+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce1a643c-5dfc-4076-958a-054e0f18c0c3" />
+    <UnitTestResult executionId="7d5862d2-675f-416d-93e8-beef0fcb1909" testId="d2668262-e0a1-a244-bea0-da0cc1e1d7cc" testName="LatticeDbSharp.Tests.ScaffoldTests.Missing_explicit_native_library_has_actionable_diagnostics" computerName="ip-10-0-138-248" duration="00:00:00.0010000" startTime="2026-12-23T22:22:15.7483397+00:00" endTime="2026-12-23T22:22:15.7483398+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7d5862d2-675f-416d-93e8-beef0fcb1909">
+      <Output>
+        <ErrorInfo>
+          <Message>Resolver is pre-initialized in native-enabled runs; missing-library diagnostics are only testable in isolation.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3cd8f139-8ae1-4d5f-8374-cea15404ed0f" testId="5fada8b0-ffd5-ae32-6989-5d9de306e6b2" testName="LatticeDbSharp.Tests.ScaffoldTests.Byte_and_vector_accessors_do_not_expose_backing_storage" computerName="ip-10-0-138-248" duration="00:00:00.0024284" startTime="2026-12-23T22:22:15.7484889+00:00" endTime="2026-12-23T22:22:15.7484890+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cd8f139-8ae1-4d5f-8374-cea15404ed0f" />
+    <UnitTestResult executionId="c4b24ea6-b1c7-4b94-b182-bfe369bdbecb" testId="27ef1f65-d8d8-513f-6a06-7b57f1e850f5" testName="LatticeDbSharp.Tests.ScaffoldTests.Open_with_zero_page_size_throws_before_native_load" computerName="ip-10-0-138-248" duration="00:00:00.0001896" startTime="2026-12-23T22:22:15.7700872+00:00" endTime="2026-12-23T22:22:15.7700872+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4b24ea6-b1c7-4b94-b182-bfe369bdbecb" />
+    <UnitTestResult executionId="6505df1e-307d-410a-9f6a-f631fe63993d" testId="814f8269-621b-1395-744a-29df141be516" testName="LatticeDbSharp.Tests.ScaffoldTests.Managed_binding_assembly_identifies_the_pinned_native_contract" computerName="ip-10-0-138-248" duration="00:00:00.0003019" startTime="2026-12-23T22:22:15.7649934+00:00" endTime="2026-12-23T22:22:15.7649935+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6505df1e-307d-410a-9f6a-f631fe63993d" />
+    <UnitTestResult executionId="07990281-fad9-4764-9084-ab22624d691b" testId="8034c7e4-70e8-c494-197d-36f8c7bf4c87" testName="LatticeDbSharp.Tests.ScaffoldTests.Value_strings_reject_unpaired_utf16_surrogates" computerName="ip-10-0-138-248" duration="00:00:00.0010516" startTime="2026-12-23T22:22:15.7690315+00:00" endTime="2026-12-23T22:22:15.7690316+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="07990281-fad9-4764-9084-ab22624d691b" />
+    <UnitTestResult executionId="6d4f4064-19c5-4657-b83b-792d6264f1ed" testId="6647ea8f-fd7f-b8cb-f630-135ef0a1ef7f" testName="LatticeDbSharp.Tests.ScaffoldTests.Open_with_cdc_options_takes_v5_path" computerName="ip-10-0-138-248" duration="00:00:00.0005130" startTime="2026-12-23T22:22:15.7071124+00:00" endTime="2026-12-23T22:22:15.7071125+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d4f4064-19c5-4657-b83b-792d6264f1ed" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Open_with_zero_page_size_throws_before_native_load" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="27ef1f65-d8d8-513f-6a06-7b57f1e850f5">
+      <Execution id="c4b24ea6-b1c7-4b94-b182-bfe369bdbecb" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Open_with_zero_page_size_throws_before_native_load" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Managed_binding_assembly_identifies_the_pinned_native_contract" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="814f8269-621b-1395-744a-29df141be516">
+      <Execution id="6505df1e-307d-410a-9f6a-f631fe63993d" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Managed_binding_assembly_identifies_the_pinned_native_contract" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Nc07_lease_protects_during_cdc_operation" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="c506a894-b83f-0d83-f432-19442350d687">
+      <Execution id="01b3ccf9-3225-4267-9335-c6443e6f1203" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Nc07_lease_protects_during_cdc_operation" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Recursive_value_builder_enforces_depth_and_allocation_limits" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="8bd95296-5f4b-fec1-3dcc-5130be094847">
+      <Execution id="89dfc3ec-017e-4b7c-8578-8f9bca8002ab" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Recursive_value_builder_enforces_depth_and_allocation_limits" />
+    </UnitTest>
+    <UnitTest name="SafeHandleOwnershipTests.SafeHandle_OwnsHandleTrue_Dispose_Calls_ReleaseHandle" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="4bd45da3-dd1f-6898-62bb-7844cacd67d9">
+      <Execution id="44eba06b-feae-4c69-a3c1-88ef820f72fd" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SafeHandleOwnershipTests" name="SafeHandle_OwnsHandleTrue_Dispose_Calls_ReleaseHandle" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Value_strings_reject_unpaired_utf16_surrogates" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="8034c7e4-70e8-c494-197d-36f8c7bf4c87">
+      <Execution id="07990281-fad9-4764-9084-ab22624d691b" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Value_strings_reject_unpaired_utf16_surrogates" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Nc07_database_close_succeeds_without_active_lease" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="a78ba1d2-8b66-a586-50ce-bcbee19a9079">
+      <Execution id="ff3b340a-7ec1-4abc-b44e-fe256dd7f1f9" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Nc07_database_close_succeeds_without_active_lease" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Missing_explicit_native_library_has_actionable_diagnostics" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="d2668262-e0a1-a244-bea0-da0cc1e1d7cc">
+      <Execution id="7d5862d2-675f-416d-93e8-beef0fcb1909" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Missing_explicit_native_library_has_actionable_diagnostics" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Nc07_database_close_rejects_active_cdc_lease" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="04d23dbd-2757-b719-080e-2a2b3aa77e76">
+      <Execution id="25fbf96f-3ee0-4981-808f-81c4d671bc8f" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Nc07_database_close_rejects_active_cdc_lease" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Managed_binding_assembly_has_the_expected_identity" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="1d154fd3-ea4f-d014-5ea5-7ccad8b903e1">
+      <Execution id="cb48e1a5-e801-45b4-9c88-32bcaabb8222" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Managed_binding_assembly_has_the_expected_identity" />
+    </UnitTest>
+    <UnitTest name="SafeHandleOwnershipTests.SafeHandle_OwnsHandleTrue_Dispose_Twice_Calls_ReleaseHandle_Once" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="4fad941b-d256-f950-17cf-c9b228bd9192">
+      <Execution id="a128b859-15ec-4e03-9d57-aa2d7482d5da" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SafeHandleOwnershipTests" name="SafeHandle_OwnsHandleTrue_Dispose_Twice_Calls_ReleaseHandle_Once" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Native_diagnostics_expose_the_same_pinned_contract" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="4f8127b3-8250-750c-b2a4-1e8833cdb652">
+      <Execution id="94aaa5b3-297d-44ba-b74d-dc0bb8765b0a" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Native_diagnostics_expose_the_same_pinned_contract" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Recursive_value_decoder_rejects_oversized_native_lengths_before_dereferencing" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="9dbe7063-c86c-165f-86f2-1812873ae1e8">
+      <Execution id="fc255b02-dab4-4a92-b917-1457f76f7f81" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Recursive_value_decoder_rejects_oversized_native_lengths_before_dereferencing" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Nc07_acquire_release_lease_balances_counter" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="14cb0bd0-36d9-4734-b0f3-8f6975a9c507">
+      <Execution id="d46fd357-0b50-4181-9f90-3b913d50c656" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Nc07_acquire_release_lease_balances_counter" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Native_recursive_pointer_overflow_is_reported_as_invalid_data" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="70ba85da-82bd-ab3e-ca68-3ef0bee8cc75">
+      <Execution id="4247a8ef-f4e1-4a1f-907f-c7937a3f2494" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Native_recursive_pointer_overflow_is_reported_as_invalid_data" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Byte_and_vector_accessors_do_not_expose_backing_storage" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="5fada8b0-ffd5-ae32-6989-5d9de306e6b2">
+      <Execution id="3cd8f139-8ae1-4d5f-8374-cea15404ed0f" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Byte_and_vector_accessors_do_not_expose_backing_storage" />
+    </UnitTest>
+    <UnitTest name="SafeHandleOwnershipTests.SafeHandle_OwnsHandleFalse_Dispose_DoesNotCall_ReleaseHandle" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="f699824a-a2c4-7186-1f5a-4b4796e3d5e0">
+      <Execution id="4ca8d118-a4e0-4dcb-af8a-81a421810fe3" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SafeHandleOwnershipTests" name="SafeHandle_OwnsHandleFalse_Dispose_DoesNotCall_ReleaseHandle" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Rows_support_ordinal_access_without_losing_name_lookup" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="d07b6373-1cca-9d3a-fb6c-95876c5db72f">
+      <Execution id="d2327837-de51-4cd3-a6b5-640440508aa3" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Rows_support_ordinal_access_without_losing_name_lookup" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Open_with_zero_cache_size_throws_before_native_load" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="2d0585dd-c057-4f80-754a-83f0047efaad">
+      <Execution id="fb33815b-7235-4aaf-8c8e-73b34a0deb99" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Open_with_zero_cache_size_throws_before_native_load" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Values_use_structural_equality_for_nested_data_and_order_independent_maps" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="d6f1c419-651c-259d-5f87-3fb369b71f96">
+      <Execution id="79f793b8-38a0-408e-973e-ba88e6396a9c" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Values_use_structural_equality_for_nested_data_and_order_independent_maps" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Open_with_cdc_options_takes_v5_path" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="6647ea8f-fd7f-b8cb-f630-135ef0a1ef7f">
+      <Execution id="6d4f4064-19c5-4657-b83b-792d6264f1ed" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Open_with_cdc_options_takes_v5_path" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Native_label_decoder_rejects_a_successful_null_output" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="21c27d88-849b-4adc-cc34-86ca8a8fa8d5">
+      <Execution id="ce1a643c-5dfc-4076-958a-054e0f18c0c3" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Native_label_decoder_rejects_a_successful_null_output" />
+    </UnitTest>
+    <UnitTest name="LatticeDbSharp.Tests.ScaffoldTests.Values_define_equality_for_every_shape_and_ordered_collections" storage="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/latticedbsharp.tests/bin/release/net8.0/latticedbsharp.tests.dll" id="923a6ee6-3fdf-5df2-da78-57cb8c3370cb">
+      <Execution id="f322c356-2b60-4efb-bd29-c5b8b7110801" />
+      <TestMethod codeBase="/home/runner/work/lattice-db-sharp/lattice-db-sharp/tests/LatticeDbSharp.Tests/bin/Release/net8.0/LatticeDbSharp.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="LatticeDbSharp.Tests.ScaffoldTests" name="Values_define_equality_for_every_shape_and_ordered_collections" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="70ba85da-82bd-ab3e-ca68-3ef0bee8cc75" executionId="4247a8ef-f4e1-4a1f-907f-c7937a3f2494" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4bd45da3-dd1f-6898-62bb-7844cacd67d9" executionId="44eba06b-feae-4c69-a3c1-88ef820f72fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f699824a-a2c4-7186-1f5a-4b4796e3d5e0" executionId="4ca8d118-a4e0-4dcb-af8a-81a421810fe3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d07b6373-1cca-9d3a-fb6c-95876c5db72f" executionId="d2327837-de51-4cd3-a6b5-640440508aa3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c506a894-b83f-0d83-f432-19442350d687" executionId="01b3ccf9-3225-4267-9335-c6443e6f1203" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f8127b3-8250-750c-b2a4-1e8833cdb652" executionId="94aaa5b3-297d-44ba-b74d-dc0bb8765b0a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="923a6ee6-3fdf-5df2-da78-57cb8c3370cb" executionId="f322c356-2b60-4efb-bd29-c5b8b7110801" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14cb0bd0-36d9-4734-b0f3-8f6975a9c507" executionId="d46fd357-0b50-4181-9f90-3b913d50c656" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9dbe7063-c86c-165f-86f2-1812873ae1e8" executionId="fc255b02-dab4-4a92-b917-1457f76f7f81" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d0585dd-c057-4f80-754a-83f0047efaad" executionId="fb33815b-7235-4aaf-8c8e-73b34a0deb99" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4fad941b-d256-f950-17cf-c9b228bd9192" executionId="a128b859-15ec-4e03-9d57-aa2d7482d5da" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d154fd3-ea4f-d014-5ea5-7ccad8b903e1" executionId="cb48e1a5-e801-45b4-9c88-32bcaabb8222" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="04d23dbd-2757-b719-080e-2a2b3aa77e76" executionId="25fbf96f-3ee0-4981-808f-81c4d671bc8f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6f1c419-651c-259d-5f87-3fb369b71f96" executionId="79f793b8-38a0-408e-973e-ba88e6396a9c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8bd95296-5f4b-fec1-3dcc-5130be094847" executionId="89dfc3ec-017e-4b7c-8578-8f9bca8002ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a78ba1d2-8b66-a586-50ce-bcbee19a9079" executionId="ff3b340a-7ec1-4abc-b44e-fe256dd7f1f9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="21c27d88-849b-4adc-cc34-86ca8a8fa8d5" executionId="ce1a643c-5dfc-4076-958a-054e0f18c0c3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2668262-e0a1-a244-bea0-da0cc1e1d7cc" executionId="7d5862d2-675f-416d-93e8-beef0fcb1909" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5fada8b0-ffd5-ae32-6989-5d9de306e6b2" executionId="3cd8f139-8ae1-4d5f-8374-cea15404ed0f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="27ef1f65-d8d8-513f-6a06-7b57f1e850f5" executionId="c4b24ea6-b1c7-4b94-b182-bfe369bdbecb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="814f8269-621b-1395-744a-29df141be516" executionId="6505df1e-307d-410a-9f6a-f631fe63993d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8034c7e4-70e8-c494-197d-36f8c7bf4c87" executionId="07990281-fad9-4764-9084-ab22624d691b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6647ea8f-fd7f-b8cb-f630-135ef0a1ef7f" executionId="6d4f4064-19c5-4657-b83b-792d6264f1ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="23" executed="22" passed="22" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.04]   Discovering: LatticeDbSharp.Tests
+[xUnit.net 00:00:00.06]   Discovered:  LatticeDbSharp.Tests
+[xUnit.net 00:00:00.06]   Starting:    LatticeDbSharp.Tests
+[xUnit.net 00:00:00.15]       Resolver is pre-initialized in native-enabled runs; missing-library diagnostics are only testable in isolation.
+Test 'LatticeDbSharp.Tests.ScaffoldTests.Missing_explicit_native_library_has_actionable_diagnostics' was skipped in the test run.
+[xUnit.net 00:00:00.17]   Finished:    LatticeDbSharp.Tests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="ip-10-0-138-248" outcome="Warning" timestamp="2026-12-23T22:22:15.7769532+00:00">
+        <Text>[xUnit.net 00:00:00.15]     LatticeDbSharp.Tests.ScaffoldTests.Missing_explicit_native_library_has_actionable_diagnostics [SKIP]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

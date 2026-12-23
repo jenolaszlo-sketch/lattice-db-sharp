@@ -1,0 +1,36 @@
+{
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "commissionId": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "workspace": "D:\\temp\\LDBS-CDC-FAIQ01",
+  "toolkitRegistration": "LATTICEDBSHARP-CDC-S03-G03-NATIVE-COMPATIBILITY-AND-FINAL-QUALIFICATION-01",
+  "toolkitState": "Prepared",
+  "project": "Final S03/G03 native compatibility and qualification commission - exact pairing of independently assured native candidate 461d4e5 and adapted managed candidate bc60ea7",
+  "canonicalRepository": "C:\\Users\\Laszlos\\source\\repos\\LatticeDBSharp",
+  "type": "Consumer",
+  "commencementUtc": "2026-12-23T14:43:00Z",
+  "budget": {
+    "class": "Ordinary",
+    "peakCBytes": 2147483648,
+    "peakDBytes": 10737418240,
+    "physicalBytes": 1073741824,
+    "commitBytes": 1073741824,
+    "maxProcesses": 6,
+    "timeoutSeconds": 7200,
+    "workers": 4
+  },
+  "preflightResult": {
+    "allowed": false,
+    "reason": "Physical RAM headroom",
+    "cFloor": 16106127360,
+    "physicalFreeBytes": 1288560640,
+    "cfreeBytes": 23246880768,
+    "dfreeBytes": 115085586432
+  },
+  "resourceLimitations": [
+    "Only win-x64 native artifact built and tested locally",
+    "Linux and macOS native artifacts from predecessor hosted evidence (independently re-hashed and verified)",
+    "Runtime identity not independently verified for linux-x64 and osx-arm64",
+    "G18 experimental execution not performed"
+  ],
+  "sanctionedHostedExecution": "Not available for this commission; predecessor hosted run 51017105375 evidence independently re-hashed and verified"
+}

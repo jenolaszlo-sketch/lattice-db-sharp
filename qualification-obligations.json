@@ -1,0 +1,72 @@
+{
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "generatedUtc": "2026-12-23T14:43:00Z",
+  "obligations": [
+    {
+      "id": "MGT-2.1",
+      "requirement": "Exact native-managed pairing qualification: Linux x64",
+      "candidateScope": "Native 461d4e5 + Managed bc60ea7",
+      "platformScope": "Linux x64",
+      "predecessorEvidence": "Hosted run 51017105375 (artifact hash re-verified)",
+      "authStatus": "Partially verified (artifact hash verified, runtime identity NOT verified locally)",
+      "independentExecutionNeeded": true,
+      "remainingAction": "Build native + managed, execute tests, verify runtime identity on Linux x64",
+      "finalDisposition": "PENDING"
+    },
+    {
+      "id": "MGT-2.2",
+      "requirement": "Exact native-managed pairing qualification: macOS arm64",
+      "candidateScope": "Native 461d4e5 + Managed bc60ea7",
+      "platformScope": "macOS arm64",
+      "predecessorEvidence": "Hosted run 51017105375 (artifact hash re-verified)",
+      "authStatus": "Partially verified (artifact hash verified, runtime identity NOT verified locally)",
+      "independentExecutionNeeded": true,
+      "remainingAction": "Build native + managed, execute tests, verify runtime identity on macOS arm64",
+      "finalDisposition": "PENDING"
+    },
+    {
+      "id": "MGT-2.3",
+      "requirement": "Exact native-managed pairing qualification: Windows x64",
+      "candidateScope": "Native 461d4e5 + Managed bc60ea7",
+      "platformScope": "Windows x64",
+      "predecessorEvidence": "Local build and test execution",
+      "authStatus": "Fully verified",
+      "independentExecutionNeeded": false,
+      "remainingAction": "None",
+      "finalDisposition": "PASS"
+    },
+    {
+      "id": "G18.1",
+      "requirement": "Unchanged managed suite (4a27c29) vs native candidate (461d4e5): Windows x64",
+      "candidateScope": "Managed 4a27c29 (unchanged) + Native 461d4e5",
+      "platformScope": "Windows x64",
+      "predecessorEvidence": "Native side verified (-2 observed on win-x64 for all 3 unsupported configs)",
+      "authStatus": "Partially verified (native side executed, managed suite not run against native)",
+      "independentExecutionNeeded": true,
+      "remainingAction": "Execute unchanged managed suite against native 461d4e5 on win-x64",
+      "finalDisposition": "PARTIAL"
+    },
+    {
+      "id": "G18.2",
+      "requirement": "Unchanged managed suite (4a27c29) vs native candidate (461d4e5): Linux x64",
+      "candidateScope": "Managed 4a27c29 + Native 461d4e5",
+      "platformScope": "Linux x64",
+      "predecessorEvidence": "None",
+      "authStatus": "Unverified",
+      "independentExecutionNeeded": true,
+      "remainingAction": "Execute unchanged managed suite against native 461d4e5 on Linux x64",
+      "finalDisposition": "PENDING"
+    },
+    {
+      "id": "G18.3",
+      "requirement": "Unchanged managed suite (4a27c29) vs native candidate (461d4e5): macOS arm64",
+      "candidateScope": "Managed 4a27c29 + Native 461d4e5",
+      "platformScope": "macOS arm64",
+      "predecessorEvidence": "None",
+      "authStatus": "Unverified",
+      "independentExecutionNeeded": true,
+      "remainingAction": "Execute unchanged managed suite against native 461d4e5 on macOS arm64",
+      "finalDisposition": "PENDING"
+    }
+  ]
+}

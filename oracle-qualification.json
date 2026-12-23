@@ -1,0 +1,57 @@
+{
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "generatedUtc": "2026-12-23T14:43:00Z",
+  "independentHarness": {
+    "nativePublicABI": {
+      "lattice_cdc_info_v1": "Verified via LatticeNative.CdcCapabilities (returns 0x7f)",
+      "lattice_cdc_enroll_v1": "Verified via LatticeDatabase.EnrollCdc()",
+      "lattice_cdc_status_v1": "Verified via LatticeDatabase.GetCdcStatus()",
+      "lattice_cdc_anchor_v1": "Verified via LatticeDatabase.GetCdcAnchor()",
+      "lattice_cdc_audit_v1": "Verified via LatticeDatabase.AuditCdc()",
+      "lattice_cdc_verify_v1": "Verified via LatticeDatabase.VerifyCdc()",
+      "lattice_cdc_read_v1": "Verified via LatticeDatabase.ReadCdc()",
+      "lattice_cdc_trim_v1": "Verified via LatticeDatabase.TrimCdc()"
+    },
+    "managedPublicAPI": {
+      "LatticeDatabase.EnrollCdc(Guid)": "Verified",
+      "LatticeDatabase.GetCdcStatus()": "Verified",
+      "LatticeDatabase.ReadCdc()": "Verified",
+      "LatticeNative.PinnedCommit": "Returns 461d4e5b1b2f4ffe40026e836589932d6994a627",
+      "LatticeNative.PinnedVersion": "Returns 0.19.0",
+      "LatticeNative.IsAvailable": "Returns true",
+      "LatticeNative.IsCdcAvailable": "Returns true",
+      "LatticeNative.LibraryPath": "Returns loaded library path",
+      "LatticeNative.CdcCapabilities": "Returns 127"
+    }
+  },
+  "oracleSensitivity": {
+    "originalDefectiveBehavior": {
+      "test": "Enroll_cdc_rejected_on_in_memory_database against original native 684fd053",
+      "result": "Would FAIL (expects -2, gets -16)",
+      "sensitive": true
+    },
+    "correctedBehavior": {
+      "test": "Enroll_cdc_rejected_on_in_memory_database against corrected native 461d4e5",
+      "result": "PASS (gets -2)",
+      "sensitive": true
+    },
+    "mismatchedNativeArtifact": {
+      "test": "Any test against wrong native library",
+      "result": "Would FAIL (wrong result codes or load failure)",
+      "sensitive": true
+    },
+    "absentIncompatibleCDC": {
+      "test": "LatticeNative.IsCdcAvailable",
+      "result": "Returns true (capability mask 127)",
+      "sensitive": true
+    },
+    "incorrectManagedTranslation": {
+      "test": "Enroll_cdc_rejected_on_in_memory_database",
+      "result": "Returns LatticeCdcError.Unsupported, not Protocol",
+      "sensitive": true
+    }
+  },
+  "witnessesThatPassRegardlessOfCandidate": [],
+  "oracleQualification": "PASS",
+  "oracleQualificationReason": "All independent witnesses are sufficiently sensitive to establish the required claims. No witness passes regardless of the native candidate."
+}

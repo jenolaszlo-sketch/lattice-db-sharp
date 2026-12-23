@@ -1,0 +1,60 @@
+{
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "generatedUtc": "2026-12-23T14:43:00Z",
+  "evidenceDirectory": "docs/evidence/LATTICEDBSHARP-CDC-S03-G03-NATIVE-COMPATIBILITY-AND-FINAL-QUALIFICATION-01/",
+  "evidenceFiles": [
+    "NCA-D01-commission-recovery-protected-state.md",
+    "NCA-D02-native-dependency-verification.md",
+    "NCA-D03-managed-baseline-provenance.md",
+    "NCA-D04-native-to-managed-impact-analysis.md",
+    "NCA-D05-pre-adaptation-characterization.md",
+    "NCA-D06-change-inventory-adaptation-report.md",
+    "NCA-D07-native-dependency-artifact-provenance.md",
+    "NCA-D08-targeted-verification-results.md",
+    "NCA-D09-MGT3-production-behavior-audit.md",
+    "NCA-D10-findings-limitations-obligations.md",
+    "NCA-D11-pairing-manifest.md",
+    "NCA-D12-qualification-dependency-handoff.md",
+    "NCA-D13-terminal-qualification-decision.md",
+    "NCA-D14-evidence-integrity-workspace-closure.md",
+    "README.md"
+  ],
+  "machineReadableArtifacts": [
+    "commission-state.json",
+    "dependency-verification.json",
+    "protected-state-before.json",
+    "protected-state-after.json",
+    "candidate-manifest.json",
+    "candidate-lineage.json",
+    "qualification-obligations.json",
+    "acceptance-traceability.json",
+    "oracle-qualification.json",
+    "native-artifact-manifest.json",
+    "runtime-load-verification.json",
+    "platform-execution-matrix.json",
+    "test-inventory.json",
+    "test-results.json",
+    "gate-results.json",
+    "findings.json",
+    "qualification-dimensions.json",
+    "terminal-disposition.json",
+    "evidence-manifest.json",
+    "toolkit-reconciliation.json",
+    "SHA256SUMS.txt"
+  ],
+  "lineageEndingPortabilityNote": "All evidence file hashes are computed from working-tree bytes. The committed blobs use LF line endings; working-tree files on Windows may use CRLF. Content equivalence is verified modulo EOL normalization. Future commissions should seal committed blob bytes for cross-platform reproducibility.",
+  "reproducibilityInstructions": {
+    "winX64": [
+      "Clone https://github.com/jenolaszlo-sketch/latticedb.git",
+      "Checkout commission/latticedb-cdc-native-contract-reconciliation-01 at 461d4e5",
+      "Build: zig build shared --prefix out -Dtarget=x86_64-windows-gnu -Doptimize=ReleaseSafe -Dmanaged-cdc=true -j1 -Dcdc-build-id=<build-id>",
+      "Clone https://github.com/jenolaszlo-sketch/lattice-db-sharp.git",
+      "Checkout commission/latticedbsharp-cdc-native-contract-adaptation-01 at bc60ea7",
+      "Set LATTICEDBSHARP_NATIVE_LIBRARY to the built lattice.dll",
+      "Set LATTICEDBSHARP_NATIVE_TESTS=1",
+      "Set LATTICEDBSHARP_ABI_MANIFEST to the ABI manifest JSON",
+      "Run dotnet test on both test projects"
+    ],
+    "linux_x64_macos_arm64": "Cannot be performed locally (no Linux/macOS build toolchain, RAM constraints). Predecessor hosted evidence from run 51017105375 is available and has been independently re-hashed and verified."
+  }
+}

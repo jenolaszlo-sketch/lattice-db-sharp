@@ -1,0 +1,59 @@
+{
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "generatedUtc": "2026-12-23T14:43:00Z",
+  "lineageChain": [
+    {
+      "revision": "4a27c29e97965f084fef665f76f892463f221db6",
+      "repository": "https://github.com/jenolaszlo-sketch/lattice-db-sharp.git",
+      "branch": "commission/latticedbsharp-cdc-s03-g03-acceptance-and-documentation-reconciliation-01",
+      "description": "Managed acceptance terminal (S03/G03 acceptance + documentation reconciliation)"
+    },
+    {
+      "revision": "bc60ea7e10d16a4df6efce0803b52b8cbefb2d8b",
+      "repository": "https://github.com/jenolaszlo-sketch/lattice-db-sharp.git",
+      "branch": "commission/latticedbsharp-cdc-native-contract-adaptation-01",
+      "description": "Managed adaptation candidate (MGT-1)"
+    },
+    {
+      "revision": "e69e5e73b7f2ae8513f7062e515aa0d72bd7706e",
+      "repository": "https://github.com/jenolaszlo-sketch/lattice-db-sharp.git",
+      "branch": "commission/latticedbsharp-cdc-native-contract-adaptation-01",
+      "description": "Evidence package (NCA-D01 through NCA-D14)"
+    },
+    {
+      "revision": "684fd053c11a349ed283dcec2f459540e1c9cfb7",
+      "repository": "https://github.com/jenolaszlo-sketch/latticedb.git",
+      "branch": "cdc/v1-native-bridge-g01-hosted-optimization-01",
+      "description": "Native S01/G01 qualified baseline"
+    },
+    {
+      "revision": "8829c1a9f144a59eaf6432c0d76a40f31fe8b943",
+      "repository": "https://github.com/jenolaszlo-sketch/latticedb.git",
+      "branch": "commission/latticedb-cdc-native-contract-reconciliation-01",
+      "description": "Native corrective fix (F-03 error mapping)"
+    },
+    {
+      "revision": "461d4e5b1b2f4ffe40026e836589932d6994a627",
+      "repository": "https://github.com/jenolaszlo-sketch/latticedb.git",
+      "branch": "commission/latticedb-cdc-native-contract-reconciliation-01",
+      "description": "Native corrective candidate (qualification)"
+    },
+    {
+      "revision": "3912699d6bb4d3be13326a5324c6fb9a2eddce6e",
+      "repository": "https://github.com/jenolaszlo-sketch/latticedb.git",
+      "branch": "commission/latticedb-cdc-native-contract-reconciliation-01",
+      "description": "Native evidence seal"
+    },
+    {
+      "revision": "99274d1ca5cf9babb09730c28211d7b8206198d0",
+      "repository": "https://github.com/jenolaszlo-sketch/latticedb.git",
+      "branch": "commission/latticedb-cdc-native-contract-independent-assurance-01",
+      "description": "Native independent assurance seal"
+    }
+  ],
+  "changeClassification": {
+    "bc60ea7 -> e69e5e7": "Evidence-only (14 NCA deliverables + README.md, 1299 insertions, 0 deletions of production code)",
+    "4a27c29 -> bc60ea7": "Adaptation (5 files: Directory.Build.props pin, upstream.json provenance, LatticeDatabase.cs doc, CdcBehavioralTests.cs test, ScaffoldTests.cs test)"
+  },
+  "candidateIdentityStatement": "e69e5e7 is merely an evidence-bearing descendant of bc60ea7 — it establishes no materially different qualification candidate. The exact candidate tuple for qualification is native 461d4e5 + managed bc60ea7."
+}

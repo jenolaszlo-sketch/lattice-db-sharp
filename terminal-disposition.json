@@ -1,0 +1,93 @@
+{
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "generatedUtc": "2026-12-23T14:43:00Z",
+  "terminalDisposition": "B",
+  "dispositionReason": "Substantial independent qualification is established, but specific limitations prevent an unconditional Disposition A",
+  "establishedDimensions": [
+    "Native public C ABI contract: Preserved A",
+    "Native candidate provenance: Established (461d4e5)",
+    "Managed candidate provenance: Established (bc60ea7)",
+    "MGT-1 managed adaptation: ESTABLISHED (A)",
+    "MGT-3 production behavior boundary: PRESERVED",
+    "AD-2 adaptation determination: CONFIRMED",
+    "win-x64 exact-pairing compatibility: VERIFIED",
+    "Error taxonomy correctness: Verified",
+    "All 8 CDC exports: Verified",
+    "Regression qualification (win-x64): VERIFIED (133/133 tests)"
+  ],
+  "unestablishedDimensions": [
+    "MGT-2 exact-pairing compatibility: NOT ESTABLISHED (linux/macOS not independently verified)",
+    "G18 experimental execution: NOT ESTABLISHED",
+    "Linux x64 runtime identity: NOT INDEPENDENTLY VERIFIED",
+    "macOS arm64 runtime identity: NOT INDEPENDENTLY VERIFIED"
+  ],
+  "remainingObligations": [
+    {
+      "obligation": "Native-managed pairing qualification",
+      "platform": "linux-x64",
+      "action": "Build native 461d4e5, build managed bc60ea7, execute tests, verify runtime identity"
+    },
+    {
+      "obligation": "Native-managed pairing qualification",
+      "platform": "macOS-arm64",
+      "action": "Build native 461d4e5, build managed bc60ea7, execute tests, verify runtime identity"
+    },
+    {
+      "obligation": "Full regression on all platforms",
+      "platform": "linux-x64",
+      "action": "Execute 138 tests against native+managed pairing"
+    },
+    {
+      "obligation": "Full regression on all platforms",
+      "platform": "macOS-arm64",
+      "action": "Execute 138 tests against native+managed pairing"
+    },
+    {
+      "obligation": "G18 experimental execution",
+      "platform": "win-x64",
+      "action": "Run unchanged managed 4a27c29 against native 461d4e5"
+    },
+    {
+      "obligation": "G18 experimental execution",
+      "platform": "linux-x64",
+      "action": "Run unchanged managed 4a27c29 against native 461d4e5"
+    },
+    {
+      "obligation": "G18 experimental execution",
+      "platform": "macOS-arm64",
+      "action": "Run unchanged managed 4a27c29 against native 461d4e5"
+    }
+  ],
+  "acceptanceBlockingFindings": [
+    {
+      "id": "FAIQ-F-01",
+      "type": "Qualification coverage gap",
+      "description": "Linux x64 and macOS arm64 runtime artifact identity not independently verified locally",
+      "impact": "Prevents Disposition A — prevents full cross-platform exact-pairing qualification"
+    },
+    {
+      "id": "FAIQ-F-02",
+      "type": "Qualification coverage gap",
+      "description": "G18 experimental execution not performed",
+      "impact": "Prevents Disposition A — G18 not established"
+    }
+  ],
+  "nonBlockingObservations": [
+    {
+      "id": "FAIQ-F-03",
+      "type": "Cross-host binary non-reproducibility",
+      "description": "Local win-x64 build hash differs from hosted artifact",
+      "impact": "None — build-ID binds identical inputs"
+    },
+    {
+      "id": "FAIQ-F-04",
+      "type": "Native-dependent unit tests skipped",
+      "description": "5 unit tests require native library staging",
+      "impact": "None — covered by integration tests"
+    }
+  ],
+  "formalAcceptanceEligibility": "NOT ESTABLISHED",
+  "canonicalIntegrationEligibility": "NOT ELIGIBLE",
+  "releaseReadiness": "NOT ESTABLISHED",
+  "recommendedNextAction": "Complete MGT-2/G18 obligations (linux/macOS pairing + G18 execution), then re-evaluate for Disposition A"
+}

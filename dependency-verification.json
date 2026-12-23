@@ -1,0 +1,33 @@
+{
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "gate": "NCFQ-G01-DEP",
+  "disposition": "PASS",
+  "generatedUtc": "2026-12-23T14:43:00Z",
+  "dependencies": [
+    {
+      "name": "Native reconciliation chain",
+      "identity": "684fd053c11a349ed283dcec2f459540e1c9cfb7 -> 8829c1a9f144a59eaf6432c0d76a40f31fe8b943 -> 461d4e5b1b2f4ffe40026e836589932d6994a627 -> 3912699d6bb4d3be13326a5324c6fb9a2eddce6e",
+      "status": "Verified",
+      "evidence": "git rev-parse + merge-base --is-ancestor (all exit 0)"
+    },
+    {
+      "name": "Native independent assurance chain",
+      "identity": "Seal 99274d1ca5cf9babb09730c28211d7b8206198d0 on branch commission/latticedb-cdc-native-contract-independent-assurance-01",
+      "status": "Verified",
+      "evidence": "git rev-parse + git ls-remote (remote tip == local tip)"
+    },
+    {
+      "name": "Managed predecessor chain",
+      "identity": "9425c53e1e9907855e2ad1b0340f8350cea29f2e -> a6c05af7b7220398dea3398492adad975658f904 -> e68fcf7ba21226bb241489d447d01447b3c16aa5 -> 9db0218df593ebce9cdc565b6a32dcb59c8d5e2a -> 4a27c29e97965f084fef665f76f892463f221db6",
+      "status": "Verified",
+      "evidence": "git rev-parse + merge-base --is-ancestor (all exit 0)"
+    },
+    {
+      "name": "Managed adaptation chain",
+      "identity": "4a27c29e97965f084fef665f76f892463f221db6 -> bc60ea7e10d16a4df6efce0803b52b8cbefb2d8b -> e69e5e73b7f2ae8513f7062e515aa0d72bd7706e",
+      "status": "Verified",
+      "evidence": "git merge-base --is-ancestor (exit 0) + git ls-remote (remote tip == local tip)"
+    }
+  ],
+  "conclusion": "All mandatory dependency evidence independently reconciled. Exact candidate tuple established for qualification."
+}

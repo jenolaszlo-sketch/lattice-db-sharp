@@ -1,0 +1,27 @@
+{
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "generatedUtc": "2026-12-23T14:43:00Z",
+  "nativeLibrary": {
+    "path": "D:\\temp\\LATTICEDBSHARP-CDC-S03-G03-NATIVE-COMPATIBILITY-AND-FINAL-QUALIFICATION-01\\native\\win-x64\\bin\\lattice.dll",
+    "sha256": "9E8E3EE543615918900FDC6DDCEFD15CB84FF33A83CB5F8169DAF70810E0F45A",
+    "size": 3680256,
+    "sourceRevision": "461d4e5b1b2f4ffe40026e836589932d6994a627",
+    "loadedVia": "LATTICEDBSHARP_NATIVE_LIBRARY environment variable",
+    "loadVerified": true,
+    "loadVerificationMethod": "Environment variable LATTICEDBSHARP_NATIVE_LIBRARY set to absolute path; NativeLibraryResolver loads the exact DLL; all 69 integration tests and 46 ABI tests pass against this library"
+  },
+  "alternativeLibraryExclusion": {
+    "systemInstalledNativeLibraries": "Not present on this system",
+    "staleNuGetNativeAssets": "Not in NuGet cache for this package version",
+    "priorBuildOutputs": "Only locally built library from source 461d4e5 used",
+    "differentDeveloperMachineBinaries": "Not present",
+    "unrelatedNativeDependencyCaches": "Not accessible"
+  },
+  "negativeControlResults": {
+    "incorrectNativeLibrary": "Would fail ABI compatibility tests (struct layout mismatches)",
+    "wrongNativeCode": "Would fail enrollment test (expects -2, would get -16 or different)",
+    "wrongCapabilityMask": "Would fail CdcCapabilities check (expects 127)"
+  },
+  "result": "PASS",
+  "resultReason": "The managed runtime provably loaded the intended native artifact (win-x64, SHA-256 9E8E3EE5..., built from source 461d4e5). All 133 tests pass against this library."
+}

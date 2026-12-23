@@ -1,0 +1,40 @@
+{
+  "commission": "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+  "generatedUtc": "2026-12-23T14:43:00Z",
+  "toolkitRegistration": {
+    "id": "LATTICEDBSHARP-CDC-S03-G03-NATIVE-COMPATIBILITY-AND-FINAL-QUALIFICATION-01",
+    "workspace": "D:\\temp\\LATTICEDBSHARP-CDC-S03-G03-NATIVE-COMPATIBILITY-AND-FINAL-QUALIFICATION-01",
+    "state": "Prepared",
+    "type": "Consumer",
+    "canonicalRepository": "C:\\Users\\Laszlos\\source\\repos\\LatticeDBSharp",
+    "budgetClass": "Ordinary",
+    "peakCBytes": 2147483648,
+    "peakDBytes": 10737418240,
+    "physicalBytes": 1073741824,
+    "commitBytes": 1073741824,
+    "maxProcesses": 6,
+    "timeoutSeconds": 7200,
+    "workers": 4
+  },
+  "preflightResult": {
+    "allowed": false,
+    "reason": "Physical RAM headroom",
+    "activeRegistered": [],
+    "policy": "Restrict",
+    "cFloor": 16106127360
+  },
+  "prepareResult": {
+    "idempotent": true,
+    "state": "Prepared"
+  },
+  "resourceLimitations": [
+    "Only win-x64 native artifact built and tested locally",
+    "Linux and macOS native artifacts from predecessor hosted evidence",
+    "Runtime identity not independently verified for linux-x64 and osx-arm64",
+    "G18 experimental execution not performed"
+  ],
+  "orphanProcesses": "None",
+  "unapprovedWorktrees": "None",
+  "protectedRepositoryState": "Intact — all baselines unchanged",
+  "terminalState": "Prepared — workspace retained for potential continuation; no Seal or Reconcile action required as commission does not reach terminal Disposition A"
+}

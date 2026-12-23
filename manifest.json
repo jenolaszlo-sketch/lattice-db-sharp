@@ -1,0 +1,26 @@
+﻿{
+    "temporaryPaths":  [
+                           "scratch",
+                           "artifacts",
+                           "results",
+                           "native"
+                       ],
+    "budget":  {
+                   "class":  "Ordinary",
+                   "physicalBytes":  1073741824,
+                   "peakCBytes":  2147483648,
+                   "commitBytes":  1073741824,
+                   "workers":  4,
+                   "timeoutSeconds":  7200,
+                   "peakDBytes":  10737418240,
+                   "maxProcesses":  6
+               },
+    "id":  "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+    "type":  "Consumer",
+    "evidenceRetention":  "Seal the run receipt and qualification outputs under the toolkit receipts directory; durable commission evidence is committed to the canonical repository\u0027s commission branch.",
+    "workspace":  "D:\\temp\\LDBS-CDC-FAIQ01",
+    "project":  "Final S03/G03 native compatibility and qualification commission - hosted MGT-2/G18 closure amendment",
+    "recovery":  "Inspect the register via Lookup by ID, review any incomplete run, and resume only with explicit owner approval. No automated disposal.",
+    "commissionId":  "LATTICEDBSHARP-CDC-S03-G03-FINAL-ACCEPTANCE-AND-INDEPENDENT-QUALIFICATION-01",
+    "canonicalRepository":  null
+}

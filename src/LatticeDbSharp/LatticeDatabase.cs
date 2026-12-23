@@ -876,11 +876,11 @@ public sealed class LatticeDatabase : IDisposable
     /// <remarks>
     /// Enrollment requires a file-backed database under the pinned native revision: the enrollment
     /// identity and anchors are persisted in the database write-ahead log. Enrolling an in-memory
-    /// database is unsupported and is rejected by the native bridge; under the current native
-    /// revision this surfaces as <see cref="LatticeCdcError.Protocol"/> (native code -16), which is
-    /// subject to upstream reconciliation. In-memory databases remain supported for all other
-    /// operations. Create a new file-backed database with <c>Create = true</c>; reopen an existing
-    /// one without <c>Create</c> so it is never silently recreated.
+    /// database is unsupported and is rejected by the native bridge; the corrected native contract
+    /// reports this as <see cref="LatticeCdcError.Unsupported"/> (native code -2). In-memory
+    /// databases remain supported for all other operations. Create a new file-backed database with
+    /// <c>Create = true</c>; reopen an existing one without <c>Create</c> so it is never silently
+    /// recreated.
     /// </remarks>
     /// <param name="history">The 16-byte history identity.</param>
     /// <exception cref="LatticeCdcException">Enrollment failed (e.g. already enrolled, gap detected).</exception>

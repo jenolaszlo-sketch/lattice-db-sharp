@@ -21,14 +21,14 @@ public sealed class ScaffoldTests
             .ToDictionary(attribute => attribute.Key, attribute => attribute.Value);
 
         Assert.Equal("0.19.0", metadata["LatticeDB.NativeVersion"]);
-        Assert.Equal("684fd053c11a349ed283dcec2f459540e1c9cfb7", metadata["LatticeDB.NativeCommit"]);
+        Assert.Equal("461d4e5b1b2f4ffe40026e836589932d6994a627", metadata["LatticeDB.NativeCommit"]);
     }
 
     [Fact]
     public void Native_diagnostics_expose_the_same_pinned_contract()
     {
         Assert.Equal("0.19.0", LatticeNative.PinnedVersion);
-        Assert.Equal("684fd053c11a349ed283dcec2f459540e1c9cfb7", LatticeNative.PinnedCommit);
+        Assert.Equal("461d4e5b1b2f4ffe40026e836589932d6994a627", LatticeNative.PinnedCommit);
     }
 
 #if LATTICEDBSHARP_NATIVE_TESTS

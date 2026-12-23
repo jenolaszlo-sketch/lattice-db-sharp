@@ -447,9 +447,8 @@ public sealed class CdcBehavioralTests : IDisposable
     /// <summary>
     /// W02/W03/W04: In-memory CDC enrollment is intentionally rejected by the
     /// native bridge. The public LatticeCdcException is thrown with the native
-    /// PROTOCOL (-16) error preserved, demonstrating the F-02 closure and the
-    /// documented native precondition (in-memory databases lack durable WAL
-    /// storage required for CDC enrollment).
+    /// UNSUPPORTED (-2) error, reflecting the corrected native contract for
+    /// unsupported durable-storage enrollment configurations.
     /// </summary>
 #if LATTICEDBSHARP_NATIVE_TESTS
     [Fact]
@@ -463,8 +462,8 @@ public sealed class CdcBehavioralTests : IDisposable
         // W03: the exception is the documented public type (catchable by consumers).
         Assert.IsType<LatticeCdcException>(ex);
         // W04: the native error code is preserved through managed translation.
-        Assert.Equal(LatticeCdcError.Protocol, ex.Error);
-        Assert.Equal(-16, ex.NativeCode);
+        Assert.Equal(LatticeCdcError.Unsupported, ex.Error);
+        Assert.Equal(-2, ex.NativeCode);
         Assert.Equal("cdc/enroll", ex.Operation);
     }
 
